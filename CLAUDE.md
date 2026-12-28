@@ -1,6 +1,6 @@
 # Brewline (working name)
 
-A personal job search and coffee chat tracker. One user, no sign-up. It is also a product management portfolio piece, so explain key choices in plain language.
+A job search and coffee chat tracker that anyone can sign up for, using Google sign-in. It is also a product management portfolio piece, so explain key choices in plain language.
 
 ## Read first
 - `project-plan.docx`: features, match formula, rules
@@ -12,6 +12,8 @@ A personal job search and coffee chat tracker. One user, no sign-up. It is also 
 - Never log in to LinkedIn, scrape it, or send messages for the user.
 - Match % is a fixed formula: must-have skills count double; has it = full, partly = half, missing = zero.
 - Never invent experience, news or replies. Show "not confirmed" when unsure.
+- Each user's data (resume, jobs, contacts, notes, emails) is private to them. Enforce this in the database, not only in the UI.
+- Signing in with Google and connecting Gmail are separate steps. The app must work without Gmail access.
 - API keys live in `.env`, which is in `.gitignore`, and are used only on the server.
 - Keep the app name in one place so it is easy to change.
 
