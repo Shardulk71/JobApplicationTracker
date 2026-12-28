@@ -1,0 +1,27 @@
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stepLabel {
+  flex: 0 0 112px;
+}
+
+.stepBar {
+  flex: 1;
+}
+
+.stepCount {
+  min-width: 16px;
+  font: var(--type-label);
+}

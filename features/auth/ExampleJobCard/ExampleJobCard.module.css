@@ -1,0 +1,64 @@
+.exampleJobCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: -4px;
+}
+
+.contactText {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mui-palette-tertiary-main);
+  font-weight: 500;
+}
+
+.summary::before {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  content: "";
+}
+
+.source {
+  flex: none;
+  color: var(--mui-palette-text-secondary);
+  font: var(--type-label);
+  letter-spacing: var(--tracking-label);
+}

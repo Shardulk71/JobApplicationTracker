@@ -1,0 +1,50 @@
+/*
+ * A tone is a named set of colors, such as "primary" or "error".
+ * Set data-tone on an element, then use the --tone-* variables in its CSS.
+ *
+ *   --tone-main          text, dots and accents
+ *   --tone-fill          bars and charts
+ *   --tone-container     soft background
+ *   --tone-on-container  text on the soft background
+ */
+[data-tone="neutral"] {
+  --tone-main: var(--mui-palette-text-secondary);
+  --tone-fill: var(--mui-palette-neutral-main);
+  --tone-container: var(--mui-palette-neutral-container);
+  --tone-on-container: var(--mui-palette-neutral-onContainer);
+}
+
+[data-tone="info"] {
+  --tone-main: var(--mui-palette-info-main);
+  --tone-fill: var(--mui-palette-info-main);
+  --tone-container: var(--mui-palette-info-container);
+  --tone-on-container: var(--mui-palette-info-onContainer);
+}
+
+[data-tone="primary"] {
+  --tone-main: var(--mui-palette-primary-main);
+  --tone-fill: var(--mui-palette-primary-main);
+  --tone-container: var(--mui-palette-primary-container);
+  --tone-on-container: var(--mui-palette-primary-onContainer);
+}
+
+[data-tone="secondary"] {
+  --tone-main: var(--mui-palette-secondary-main);
+  --tone-fill: var(--mui-palette-secondary-main);
+  --tone-container: var(--mui-palette-secondary-container);
+  --tone-on-container: var(--mui-palette-secondary-onContainer);
+}
+
+[data-tone="tertiary"] {
+  --tone-main: var(--mui-palette-tertiary-main);
+  --tone-fill: var(--mui-palette-tertiary-main);
+  --tone-container: var(--mui-palette-tertiary-container);
+  --tone-on-container: var(--mui-palette-tertiary-onContainer);
+}
+
+[data-tone="error"] {
+  --tone-main: var(--mui-palette-error-main);
+  --tone-fill: var(--mui-palette-error-main);
+  --tone-container: var(--mui-palette-error-container);
+  --tone-on-container: var(--mui-palette-error-onContainer);
+}

@@ -1,0 +1,19 @@
+.googleSignInButton {
+  min-height: 52px;
+  font-family: var(--font-family-display);
+  font-weight: 700;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--mui-palette-background-paper);
+}
+
+.googleSignInButton .logoIcon {
+  font-size: 16px;
+}

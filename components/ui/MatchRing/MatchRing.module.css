@@ -1,0 +1,21 @@
+.matchRing {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.track {
+  stroke: var(--mui-palette-surface-low);
+  opacity: 1;
+}
+
+.circle {
+  stroke-linecap: round;
+}
+
+.value {
+  position: absolute;
+  color: var(--mui-palette-primary-main);
+  font: var(--type-label);
+}

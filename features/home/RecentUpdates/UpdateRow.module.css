@@ -1,0 +1,11 @@
+.reviewLabel {
+  color: var(--mui-palette-text-primary);
+}
+
+.reviewIcon {
+  font-size: 16px;
+}
+
+.arrow {
+  font-size: 12px;
+}

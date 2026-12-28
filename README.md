@@ -24,9 +24,11 @@ Do not add Gmail permissions here. Connecting Gmail will be a separate step.
 | Folder | What it holds |
 | --- | --- |
 | `app/` | Pages and sign-in routes |
-| `components/` | Shared UI, each with its own CSS file |
-| `theme/` | Colors, fonts and MUI settings |
-| `lib/` | Logic with no UI, such as the match formula |
+| `components/ui/` | General reusable components, each with its own CSS file |
+| `components/layout/` | Header, page width and headings |
+| `features/` | Parts that belong to one area, such as Home or sign-in |
+| `theme/` | Colors, fonts, spacing and MUI settings |
+| `lib/` | Logic with no UI, such as the match formula, plus sample data |
 | `design/` | Design system and reference screens |
 
 ## Checks

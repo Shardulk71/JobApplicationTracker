@@ -29,8 +29,11 @@ Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private 
 ## Code conventions
 - React function components only, no classes.
 - Use a ready-made MUI component before building one.
-- Keep styling out of components: no `sx` or `style` props. Design tokens go in `theme/theme.ts`; layout and component styles go in a `*.module.css` file beside the component.
-- In CSS, use the MUI variables (such as `--mui-palette-primary-main`), not hex colors.
+- Keep styling out of components: no `sx`, and no `style` except to pass a changing value as a CSS variable. Styles go in a `*.module.css` file beside the component.
+- Give each element its own class, named for its role (`.statusLabel`, `.dot`). Shared components accept `className` and combine it with `clsx`.
+- No hex colors outside `theme/theme.ts`. Use the MUI variables for colors, `theme/tokens.css` for spacing, corners, type and motion, and `data-tone` (`theme/tones.css`) for color sets.
 - Desktop first. Use flexible grids and avoid fixed page widths, so phone layouts can be added with media queries.
-- Put shared UI in `components/`, and logic with no UI in `lib/`, with tests.
+- Folders: `components/ui` for general pieces, `components/layout` for the page frame, `features/<area>` for screen-specific parts, and `lib/` for logic with no UI, with tests.
+- Pages load data through `lib/data/tracker.ts`, which returns sample data until the database is ready. Calculate totals and percentages from the data; do not type them in.
+- Comments explain why, or how to use something. Do not describe what the code already shows.
 - Before finishing, run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`.

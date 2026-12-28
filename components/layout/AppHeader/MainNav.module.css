@@ -1,0 +1,31 @@
+.mainNav {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: var(--header-height);
+  border-block: 2px solid transparent;
+  color: var(--mui-palette-text-secondary);
+  font: 500 14px/20px var(--font-family-body);
+  text-decoration: none;
+  transition: color var(--duration-state) ease-out;
+}
+
+.link:hover {
+  color: var(--mui-palette-text-primary);
+}
+
+.link.current {
+  border-bottom-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+}
+
+.count {
+  font: var(--type-label);
+}

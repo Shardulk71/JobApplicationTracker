@@ -1,0 +1,18 @@
+.skillTag {
+  height: 26px;
+  background: var(--tone-container);
+  color: var(--tone-on-container);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.icon {
+  color: inherit;
+  font-size: 14px;
+}
+
+.compact {
+  height: 24px;
+  font: var(--type-label);
+  letter-spacing: var(--tracking-label);
+}

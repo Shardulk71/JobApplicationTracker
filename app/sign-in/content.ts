@@ -1,5 +1,5 @@
-import type { IconTextProps } from "@/components/IconText/IconText";
-import { AddPhotoIcon, MailLockIcon, MailReadIcon, PersonSearchIcon, VerifiedUserIcon } from "@/components/icons/icons";
+import type { IconTextProps } from "@/components/ui/IconText/IconText";
+import { AddPhotoIcon, MailLockIcon, MailReadIcon, PersonSearchIcon, VerifiedUserIcon } from "@/components/ui/icons/icons";
 import { APP_NAME } from "@/lib/site";
 
 type Item = Pick<IconTextProps, "icon" | "tone" | "title"> & { text: string };

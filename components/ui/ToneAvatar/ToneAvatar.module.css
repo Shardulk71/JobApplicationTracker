@@ -1,0 +1,16 @@
+.toneAvatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--tone-container);
+  color: var(--tone-on-container);
+  font: 700 13px/20px var(--font-family-display);
+}
+
+.toneAvatar svg {
+  font-size: 18px;
+}
+
+.square {
+  border-radius: var(--radius-lg);
+}

@@ -1,0 +1,11 @@
+.trigger {
+  padding: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 200px;
+  padding: var(--space-4);
+}

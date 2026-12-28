@@ -1,0 +1,25 @@
+.iconText {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--tone-main);
+  font-size: 20px;
+}
+
+.small {
+  gap: var(--space-3);
+}
+
+.small .icon {
+  font-size: 18px;
+}
+
+.small .title {
+  font-size: 12px;
+  line-height: 18px;
+}

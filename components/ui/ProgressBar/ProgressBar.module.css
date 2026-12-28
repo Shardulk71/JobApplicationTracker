@@ -1,0 +1,14 @@
+.progressBar {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--mui-palette-surface-low);
+}
+
+.medium {
+  height: 12px;
+}
+
+.bar {
+  border-radius: var(--radius-full);
+  background: var(--tone-fill);
+}

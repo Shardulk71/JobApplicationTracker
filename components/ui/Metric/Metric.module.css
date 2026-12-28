@@ -1,0 +1,10 @@
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.value {
+  color: var(--tone-main);
+}

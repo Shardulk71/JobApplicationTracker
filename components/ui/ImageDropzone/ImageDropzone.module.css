@@ -1,0 +1,26 @@
+.imageDropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-6);
+  border: 2px dashed var(--mui-palette-neutral-main);
+  border-radius: var(--radius-card);
+  background: var(--mui-palette-surface-low);
+  text-align: center;
+  transition: background-color var(--duration-state) ease-out;
+}
+
+.dragging {
+  border-color: var(--mui-palette-primary-main);
+  background: var(--mui-palette-primary-container);
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+}
+
+.button {
+  border-radius: var(--radius-xl);
+}

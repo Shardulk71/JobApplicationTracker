@@ -1,0 +1,13 @@
+.stackedBar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--mui-palette-surface-low);
+}
+
+.segment {
+  flex: var(--segment-value);
+  background: var(--tone-fill);
+}

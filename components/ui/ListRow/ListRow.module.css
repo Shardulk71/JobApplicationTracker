@@ -1,0 +1,32 @@
+.listRow {
+  --list-row-description-color: var(--mui-palette-text-secondary);
+  --list-row-divider-color: var(--hairline);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px 0;
+}
+
+.listRow + .listRow {
+  border-top: 1px solid var(--list-row-divider-color);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.description {
+  color: var(--list-row-description-color);
+}

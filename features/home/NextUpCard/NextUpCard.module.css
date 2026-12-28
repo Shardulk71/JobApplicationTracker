@@ -1,0 +1,40 @@
+.nextUpCard {
+  --next-up-text: var(--mui-palette-primary-onContainer);
+  --next-up-muted-text: color-mix(in srgb, var(--next-up-text) 80%, white);
+  --next-up-line: color-mix(in srgb, var(--mui-palette-primary-main) 30%, var(--mui-palette-primary-container));
+  --section-card-label-color: var(--next-up-text);
+
+  gap: var(--space-2);
+  border-color: var(--next-up-line);
+  background: color-mix(in srgb, var(--mui-palette-primary-container) 55%, var(--mui-palette-background-paper));
+  color: var(--next-up-text);
+}
+
+.icon {
+  margin-right: -6px;
+  font-size: 16px;
+}
+
+.count {
+  color: var(--next-up-muted-text);
+  font: var(--type-label);
+  letter-spacing: var(--tracking-label);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  --list-row-description-color: var(--next-up-muted-text);
+  --list-row-divider-color: var(--next-up-line);
+
+  padding: var(--space-4) 0;
+}
+
+.note {
+  margin-top: auto;
+  color: var(--next-up-muted-text);
+}

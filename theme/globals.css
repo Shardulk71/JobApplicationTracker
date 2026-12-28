@@ -1,12 +1,7 @@
-/* App-wide rules only. Component styles belong in a *.module.css file. */
-:root {
-  --page-max-width: 1160px;
-  --page-margin: 24px;
-  --header-height: 64px;
-  --card-border: color-mix(in srgb, var(--mui-palette-divider) 70%, transparent);
-  --hairline: color-mix(in srgb, var(--mui-palette-divider) 50%, transparent);
-}
+@import "./tokens.css";
+@import "./tones.css";
 
+/* App-wide rules only. Component styles belong in a *.module.css file. */
 :focus-visible {
   outline: 3px solid var(--mui-palette-primary-main);
   outline-offset: 2px;
