@@ -1,11 +1,11 @@
 import type { IconTextProps } from "@/components/ui/IconText/IconText";
-import { AddPhotoIcon, MailLockIcon, MailReadIcon, PersonSearchIcon, VerifiedUserIcon } from "@/components/ui/icons/icons";
+import { AddIcon, MailLockIcon, MailReadIcon, PersonSearchIcon, VerifiedUserIcon } from "@/components/ui/icons/icons";
 import { APP_NAME } from "@/lib/site";
 
 type Item = Pick<IconTextProps, "icon" | "tone" | "title"> & { text: string };
 
 export const FEATURES: Item[] = [
-  { icon: AddPhotoIcon, title: "Save from Screenshot", text: "Capture & save jobs instantly" },
+  { icon: AddIcon, title: "Paste a Job Post", text: "Its details are filled in for you" },
   { icon: PersonSearchIcon, title: "Scoped Leads", text: "Zero outreach mix-ups" },
   { icon: MailReadIcon, tone: "tertiary", title: "Gmail Pulse", text: "1-line reply summaries" },
 ];

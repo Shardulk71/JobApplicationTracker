@@ -41,7 +41,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
               Track every application and coffee chat in one place
             </Typography>
             <Typography color="textSecondary">
-              Capture LinkedIn job screenshots into structured cards, see your resume match, follow application stages
+              Turn job posts into structured cards, see your resume match, follow application stages
               from Gmail, and keep outreach scoped to each role.
             </Typography>
           </div>

@@ -1,7 +1,7 @@
 import Typography from "@mui/material/Typography";
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
 import {
-  AddImageIcon,
+  AddIcon,
   BookmarkIcon,
   CalendarIcon,
   CancelIcon,
@@ -29,7 +29,7 @@ const NEWS_ICONS: Record<JobNewsType, typeof MailIcon> = {
   interview: CalendarIcon,
   offer: CelebrationIcon,
   rejection: CancelIcon,
-  screenshot: AddImageIcon,
+  added: AddIcon,
   waiting: ClockIcon,
   notApplied: BookmarkIcon,
 };

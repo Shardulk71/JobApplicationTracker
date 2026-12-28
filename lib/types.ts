@@ -12,7 +12,7 @@ export type JobNewsType =
   | "interview"
   | "offer"
   | "rejection"
-  | "screenshot"
+  | "added"
   | "waiting"
   | "notApplied";
 
@@ -29,7 +29,7 @@ export type Job = {
   status: JobStatus;
   /** Skills the job asks for, compared with the user's resume. The match score comes from these. */
   skills: Skill[];
-  /** True until the user confirms the details read from the screenshot. */
+  /** True until the user confirms the details read from the job post. */
   needsReview: boolean;
   latestNews: { type: JobNewsType; summary: string };
   /** Display text, such as "2h ago". */
@@ -55,7 +55,7 @@ export type JobDetails = {
   leads: Lead[];
 };
 
-/** One line of the text read from a screenshot. The screenshot itself is never stored. */
+/** One line of a job post, as shown on the review screen. */
 export type PostTextLine = {
   style: "title" | "heading" | "body";
   parts: PostTextPart[];

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Brand } from "@/components/layout/Brand/Brand";
 import { TopBar } from "@/components/layout/TopBar/TopBar";
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
-import { AddPhotoIcon } from "@/components/ui/icons/icons";
+import { AddIcon } from "@/components/ui/icons/icons";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import type { User } from "@/lib/auth";
 import { AccountMenu } from "./AccountMenu";
@@ -25,9 +25,10 @@ export function AppHeader({ user, navItems, isSample }: AppHeaderProps) {
       <MainNav items={navItems} className={styles.nav} />
       {isSample && <StatusLabel tone="neutral">Includes sample data</StatusLabel>}
       <ActionButton
-        label="Add Job Screenshot"
+        label="Add Job"
+        href="/jobs/new"
         variant="contained"
-        startIcon={<AddPhotoIcon />}
+        startIcon={<AddIcon />}
         className={styles.addButton}
       />
       <AccountMenu name={user.name} email={user.email} />

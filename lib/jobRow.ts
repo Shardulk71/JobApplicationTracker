@@ -22,8 +22,8 @@ export type JobRow = {
 function getLatestNews(job: Omit<Job, "latestNews">): Job["latestNews"] {
   if (job.needsReview) {
     const count = getFieldsToCheck(getReviewDetails(job)).length;
-    const summary = ["Captured from screenshot", count > 0 && `${pluralize(count, "detail")} to check`];
-    return { type: "screenshot", summary: summary.filter(Boolean).join(" · ") };
+    const summary = ["Added from job post", count > 0 && `${pluralize(count, "detail")} to check`];
+    return { type: "added", summary: summary.filter(Boolean).join(" · ") };
   }
   if (job.status === "saved") return { type: "notApplied", summary: "Not applied yet" };
   return { type: "waiting", summary: "No updates yet" };

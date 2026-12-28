@@ -44,7 +44,7 @@ type JobReviewProps = {
   postText: PostTextLine[] | null;
 };
 
-/** Lets the user fix what was read from a screenshot before the job is saved. */
+/** Lets the user fix what was read from a job post, then confirm the job. */
 export function JobReview({ job, postText }: JobReviewProps) {
   const router = useRouter();
   const showNotice = useNotice();
@@ -135,7 +135,7 @@ export function JobReview({ job, postText }: JobReviewProps) {
                       name={field}
                       value={details[field]}
                       onChange={(value) => setDetails((current) => ({ ...current, [field]: value }))}
-                      placeholder={notFound.includes(field) ? "Not found in the screenshot" : undefined}
+                      placeholder={notFound.includes(field) ? "Not found in the job post" : undefined}
                       required={Boolean(requiredMessage)}
                       warning={isBlank ? "Not confirmed. Add it or leave it blank" : undefined}
                       error={isBlank ? requiredMessage : undefined}

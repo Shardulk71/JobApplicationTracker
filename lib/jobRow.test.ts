@@ -19,7 +19,7 @@ const ROW: JobRow = {
 
 test("a job to review says how many details to check", () => {
   const job = toJob(ROW, NOW);
-  assert.equal(job.latestNews.summary, "Captured from screenshot · 3 details to check");
+  assert.equal(job.latestNews.summary, "Added from job post · 3 details to check");
   assert.equal(job.lastActivity, "14m ago");
   assert.equal(job.salary, "");
   assert.equal(job.workplace, undefined);

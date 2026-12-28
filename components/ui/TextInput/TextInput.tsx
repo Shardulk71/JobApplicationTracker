@@ -13,6 +13,8 @@ type TextInputProps = {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  /** Makes a tall box for longer text, this many lines high. */
+  rows?: number;
   required?: boolean;
   autoFocus?: boolean;
   /** Something to look at that does not stop the user, such as a missing detail. */
@@ -29,6 +31,7 @@ export function TextInput({
   value,
   onChange,
   placeholder,
+  rows,
   required = false,
   autoFocus,
   warning,
@@ -54,6 +57,8 @@ export function TextInput({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         autoFocus={autoFocus}
+        multiline={rows !== undefined}
+        rows={rows}
         slotProps={{
           input: {
             "aria-describedby": message ? messageId : undefined,
@@ -62,7 +67,7 @@ export function TextInput({
           },
         }}
         classes={{ input: styles.input, notchedOutline: styles.outline }}
-        className={styles.field}
+        className={clsx(styles.field, rows !== undefined && styles.tall)}
       />
       {message && (
         <FormHelperText id={messageId} className={styles.message}>

@@ -6,7 +6,7 @@ import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
 import { CardGrid } from "@/components/ui/CardGrid/CardGrid";
 import { EmptyState } from "@/components/ui/EmptyState/EmptyState";
-import { AddImageIcon, SearchIcon } from "@/components/ui/icons/icons";
+import { AddIcon, SearchIcon } from "@/components/ui/icons/icons";
 import { SearchField } from "@/components/ui/SearchField/SearchField";
 import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedControl";
 import { JobCard, type JobWithOutreach } from "@/features/jobs/JobCard/JobCard";
@@ -42,10 +42,10 @@ export function JobList({ jobs }: { jobs: JobWithOutreach[] }) {
       <>
         {heading}
         <EmptyState
-          icon={<AddImageIcon />}
+          icon={<AddIcon />}
           title="Add Your First Job"
-          description="Drop a LinkedIn job post screenshot. You check the details before it is saved."
-          action={<ActionButton label="Upload Screenshot" variant="contained" />}
+          description="Paste a job post to see its skills and your match."
+          action={<ActionButton label="Add Job" href="/jobs/new" variant="contained" />}
         />
       </>
     );

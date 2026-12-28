@@ -79,7 +79,7 @@ export const SAMPLE_JOBS: Job[] = [
       { name: "Next.js", mustHave: false, result: "missing" },
     ],
     needsReview: true,
-    latestNews: { type: "screenshot", summary: "Captured from screenshot · 2 details to check" },
+    latestNews: { type: "added", summary: "Added from job post · 2 details to check" },
     lastActivity: "14m ago",
   },
   {
@@ -344,7 +344,7 @@ export const SAMPLE_CONTACTS: Contact[] = [
 export const SAMPLE_UPDATES: Update[] = [
   { id: "u1", jobId: "figma", summary: "Recruiter sent panel interview times for Friday", actionLabel: "Open Job" },
   { id: "u2", jobId: "figma", contactId: "sarah", summary: "Offered to refer & shared panel prep tips", actionLabel: "Reply" },
-  { id: "u3", jobId: "vercel", summary: "Captured from screenshot · 81% match · 2 details to check", actionLabel: "Review" },
+  { id: "u3", jobId: "vercel", summary: "Added from job post · 81% match · 2 details to check", actionLabel: "Review" },
   { id: "u4", jobId: "plaid", contactId: "priya", summary: "New LinkedIn message · open LinkedIn to read it", actionLabel: "Mark as Replied" },
   { id: "u5", jobId: "stripe", contactId: "jordan", summary: "No reply in 3 days", actionLabel: "Follow Up" },
   { id: "u6", jobId: "stripe", summary: "Recruiter confirmed 30-min intro call for Monday", actionLabel: "Open Job" },

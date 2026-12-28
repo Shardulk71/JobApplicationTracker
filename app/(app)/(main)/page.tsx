@@ -4,8 +4,8 @@ import { Greeting } from "@/features/home/Greeting/Greeting";
 import { NextUpCard } from "@/features/home/NextUpCard/NextUpCard";
 import { PipelineCard } from "@/features/home/PipelineCard/PipelineCard";
 import { RecentUpdates } from "@/features/home/RecentUpdates/RecentUpdates";
-import { ScreenshotCard } from "@/features/home/ScreenshotCard/ScreenshotCard";
 import { SkillGapsCard } from "@/features/home/SkillGapsCard/SkillGapsCard";
+import { PasteJobCard } from "@/features/jobs/PasteJobCard/PasteJobCard";
 import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs, getNextUp, getUpdates } from "@/lib/data/tracker";
 import { CHAT_STATUSES, JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
@@ -54,7 +54,7 @@ export default async function HomePage() {
       <div className={styles.details}>
         <RecentUpdates updates={updatesWithDetails} />
         <div className={styles.sidebar}>
-          <ScreenshotCard />
+          <PasteJobCard rows={5} />
           <SkillGapsCard gaps={getTopSkillGaps(jobs)} jobCount={jobs.length} />
         </div>
       </div>

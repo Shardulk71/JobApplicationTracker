@@ -1,0 +1,13 @@
+.pasteJobCard {
+  gap: var(--space-3);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.submit {
+  border-radius: var(--radius-xl);
+}

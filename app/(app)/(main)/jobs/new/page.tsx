@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
+import { ScreenshotCard } from "@/features/home/ScreenshotCard/ScreenshotCard";
+import { PasteJobCard } from "@/features/jobs/PasteJobCard/PasteJobCard";
+import { requireUser } from "@/lib/auth";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = { title: "Add Job" };
+
+export default async function AddJobPage() {
+  await requireUser();
+
+  return (
+    <>
+      <PageHeading title="Add Job" description="Paste a job post to see its skills and your match" />
+      <div className={styles.columns}>
+        <PasteJobCard rows={16} />
+        <ScreenshotCard />
+      </div>
+    </>
+  );
+}

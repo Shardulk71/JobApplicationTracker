@@ -26,6 +26,15 @@
   font: 400 14px/20px var(--font-family-body);
 }
 
+.tall {
+  padding: 0;
+}
+
+.tall .input {
+  height: auto;
+  padding-block: var(--space-3);
+}
+
 .input::placeholder {
   color: var(--mui-palette-text-secondary);
   opacity: 1;

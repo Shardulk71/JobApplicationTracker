@@ -7,7 +7,7 @@ import { getFieldsToCheck, getReviewDetails, getSkillNote, hasSkillNamed, parseR
 
 const SQL: Skill = { name: "SQL", mustHave: true, result: "partly", proof: "Course project only" };
 
-test("details not found in the screenshot need checking until they are filled in", () => {
+test("details not found in the job post need checking until they are filled in", () => {
   const vercel = SAMPLE_JOBS.find((job) => job.id === "vercel");
   assert.ok(vercel);
   const details = getReviewDetails(vercel);

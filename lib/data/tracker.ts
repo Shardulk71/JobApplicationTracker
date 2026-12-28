@@ -66,7 +66,7 @@ export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
   };
 }
 
-/** The text read from a job's screenshot, for the review screen. */
+/** The highlighted job post, for the review screen. */
 export async function getPostText(jobId: string): Promise<PostTextLine[] | null> {
   const user = await requireUser();
   if (!isJobId(jobId)) return null;

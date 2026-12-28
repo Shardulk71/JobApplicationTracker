@@ -26,7 +26,7 @@ export function DiscardDialog({ open, isPending, onConfirm, onClose }: DiscardDi
       <Typography id={titleId} variant="h3" component="h2">
         Discard This Job?
       </Typography>
-      <Typography>This deletes the job and the text read from your screenshot. You cannot undo it.</Typography>
+      <Typography>This deletes the job and the text of its post. You cannot undo it.</Typography>
       <div className={styles.actions}>
         <Button variant="neutral" size="small" onClick={onClose}>
           Keep Job

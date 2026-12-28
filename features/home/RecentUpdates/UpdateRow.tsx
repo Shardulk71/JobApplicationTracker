@@ -1,5 +1,5 @@
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
-import { AddImageIcon, MailIcon, WorkIcon } from "@/components/ui/icons/icons";
+import { BookmarkIcon, MailIcon, WorkIcon } from "@/components/ui/icons/icons";
 import { ListRow } from "@/components/ui/ListRow/ListRow";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
@@ -11,7 +11,7 @@ import type { JobStatus } from "@/lib/types";
 import type { UpdateWithDetails } from "./RecentUpdates";
 
 const JOB_ICONS: Record<JobStatus, typeof MailIcon> = {
-  saved: AddImageIcon,
+  saved: BookmarkIcon,
   applied: MailIcon,
   screening: MailIcon,
   interviewing: WorkIcon,

@@ -1,18 +1,16 @@
 import Typography from "@mui/material/Typography";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import type { PostTextLine } from "@/lib/types";
 import styles from "./PostText.module.css";
 
 const LINE_TAGS = { title: "h3", heading: "h4", body: "p" } as const satisfies Record<PostTextLine["style"], string>;
 
-/** The text read from the screenshot, to compare with the details. The image itself is never kept. */
+/** The job post, to compare with the details. */
 export function PostText({ lines }: { lines: PostTextLine[] | null }) {
   return (
     <SectionCard
-      title="Text From Your Screenshot"
+      title="Job Post"
       titleStyle="compact"
-      aside={<ActionButton label="Replace" aria-label="Replace Screenshot" variant="text" />}
       className={styles.postText}
     >
       {lines ? (
@@ -42,10 +40,11 @@ export function PostText({ lines }: { lines: PostTextLine[] | null }) {
       ) : (
         <Typography>No text is available for this job.</Typography>
       )}
-      <Typography variant="body2" color="textSecondary">
-        {lines && "Outlined words filled in the details. Terracotta means check it. "}
-        Your screenshot is never stored.
-      </Typography>
+      {lines && (
+        <Typography variant="body2" color="textSecondary">
+          Outlined words filled in the details. Terracotta means check it.
+        </Typography>
+      )}
     </SectionCard>
   );
 }

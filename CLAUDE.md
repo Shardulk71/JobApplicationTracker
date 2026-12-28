@@ -24,6 +24,7 @@ Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private 
 - The browser talks only to our Next.js server, never to Supabase.
 - Supabase provides the PostgreSQL database and Google sign-in. Do not use its ready-made data API; keep it turned off and query the database from our server.
 - A direct database connection can bypass row level security. Run user queries with a restricted role and the signed-in user's ID, so the database still enforces privacy. Test that one user cannot read another's data.
+- Users add a job by pasting the text of the post. Reading screenshots comes later.
 - Never store screenshots. Read them in memory, send them to the AI for parsing, then discard them. Do not write them to disk, storage or logs. The text and details read from them are saved right away as a job that needs review, so the user can leave and finish later.
 
 ## Database
@@ -38,7 +39,7 @@ Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private 
 - Do not store the match %. Calculate it from `job_skills`.
 - Null means "not confirmed".
 - `jobs.full_description` keeps the whole job post, and the user can open it from the job page.
-- A job read from a screenshot is stored privately with `needs_review` true until the user confirms it. `review_text` holds its highlighted text and must be cleared on save. Discard deletes the job, after asking the user to confirm.
+- A newly added job is stored privately with `needs_review` true until the user confirms it. `review_text` holds its highlighted text and must be cleared on save. Discard deletes the job, after asking the user to confirm.
 
 ## Code conventions
 - React function components only, no classes.
