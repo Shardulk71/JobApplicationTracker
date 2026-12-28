@@ -1,1 +1,34 @@
-# JobApplicationTracker
+# Brewline (working name)
+
+A job search and coffee chat tracker.
+
+## Run it
+
+1. Install Node.js 24 or later, then run `npm install`.
+2. Copy `.env.example` to `.env` and fill in the values (see below).
+3. Run `npm run dev` and open http://localhost:3000.
+
+## Set up Google sign-in
+
+1. Create a project at [supabase.com](https://supabase.com). Copy its URL and publishable key into `.env`.
+2. In Supabase, open Authentication, then the Google provider. Copy the callback URL shown there.
+3. In [Google Cloud Console](https://console.cloud.google.com), set up the consent screen, then create an OAuth client of type "Web application". Add the callback URL from step 2 as an authorized redirect URI.
+4. Paste the Google client ID and secret into the Google provider in Supabase and turn it on.
+5. In Supabase, under Authentication, URL Configuration, add `http://localhost:3000/auth/callback` as a redirect URL.
+6. Restart the app.
+
+Do not add Gmail permissions here. Connecting Gmail will be a separate step.
+
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `app/` | Pages and sign-in routes |
+| `components/` | Shared UI, each with its own CSS file |
+| `theme/` | Colors, fonts and MUI settings |
+| `lib/` | Logic with no UI, such as the match formula |
+| `design/` | Design system and reference screens |
+
+## Checks
+
+`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`

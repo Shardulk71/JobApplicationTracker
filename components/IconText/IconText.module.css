@@ -1,0 +1,32 @@
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  font-size: 20px;
+}
+
+.primary {
+  color: var(--mui-palette-primary-main);
+}
+
+.tertiary {
+  color: var(--mui-palette-tertiary-main);
+}
+
+.small {
+  gap: 12px;
+}
+
+.small .icon {
+  font-size: 18px;
+}
+
+.small .title {
+  font-size: 12px;
+  line-height: 18px;
+}

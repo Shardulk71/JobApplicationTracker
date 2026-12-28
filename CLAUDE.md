@@ -17,5 +17,14 @@ A job search and coffee chat tracker that anyone can sign up for, using Google s
 - API keys live in `.env`, which is in `.gitignore`, and are used only on the server.
 - Keep the app name in one place so it is easy to change.
 
-## Suggested setup (not final)
-Next.js, Supabase and Vercel, with a private GitHub repository.
+## Setup
+Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private GitHub repository are suggested, not final. Next.js 16 differs from older versions, so check `node_modules/next/dist/docs/` before using its APIs.
+
+## Code conventions
+- React function components only, no classes.
+- Use a ready-made MUI component before building one.
+- Keep styling out of components: no `sx` or `style` props. Design tokens go in `theme/theme.ts`; layout and component styles go in a `*.module.css` file beside the component.
+- In CSS, use the MUI variables (such as `--mui-palette-primary-main`), not hex colors.
+- Desktop first. Use flexible grids and avoid fixed page widths, so phone layouts can be added with media queries.
+- Put shared UI in `components/`, and logic with no UI in `lib/`, with tests.
+- Before finishing, run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`.

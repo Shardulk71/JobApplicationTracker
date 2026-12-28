@@ -1,0 +1,23 @@
+.root {
+  min-height: 52px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+}
+
+.root:hover {
+  background: var(--mui-palette-primary-onContainer);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--mui-palette-background-paper);
+}
+
+.root .logoIcon {
+  font-size: 16px;
+}
