@@ -20,6 +20,12 @@ A job search and coffee chat tracker that anyone can sign up for, using Google s
 ## Setup
 Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private GitHub repository are suggested, not final. Next.js 16 differs from older versions, so check `node_modules/next/dist/docs/` before using its APIs.
 
+## Backend decisions
+- The browser talks only to our Next.js server, never to Supabase.
+- Supabase provides the PostgreSQL database and Google sign-in. Do not use its ready-made data API; keep it turned off and query the database from our server.
+- A direct database connection can bypass row level security. Run user queries with a restricted role and the signed-in user's ID, so the database still enforces privacy. Test that one user cannot read another's data.
+- Never store screenshots. Read them in memory, send them to the AI for parsing, then discard them. Do not write them to disk, storage or logs. Save only the details the user confirms.
+
 ## Code conventions
 - React function components only, no classes.
 - Use a ready-made MUI component before building one.

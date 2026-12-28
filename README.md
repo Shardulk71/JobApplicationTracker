@@ -10,7 +10,7 @@ A job search and coffee chat tracker.
 
 ## Set up Google sign-in
 
-1. Create a project at [supabase.com](https://supabase.com). Copy its URL and publishable key into `.env`.
+1. Create a project at [supabase.com](https://supabase.com). Turn off the Data API, since only our server reads the database. Copy its URL and publishable key into `.env`.
 2. In Supabase, open Authentication, then the Google provider. Copy the callback URL shown there.
 3. In [Google Cloud Console](https://console.cloud.google.com), set up the consent screen, then create an OAuth client of type "Web application". Add the callback URL from step 2 as an authorized redirect URI.
 4. Paste the Google client ID and secret into the Google provider in Supabase and turn it on.
