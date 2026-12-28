@@ -1,7 +1,9 @@
 .reviewLabel {
-  --status-label-color: var(--mui-palette-text-primary);
+  padding: 2px var(--space-2) 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--tone-container);
 }
 
 .icon {
-  font-size: 16px;
+  font-size: 14px;
 }

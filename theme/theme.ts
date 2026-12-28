@@ -23,6 +23,7 @@ declare module "@mui/material/styles" {
     neutral: PaletteColor;
     violet: PaletteColor;
     amber: PaletteColor;
+    orange: PaletteColor;
     surface: { low: string; medium: string };
   }
   interface PaletteOptions {
@@ -30,6 +31,7 @@ declare module "@mui/material/styles" {
     neutral: SimplePaletteColorOptions;
     violet: SimplePaletteColorOptions;
     amber: SimplePaletteColorOptions;
+    orange: SimplePaletteColorOptions;
     surface: { low: string; medium: string };
   }
 }
@@ -61,6 +63,8 @@ export const theme = createTheme({
     // For statuses only, never for buttons or decoration
     violet: { main: "#654A8E", contrastText: "#FFFFFF", container: "#EBE1F8", onContainer: "#3A2560" },
     amber: { main: "#8A5B00", contrastText: "#FFFFFF", container: "#FFEAC2", onContainer: "#523500" },
+    // Only for "Needs review"
+    orange: { main: "#9A4A00", contrastText: "#FFFFFF", container: "#FFDDB3", onContainer: "#5C2C00" },
     background: { default: "#F7F9FC", paper: "#FFFFFF" },
     surface: { low: "#EFF3F8", medium: "#E7ECF4" },
     text: { primary: "#1E242B", secondary: "#5B6470" },

@@ -37,6 +37,10 @@ colors:
   on-amber: "#FFFFFF"
   amber-container: "#FFEAC2"
   on-amber-container: "#523500"
+  orange: "#9A4A00"
+  on-orange: "#FFFFFF"
+  orange-container: "#FFDDB3"
+  on-orange-container: "#5C2C00"
   neutral: "#A3AEBC"
   surface: "#F7F9FC"
   surface-container-lowest: "#FFFFFF"
@@ -60,6 +64,7 @@ A status color has the same meaning for jobs and coffee chats, so people only le
 | Green `#2F6B4F` | Great outcome | Offer | Offered to Refer |
 | Red `#A83836` | Closed | Rejected | Declined |
 
+- "Needs review" is orange `#9A4A00` on `#FFDDB3`, and nothing else uses this orange. It is filled because it asks the user to act. Job and chat statuses stay as a dot and text.
 - Skill answers use muted shades: sage for Yes, amber for Somewhat, red for No.
 - Apart from skill answers, violet and amber are for statuses only. Never use them for buttons, links or decoration.
 - Always show the written status label with its color.

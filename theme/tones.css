@@ -61,3 +61,11 @@
   --tone-container: var(--mui-palette-amber-container);
   --tone-on-container: var(--mui-palette-amber-onContainer);
 }
+
+/* "Needs review" only */
+[data-tone="orange"] {
+  --tone-main: var(--mui-palette-orange-main);
+  --tone-fill: var(--mui-palette-orange-main);
+  --tone-container: var(--mui-palette-orange-container);
+  --tone-on-container: var(--mui-palette-orange-onContainer);
+}
