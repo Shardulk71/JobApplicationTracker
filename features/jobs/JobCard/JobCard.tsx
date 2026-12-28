@@ -17,7 +17,7 @@ import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
 import { calculateMatch } from "@/lib/match";
-import { getJobPath } from "@/lib/routes";
+import { getJobPath, getReviewPath } from "@/lib/routes";
 import { JOB_STATUSES } from "@/lib/status";
 import type { Job, JobNewsType } from "@/lib/types";
 import styles from "./JobCard.module.css";
@@ -85,8 +85,7 @@ export function JobCard({ job, className }: JobCardProps) {
           </div>
           <ActionButton
             label={actionLabel}
-            // The review screen does not exist yet.
-            href={job.needsReview ? undefined : getJobPath(job.id)}
+            href={job.needsReview ? getReviewPath(job.id) : getJobPath(job.id)}
             aria-label={`${actionLabel} ${job.title} at ${job.company}`}
             variant="text"
             showArrow

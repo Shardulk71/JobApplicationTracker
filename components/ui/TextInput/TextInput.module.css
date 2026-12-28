@@ -1,0 +1,64 @@
+.textInput {
+  --text-input-border: var(--field-border);
+
+  gap: 6px;
+  min-width: 0;
+}
+
+.hasMessage {
+  --text-input-border: var(--tone-main);
+}
+
+.label {
+  color: var(--mui-palette-text-primary);
+  font: 600 12px/18px var(--font-family-body);
+}
+
+.field {
+  border-radius: var(--radius-lg);
+  background: var(--mui-palette-background-paper);
+}
+
+.input {
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 14px;
+  font: 400 14px/20px var(--font-family-body);
+}
+
+.input::placeholder {
+  color: var(--mui-palette-text-secondary);
+  opacity: 1;
+}
+
+/* The field itself shows focus through its border. */
+.input:focus-visible {
+  outline: none;
+}
+
+.outline,
+.field:hover .outline {
+  border-color: var(--text-input-border);
+}
+
+.hasMessage .outline {
+  border-width: 2px;
+}
+
+.field:focus-within .outline {
+  border-width: 2px;
+  border-color: var(--mui-palette-primary-main);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--tone-main);
+  font: 500 12px/18px var(--font-family-body);
+}
+
+.messageIcon {
+  font-size: 16px;
+}

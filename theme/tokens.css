@@ -38,6 +38,7 @@
 
   /* Lines */
   --card-border: color-mix(in srgb, var(--mui-palette-divider) 70%, transparent);
+  --field-border: color-mix(in srgb, var(--mui-palette-text-secondary) 72%, var(--mui-palette-background-paper));
   --hairline: color-mix(in srgb, var(--mui-palette-divider) 50%, transparent);
 
   /* Page frame */

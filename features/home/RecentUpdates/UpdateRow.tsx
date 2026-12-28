@@ -4,7 +4,7 @@ import { ListRow } from "@/components/ui/ListRow/ListRow";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
-import { getJobPath } from "@/lib/routes";
+import { getJobPath, getReviewPath } from "@/lib/routes";
 import { CHAT_STATUSES, JOB_STATUSES } from "@/lib/status";
 import { getInitials } from "@/lib/text";
 import type { JobStatus } from "@/lib/types";
@@ -68,8 +68,7 @@ export function UpdateRow({ update, isHighlighted }: UpdateRowProps) {
       action={
         <ActionButton
           label={actionLabel}
-          // The review screen does not exist yet.
-          href={job.needsReview ? undefined : getJobPath(job.id)}
+          href={job.needsReview ? getReviewPath(job.id) : getJobPath(job.id)}
           variant={variant}
           showArrow
         />

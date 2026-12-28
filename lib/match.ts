@@ -4,6 +4,8 @@ export type Skill = {
   name: string;
   mustHave: boolean;
   result: SkillResult;
+  /** The part of the user's resume behind the result. Left out when there is none. */
+  proof?: string;
 };
 
 const RESULT_POINTS: Record<SkillResult, number> = { has: 1, partly: 0.5, missing: 0 };

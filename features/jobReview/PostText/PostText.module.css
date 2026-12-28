@@ -1,0 +1,42 @@
+.postText {
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--mui-palette-surface-low);
+  font: 400 14px/24px var(--font-family-body);
+}
+
+.title,
+.heading,
+.body {
+  margin: 0;
+  font: inherit;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.heading {
+  font-weight: 700;
+}
+
+.highlight {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: none;
+  box-shadow: 0 0 0 2px var(--tone-main);
+  color: inherit;
+  /* Draws a full outline on each line when the words wrap. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

@@ -24,6 +24,8 @@ export type Job = {
   /** How the work is done, such as "Hybrid". Left out when the post does not say. */
   workplace?: string;
   salary: string;
+  /** Display text, such as "Jan 15". Left out when the post does not say. */
+  deadline?: string;
   status: JobStatus;
   /** Skills the job asks for, compared with the user's resume. The match score comes from these. */
   skills: Skill[];
@@ -52,6 +54,15 @@ export type JobDetails = {
   /** People found by the last search. They become contacts once the user reaches out. */
   leads: Lead[];
 };
+
+/** One line of the text read from a screenshot. The screenshot itself is never stored. */
+export type PostTextLine = {
+  style: "title" | "heading" | "body";
+  parts: PostTextPart[];
+};
+
+/** Marked words filled in the details. "check" means the user should look closely. */
+export type PostTextPart = string | { text: string; mark: "found" | "check" };
 
 export type NewsItem = {
   id: string;
