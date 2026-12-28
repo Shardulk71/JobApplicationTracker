@@ -14,7 +14,7 @@ export default async function ResumePage() {
 
   return (
     <>
-      <PageHeading title="My Resume" description="We keep insights to compare with each job post, not your resume" />
+      <PageHeading title="My Resume" description="We keep structured insights to compare with each job post, never your raw resume" />
       <div className={styles.cards}>
         {insights && <ResumeInsights insights={insights} />}
         <ResumeForm isReplacing={insights !== null} userName={user.name} />

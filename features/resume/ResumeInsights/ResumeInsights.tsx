@@ -1,27 +1,43 @@
 "use client";
 
 import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import { useState, useTransition } from "react";
-import { deleteResumeInsights } from "@/app/(app)/(main)/resume/actions";
+import { useOptimistic, useState, useTransition } from "react";
+import { deleteResumeInsights, removeResumeInsight } from "@/app/(app)/(main)/resume/actions";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog/ConfirmDialog";
 import { useNotice } from "@/components/ui/Notice/NoticeProvider";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import type { ResumeInsight } from "@/lib/resumeReading";
+import { getInsightKind, type ResumeInsight } from "@/lib/resumeReading";
 import { pluralize } from "@/lib/text";
+import { CredentialList } from "./CredentialList";
+import { InsightChips } from "./InsightChips";
+import { InsightGroup } from "./InsightGroup";
 import styles from "./ResumeInsights.module.css";
+import { WorkCarousel } from "./WorkCarousel";
 
-const GROUPS: { kind: ResumeInsight["kind"]; label: string }[] = [
-  { kind: "role", label: "Jobs" },
-  { kind: "responsibility", label: "What You Did" },
-  { kind: "skill", label: "Skills and Education" },
-];
-
-/** Everything kept from the resume, so the user can see it and delete it. */
-export function ResumeInsights({ insights }: { insights: ResumeInsight[] }) {
+/** Everything kept from the resume, so the user can see it and remove any of it. */
+export function ResumeInsights({ insights: saved }: { insights: ResumeInsight[] }) {
   const showNotice = useNotice();
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPending, startTransition] = useTransition();
+  // An item disappears at once, and comes back if it could not be removed.
+  const [insights, hideInsight] = useOptimistic(saved, (current, removed: ResumeInsight) =>
+    current.filter((insight) => insight !== removed),
+  );
+
+  const ofKind = (...kinds: ResumeInsight["kind"][]) =>
+    insights.filter((insight) => kinds.includes(getInsightKind(insight)));
+  const jobs = ofKind("role");
+  const work = ofKind("responsibility");
+  const skills = ofKind("skill");
+  const credentials = [...ofKind("degree"), ...ofKind("certification")];
+
+  function removeInsight(insight: ResumeInsight) {
+    startTransition(async () => {
+      hideInsight(insight);
+      const isRemoved = await removeResumeInsight(insight).catch(() => false);
+      showNotice(isRemoved ? `Removed ${insight.name}.` : `Could not remove ${insight.name}. Please try again.`);
+    });
+  }
 
   function handleDelete() {
     setIsDeleting(false);
@@ -35,37 +51,47 @@ export function ResumeInsights({ insights }: { insights: ResumeInsight[] }) {
     <SectionCard
       title="What We Keep"
       titleStyle="compact"
-      subtitle={`${pluralize(insights.length, "insight")}, each with the words that show it`}
+      subtitle={`${pluralize(insights.length, "insight")} from your resume`}
       aside={
-        <Button variant="neutral" size="small" disabled={isPending} onClick={() => setIsDeleting(true)}>
+        <Button
+          variant="outlined"
+          color="error"
+          size="small"
+          disabled={isPending}
+          onClick={() => setIsDeleting(true)}
+          className={styles.delete}
+        >
           Delete Insights
         </Button>
       }
     >
-      {GROUPS.map(({ kind, label }) => {
-        const group = insights.filter((insight) => insight.kind === kind);
-        return (
-          group.length > 0 && (
-            <div key={kind} className={styles.group}>
-              <Typography variant="overline" component="h3" color="textSecondary">
-                {label}
-              </Typography>
-              <ul className={styles.insights}>
-                {group.map(({ name, proof }) => (
-                  <li key={`${name} ${proof}`} className={styles.insight}>
-                    <Typography variant="subtitle1" component="p">
-                      {name}
-                    </Typography>
-                    <Typography variant="body2" color="textSecondary">
-                      “{proof}”
-                    </Typography>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        );
-      })}
+      <InsightGroup label="Jobs" count={jobs.length}>
+        {(heading) => (
+          <>
+            {heading}
+            <InsightChips insights={jobs} onRemove={removeInsight} />
+          </>
+        )}
+      </InsightGroup>
+      <InsightGroup label="What You Did" count={work.length}>
+        {(heading) => <WorkCarousel heading={heading} label="What You Did" insights={work} onRemove={removeInsight} />}
+      </InsightGroup>
+      <InsightGroup label="Skills" count={skills.length}>
+        {(heading) => (
+          <>
+            {heading}
+            <InsightChips insights={skills} onRemove={removeInsight} />
+          </>
+        )}
+      </InsightGroup>
+      <InsightGroup label="Education & Certifications" count={credentials.length}>
+        {(heading) => (
+          <>
+            {heading}
+            <CredentialList insights={credentials} onRemove={removeInsight} />
+          </>
+        )}
+      </InsightGroup>
       <ConfirmDialog
         open={isDeleting}
         title="Delete Your Insights?"

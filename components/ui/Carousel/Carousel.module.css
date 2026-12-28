@@ -1,0 +1,81 @@
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Keeps the text as written, "of" included. */
+.position {
+  text-transform: none;
+}
+
+.arrow {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  color: var(--mui-palette-text-primary);
+}
+
+.arrow:disabled {
+  color: var(--mui-palette-action-disabled);
+}
+
+.icon {
+  font-size: 18px;
+}
+
+/* Three items fit on a wide screen, fewer on a narrow one. */
+.items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(min(100%, 280px), calc((100% - 2 * var(--space-6)) / 3));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.items > * {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+/* A line in the middle of the gap. The first item in view hides its own, because it falls outside the list. */
+.items > * + *::before {
+  position: absolute;
+  inset: 0 auto 0 calc(-0.5 * var(--space-6));
+  border-left: 1px solid var(--hairline);
+  content: "";
+}
+
+@media (hover: none) {
+  .arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items {
+    scroll-behavior: auto;
+  }
+}

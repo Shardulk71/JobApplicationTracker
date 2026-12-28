@@ -11,4 +11,5 @@ test("pasted text must be text, not blank and not too long", () => {
 
 test("characters the database or our patterns cannot use are removed", () => {
   assert.equal(cleanPastedText(" one\0\r\ntwo\n"), "one\ntwo");
+  assert.equal(cleanPastedText("Con\uFB01gured\u200B re\u00ADports"), "Configured reports");
 });

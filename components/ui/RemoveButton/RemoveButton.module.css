@@ -1,0 +1,26 @@
+.removeButton {
+  --remove-button-size: 20px;
+
+  flex: none;
+  width: var(--remove-button-size);
+  height: var(--remove-button-size);
+  padding: 0;
+  color: var(--mui-palette-text-secondary);
+}
+
+.icon {
+  font-size: 13px;
+}
+
+/* Easier to click than it looks. Nothing sticks out on the right, where it would make a list scroll too far. */
+.removeButton::after {
+  position: absolute;
+  inset: -4px 0 -4px -8px;
+  content: "";
+}
+
+@media (hover: none) {
+  .removeButton::after {
+    inset: -10px 0 -10px -20px;
+  }
+}

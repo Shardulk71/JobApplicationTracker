@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatTimeAgo, getFirstName, getInitials, getTimeGreeting, isSameText, joinParts, pluralize } from "./text.ts";
+import { formatTimeAgo, getFirstName, getInitials, getTimeGreeting, isSameText, joinParts, pluralize, shorten } from "./text.ts";
 
 test("initials use the first and last names", () => {
   assert.equal(getInitials("Akib Rahman"), "AR");
@@ -41,4 +41,10 @@ test("text is compared without case or outer spaces", () => {
 test("the greeting follows the time of day", () => {
   const at = (hour: number) => getTimeGreeting(new Date(2026, 0, 1, hour));
   assert.deepEqual([at(11), at(12), at(18)], ["Good morning", "Good afternoon", "Good evening"]);
+});
+
+test("long text is cut after a whole word", () => {
+  assert.equal(shorten("Built reports", 13), "Built reports");
+  assert.equal(shorten("Built reports, then dashboards", 18), "Built reports…");
+  assert.equal(shorten("abcdef", 3), "abc…");
 });

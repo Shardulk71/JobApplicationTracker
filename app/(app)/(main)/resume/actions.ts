@@ -9,7 +9,7 @@ import { askGemini } from "@/lib/gemini";
 import { cleanPastedText } from "@/lib/pastedText";
 import { redactContactDetails } from "@/lib/redact";
 import { getResumeError } from "@/lib/resume";
-import { parseResumeInsights, RESUME_INSTRUCTIONS, RESUME_SCHEMA } from "@/lib/resumeReading";
+import { parseResumeInsights, RESUME_INSTRUCTIONS, RESUME_SCHEMA, type ResumeInsight } from "@/lib/resumeReading";
 
 type ReadResumeResult = { insightCount: number } | { error: string };
 
@@ -38,6 +38,26 @@ export async function readResume(text: string, hasConsented: boolean): Promise<R
   );
   revalidatePath("/", "layout");
   return { insightCount: insights.length };
+}
+
+/** Removes one insight. Removing the last one deletes the record, as if the user had deleted everything. */
+export async function removeResumeInsight(insight: Pick<ResumeInsight, "kind" | "name" | "proof">): Promise<boolean> {
+  const user = await requireUser();
+  const { kind, name, proof } = insight ?? {};
+  if (![kind, name, proof].every((value) => typeof value === "string")) return false;
+
+  await queryAsUser(user.id, async (sql) => {
+    await sql`
+      update app.resume_insights set insights = (
+        select coalesce(jsonb_agg(item order by position), '[]')
+        from jsonb_array_elements(insights) with ordinality as list(item, position)
+        where not (item->>'kind' = ${kind} and item->>'name' = ${name} and item->>'proof' = ${proof})
+      )
+      where user_id = ${user.id}`;
+    await sql`delete from app.resume_insights where user_id = ${user.id} and insights = '[]'`;
+  });
+  revalidatePath("/", "layout");
+  return true;
 }
 
 export async function deleteResumeInsights(): Promise<boolean> {

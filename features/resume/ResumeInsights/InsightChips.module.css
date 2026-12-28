@@ -1,0 +1,21 @@
+.insightChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  height: 26px;
+  background: var(--mui-palette-surface-low);
+  font-size: 12px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: calc(-1 * var(--space-2));
+}

@@ -1,4 +1,7 @@
 .form {
+  --text-input-background: var(--mui-palette-background-default);
+  --text-input-radius: var(--radius-xl);
+
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -14,6 +17,18 @@
   margin: -10px 0 0 -10px;
 }
 
-.submit {
-  align-self: flex-start;
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.beforeSending {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-self: center;
+  gap: var(--space-4);
 }

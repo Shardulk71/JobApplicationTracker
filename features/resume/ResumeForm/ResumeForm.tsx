@@ -85,10 +85,8 @@ export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
   return (
     <SectionCard title={isCleaned ? "What the AI Will Read" : pasteTitle} titleStyle="compact">
       <AiNotice>
-        Google Gemini, an outside AI service, reads this text once to list your skills, jobs and
-        responsibilities. Google may use it to improve its
-        products, and people may read it, so leave out anything private. We keep only the list. You can skip this and
-        answer each item yourself.
+        Google Gemini, an outside AI service, reads this text once to list your skills, jobs and responsibilities.
+        Google may use it to improve its products, and people may read it, so leave out anything private.
       </AiNotice>
       <form noValidate onSubmit={handleSubmit} className={styles.form}>
         <TextInput
@@ -97,47 +95,52 @@ export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
           value={text}
           onChange={handleTextChange}
           placeholder="Paste the text of your resume"
-          rows={16}
+          // Tall once cleaned, because the user has to read all of it.
+          rows={isCleaned ? 16 : 5}
           required
           error={textError}
         />
-        <Typography variant="body2" color="textSecondary" role="status">
-          {isCleaned
-            ? `${summary ?? ""} This check can miss things. Read the text and delete anything else you do not want to share, such as names of people or employers.`.trim()
-            : "Next, we remove your name, email, phone, links and address. This happens in your browser."}
-        </Typography>
-        {isCleaned && (
-          <div>
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={hasConsented}
-                  onChange={(_, checked) => {
-                    setHasConsented(checked);
-                    setConsentError(undefined);
-                  }}
-                  slotProps={{
-                    input: {
-                      "aria-describedby": consentError ? consentErrorId : undefined,
-                      "aria-invalid": Boolean(consentError),
-                    },
-                  }}
-                  className={styles.checkbox}
+        <div className={styles.footer}>
+          <div className={styles.beforeSending}>
+            <Typography variant="body2" color="textSecondary" role="status">
+              {isCleaned
+                ? `${summary ?? ""} This check can miss things. Read the text and delete anything else you do not want to share, such as names of people or employers.`.trim()
+                : "Next, we remove your name, email, phone, links and address. This happens in your browser."}
+            </Typography>
+            {isCleaned && (
+              <div>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={hasConsented}
+                      onChange={(_, checked) => {
+                        setHasConsented(checked);
+                        setConsentError(undefined);
+                      }}
+                      slotProps={{
+                        input: {
+                          "aria-describedby": consentError ? consentErrorId : undefined,
+                          "aria-invalid": Boolean(consentError),
+                        },
+                      }}
+                      className={styles.checkbox}
+                    />
+                  }
+                  label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job."
+                  className={styles.consent}
                 />
-              }
-              label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job."
-              className={styles.consent}
-            />
-            {consentError && (
-              <FormHelperText id={consentErrorId} error role="alert">
-                {consentError}
-              </FormHelperText>
+                {consentError && (
+                  <FormHelperText id={consentErrorId} error role="alert">
+                    {consentError}
+                  </FormHelperText>
+                )}
+              </div>
             )}
           </div>
-        )}
-        <Button type="submit" variant="contained" size="small" disabled={isPending} className={styles.submit}>
-          {isPending ? "Reading your resume…" : isCleaned ? "Find My Insights" : "Remove Personal Details"}
-        </Button>
+          <Button type="submit" variant="contained" size="small" disabled={isPending}>
+            {isPending ? "Reading your resume…" : isCleaned ? "Find My Insights" : "Remove Personal Details"}
+          </Button>
+        </div>
       </form>
     </SectionCard>
   );

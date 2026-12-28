@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseResumeInsights } from "./resumeReading.ts";
+import { getInsightKind, parseResumeInsights } from "./resumeReading.ts";
 
 const RESUME = "Data Analyst, Mar 2020 - 2024\nWrote SQL reports\nfor finance. Took one course in Python.\nIntern, 2019";
 const parse = (insights: unknown[]) => parseResumeInsights(JSON.stringify({ insights }), RESUME);
@@ -18,7 +18,7 @@ test("only insights with a real phrase from the resume are kept", () => {
   ]);
   assert.deepEqual(insights, [
     { kind: "skill", name: "SQL", proof: "Wrote SQL reports for finance" },
-    { kind: "responsibility", name: "Reported to finance", proof: "Wrote SQL reports" },
+    { kind: "responsibility", name: "Reported to finance", proof: "Wrote SQL reports for finance" },
   ]);
 });
 
@@ -34,4 +34,26 @@ test("an answer in the wrong format is rejected", () => {
   for (const answer of ["Sorry", "null", "{}", '{"insights":"SQL"}']) {
     assert.equal(parseResumeInsights(answer, RESUME), null);
   }
+});
+
+test("bullet points the AI left out are added, but lists of skills are not", () => {
+  const resume = "Developer\n• Built APIs for the billing team\n• Led sprint planning with two product owners\n• Languages: SQL and Python and Java\n• SQL, Python, Java, C#, Go\n• Won an award";
+  const answer = { insights: [{ kind: "responsibility", name: "Created APIs", proof: "Built APIs for the billing" }] };
+  assert.deepEqual(parseResumeInsights(JSON.stringify(answer), resume), [
+    { kind: "responsibility", name: "Created APIs", proof: "Built APIs for the billing team" },
+    {
+      kind: "responsibility",
+      name: "Led sprint planning with two product owners",
+      proof: "Led sprint planning with two product owners",
+    },
+  ]);
+});
+
+test("degrees and certifications are recognized in lists saved as skills", () => {
+  const kindOf = (name: string) => getInsightKind({ kind: "skill", name });
+  assert.equal(kindOf("Bachelor of Computer Science Co-op"), "degree");
+  assert.equal(kindOf("Certified Scrum Product Owner"), "certification");
+  assert.equal(kindOf("Microsoft Certified Azure Developer"), "certification");
+  assert.equal(kindOf("Scrum Master"), "skill");
+  assert.equal(getInsightKind({ kind: "role", name: "Certified Trainer" }), "role");
 });

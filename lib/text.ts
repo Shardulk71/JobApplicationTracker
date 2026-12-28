@@ -40,3 +40,11 @@ export function getTimeGreeting(date: Date) {
   if (hour < 12) return "Good morning";
   return hour < 18 ? "Good afternoon" : "Good evening";
 }
+
+/** Cuts long text after a whole word and adds "…". */
+export function shorten(text: string, maxLength: number) {
+  if (text.length <= maxLength) return text;
+  const cut = text.slice(0, maxLength);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : maxLength).replace(/[\s,;:.–-]+$/, "")}…`;
+}

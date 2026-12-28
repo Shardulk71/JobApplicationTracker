@@ -15,8 +15,8 @@
 }
 
 .field {
-  border-radius: var(--radius-lg);
-  background: var(--mui-palette-background-paper);
+  border-radius: var(--text-input-radius, var(--radius-lg));
+  background: var(--text-input-background, var(--mui-palette-background-paper));
 }
 
 .input {
@@ -32,6 +32,7 @@
 
 .tall .input {
   height: auto;
+  resize: vertical;
   padding-block: var(--space-3);
 }
 
