@@ -19,6 +19,13 @@ A job search and coffee chat tracker.
 
 Do not add Gmail permissions here. Connecting Gmail will be a separate step.
 
+## Set up the database
+
+1. In Supabase, open SQL Editor. Run each file in `supabase/migrations/` once, oldest first.
+2. In a new query, run `alter role app_user with password 'your-long-password';` with your own password. Never save it in the project.
+
+The app shows sample data until it is connected to these tables.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -29,6 +36,7 @@ Do not add Gmail permissions here. Connecting Gmail will be a separate step.
 | `features/` | Parts that belong to one area, such as Home or sign-in |
 | `theme/` | Colors, fonts, spacing and MUI settings |
 | `lib/` | Logic with no UI, such as the match formula, plus sample data |
+| `supabase/migrations/` | SQL files that create the database tables and privacy rules |
 | `design/` | Design system and reference screens |
 
 ## Checks
