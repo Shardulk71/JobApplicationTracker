@@ -21,11 +21,15 @@ declare module "@mui/material/styles" {
   interface Palette {
     tertiary: PaletteColor;
     neutral: PaletteColor;
+    violet: PaletteColor;
+    amber: PaletteColor;
     surface: { low: string; medium: string };
   }
   interface PaletteOptions {
     tertiary: SimplePaletteColorOptions;
     neutral: SimplePaletteColorOptions;
+    violet: SimplePaletteColorOptions;
+    amber: SimplePaletteColorOptions;
     surface: { low: string; medium: string };
   }
 }
@@ -52,8 +56,11 @@ export const theme = createTheme({
     secondary: { main: "#98482E", dark: "#6F2A14", contrastText: "#FFFFFF", container: "#FFE0D6", onContainer: "#6F2A14" },
     tertiary: { main: "#2F6B4F", dark: "#164530", contrastText: "#FFFFFF", container: "#D6F5E3", onContainer: "#164530" },
     error: { main: "#A83836", dark: "#6E0A12", contrastText: "#FFFFFF", container: "#FFDAD7", onContainer: "#6E0A12" },
-    info: { main: "#4F6F94", contrastText: "#FFFFFF", container: "#E7ECF4", onContainer: "#1E242B" },
+    info: { main: "#3A6287", contrastText: "#FFFFFF" },
     neutral: { main: "#A3AEBC", contrastText: "#1E242B", container: "#E7ECF4", onContainer: "#1E242B" },
+    // For statuses only, never for buttons or decoration
+    violet: { main: "#654A8E", contrastText: "#FFFFFF", container: "#EBE1F8", onContainer: "#3A2560" },
+    amber: { main: "#8A5B00", contrastText: "#FFFFFF", container: "#FFEAC2", onContainer: "#523500" },
     background: { default: "#F7F9FC", paper: "#FFFFFF" },
     surface: { low: "#EFF3F8", medium: "#E7ECF4" },
     text: { primary: "#1E242B", secondary: "#5B6470" },

@@ -9,7 +9,7 @@ Brewline ("Daylight Slate") is built for product managers running a high-volume,
 
 ## Colors
 
-The palette uses a slate-blue primary (`#3A6287`) for focus and navigation, a warm terracotta secondary (`#98482E`) for interviews and urgent follow-ups, and a forest-sage tertiary (`#2F6B4F`) for positive outcomes like offers, referrals, and synced states. Surfaces step subtly from cool slate (`#F7F9FC`) to pure white (`#FFFFFF`) and soft tonal containers (`#EFF3F8`, `#E7ECF4`). Never use color as the sole status signal; always pair it with a colored dot, uppercase monospace label, or icon.
+The palette uses a slate-blue primary (`#3A6287`) for focus and navigation, a warm terracotta secondary (`#98482E`) for urgent follow-ups and skill gaps, and a forest-sage tertiary (`#2F6B4F`) for positive outcomes like offers, referrals, and synced states. Surfaces step subtly from cool slate (`#F7F9FC`) to pure white (`#FFFFFF`) and soft tonal containers (`#EFF3F8`, `#E7ECF4`). Never use color as the sole status signal; always pair it with a colored dot, uppercase monospace label, or icon.
 
 ```yaml
 colors:
@@ -29,6 +29,15 @@ colors:
   on-error: "#FFFFFF"
   error-container: "#FFDAD7"
   on-error-container: "#6E0A12"
+  violet: "#654A8E"
+  on-violet: "#FFFFFF"
+  violet-container: "#EBE1F8"
+  on-violet-container: "#3A2560"
+  amber: "#8A5B00"
+  on-amber: "#FFFFFF"
+  amber-container: "#FFEAC2"
+  on-amber-container: "#523500"
+  neutral: "#A3AEBC"
   surface: "#F7F9FC"
   surface-container-lowest: "#FFFFFF"
   surface-container-low: "#EFF3F8"
@@ -37,6 +46,23 @@ colors:
   on-surface-variant: "#5B6470"
   outline-variant: "#D1D8E2"
 ```
+
+### Status colors
+
+A status color has the same meaning for jobs and coffee chats, so people only learn it once. Colors move from cool to warm to green as things progress.
+
+| Color | Meaning | Jobs | Coffee chats |
+| --- | --- | --- | --- |
+| Neutral `#A3AEBC` | Not started | Saved | — |
+| Blue `#3A6287` | Waiting | Applied | Reached Out |
+| Violet `#654A8E` | Talking | Screening Call | In Talks |
+| Amber `#8A5B00` | Meeting stage | Interviewing | Agreed to Chat |
+| Green `#2F6B4F` | Great outcome | Offer | Offered to Refer |
+| Red `#A83836` | Closed | Rejected | Declined |
+
+- Violet and amber are for statuses only. Never use them for buttons, links or decoration.
+- Always show the written status label with its color.
+- Neutral is for dots and bars. Use `on-surface-variant` for its text.
 
 ## Typography
 

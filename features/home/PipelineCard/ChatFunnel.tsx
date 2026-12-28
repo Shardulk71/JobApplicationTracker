@@ -2,6 +2,7 @@ import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
 import { ProgressBar } from "@/components/ui/ProgressBar/ProgressBar";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { CHAT_STATUSES } from "@/lib/status";
 import { toPercent, type ChatSummary } from "@/lib/summary";
 import type { Tone } from "@/theme/tone";
 import styles from "./ChatFunnel.module.css";
@@ -15,10 +16,10 @@ type ChatFunnelProps = {
 
 export function ChatFunnel({ chats, metrics, onFlip }: ChatFunnelProps) {
   const steps: { label: string; count: number; tone: Tone }[] = [
-    { label: "Reached out", count: chats.reachedOut, tone: "info" },
-    { label: "Replied", count: chats.replied, tone: "primary" },
-    { label: "Agreed to chat", count: chats.agreed, tone: "tertiary" },
-    { label: "Offered to refer", count: chats.offeredToRefer, tone: "tertiary" },
+    { label: "Reached out", count: chats.reachedOut, tone: CHAT_STATUSES.reachedOut.tone },
+    { label: "Replied", count: chats.replied, tone: CHAT_STATUSES.inTalks.tone },
+    { label: "Agreed to chat", count: chats.agreed, tone: CHAT_STATUSES.agreed.tone },
+    { label: "Offered to refer", count: chats.offeredToRefer, tone: CHAT_STATUSES.offeredToRefer.tone },
   ];
 
   return (

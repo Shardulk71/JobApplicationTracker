@@ -4,6 +4,7 @@ import { Brand } from "@/components/layout/Brand/Brand";
 import { PageContainer } from "@/components/layout/PageContainer/PageContainer";
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
 import { AddPhotoIcon } from "@/components/ui/icons/icons";
+import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import type { User } from "@/lib/auth";
 import { AccountMenu } from "./AccountMenu";
 import styles from "./AppHeader.module.css";
@@ -22,6 +23,7 @@ export function AppHeader({ user, navItems }: AppHeaderProps) {
           <Brand />
         </Link>
         <MainNav items={navItems} className={styles.nav} />
+        <StatusLabel tone="neutral">Sample data</StatusLabel>
         <ActionButton
           label="Add Job Screenshot"
           variant="contained"

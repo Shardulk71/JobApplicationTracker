@@ -1,0 +1,54 @@
+.recordCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-2xl);
+}
+
+.strong {
+  border-left: 4px solid var(--tone-main);
+}
+
+.muted {
+  background: color-mix(in srgb, var(--mui-palette-background-paper) 50%, var(--mui-palette-background-default));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 10px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.names {
+  min-width: 0;
+}
+
+.muted .title {
+  color: var(--mui-palette-text-secondary);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}

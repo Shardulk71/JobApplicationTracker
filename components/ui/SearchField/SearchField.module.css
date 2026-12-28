@@ -1,0 +1,30 @@
+.searchField {
+  width: 288px;
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--mui-palette-background-paper);
+}
+
+.icon {
+  color: var(--mui-palette-text-secondary);
+  font-size: 18px;
+}
+
+.input {
+  height: 36px;
+  padding-block: 0;
+  font-size: 12px;
+}
+
+/* The field itself shows focus through its border. */
+.input:focus-visible {
+  outline: none;
+}
+
+.outline {
+  border-color: var(--mui-palette-divider);
+}
+
+.searchField:focus-within .outline {
+  border-color: var(--mui-palette-primary-main);
+}

@@ -11,11 +11,21 @@
 }
 
 .circle {
+  stroke: var(--tone-main);
   stroke-linecap: round;
 }
 
 .value {
   position: absolute;
-  color: var(--mui-palette-primary-main);
+  color: var(--tone-main);
   font: var(--type-label);
+}
+
+.small .track {
+  stroke: var(--mui-palette-surface-medium);
+}
+
+.small .value {
+  color: var(--mui-palette-text-primary);
+  font-size: 10px;
 }

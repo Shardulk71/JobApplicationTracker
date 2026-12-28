@@ -14,13 +14,6 @@
   --tone-on-container: var(--mui-palette-neutral-onContainer);
 }
 
-[data-tone="info"] {
-  --tone-main: var(--mui-palette-info-main);
-  --tone-fill: var(--mui-palette-info-main);
-  --tone-container: var(--mui-palette-info-container);
-  --tone-on-container: var(--mui-palette-info-onContainer);
-}
-
 [data-tone="primary"] {
   --tone-main: var(--mui-palette-primary-main);
   --tone-fill: var(--mui-palette-primary-main);
@@ -47,4 +40,19 @@
   --tone-fill: var(--mui-palette-error-main);
   --tone-container: var(--mui-palette-error-container);
   --tone-on-container: var(--mui-palette-error-onContainer);
+}
+
+/* Statuses only */
+[data-tone="violet"] {
+  --tone-main: var(--mui-palette-violet-main);
+  --tone-fill: var(--mui-palette-violet-main);
+  --tone-container: var(--mui-palette-violet-container);
+  --tone-on-container: var(--mui-palette-violet-onContainer);
+}
+
+[data-tone="amber"] {
+  --tone-main: var(--mui-palette-amber-main);
+  --tone-fill: var(--mui-palette-amber-main);
+  --tone-container: var(--mui-palette-amber-container);
+  --tone-on-container: var(--mui-palette-amber-onContainer);
 }

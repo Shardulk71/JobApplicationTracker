@@ -1,4 +1,5 @@
 import type { Skill } from "@/lib/match";
+import { CHAT_STATUSES, JOB_STATUSES } from "@/lib/status";
 
 const topSkills: Pick<Skill, "name" | "result">[] = [
   { name: "API Platform", result: "has" },
@@ -8,13 +9,14 @@ const topSkills: Pick<Skill, "name" | "result">[] = [
 
 /** Made-up sample content for the sign-in page. */
 export const EXAMPLE_JOB = {
-  status: "Screening call",
+  status: JOB_STATUSES.screening,
   title: "Senior PM, AI Platform",
   details: "Stripe · San Francisco / Hybrid · $195k–$230k",
   // Sample score for a longer skill list. Real jobs use calculateMatch in lib/match.ts.
   match: 84,
   topSkills,
   contact: {
+    status: CHAT_STATUSES.agreed,
     name: "Akib Rahman",
     scope: "Scoped to Stripe AI Platform",
     summary: "Agreed to coffee chat (Thu 2:00 PM)",

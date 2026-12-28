@@ -1,0 +1,8 @@
+.replyRate {
+  line-height: 20px;
+}
+
+.value {
+  color: var(--mui-palette-tertiary-main);
+  font: 700 14px/20px var(--font-family-mono);
+}

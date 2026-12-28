@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
-import { EmptyState } from "@/components/ui/EmptyState/EmptyState";
-import { ForumIcon } from "@/components/ui/icons/icons";
+import { ContactList } from "@/features/chats/ContactList/ContactList";
+import { ReplyRate } from "@/features/chats/ReplyRate/ReplyRate";
 import { requireUser } from "@/lib/auth";
+import { getContacts, getJobs } from "@/lib/data/tracker";
+import { getChatSummary } from "@/lib/summary";
 
 export const metadata: Metadata = { title: "Coffee Chats" };
 
 export default async function ChatsPage() {
   await requireUser();
+  const [jobs, contacts] = await Promise.all([getJobs(), getContacts()]);
+
+  const jobsById = new Map(jobs.map((job) => [job.id, job]));
+  const contactsWithJobs = contacts.flatMap((contact) => {
+    const job = jobsById.get(contact.jobId);
+    return job ? [{ ...contact, job }] : [];
+  });
 
   return (
     <>
-      <PageHeading title="Coffee Chats" />
-      <EmptyState
-        icon={<ForumIcon />}
-        title="This Page Is Coming Next"
-        description="For now, you can see your activity on Home."
-        action={<ActionButton label="Go to Home" href="/" variant="tonal" />}
+      <PageHeading
+        title="Coffee Chats"
+        description="Every contact stays linked to their exact job"
+        aside={<ReplyRate chats={getChatSummary(contacts)} />}
       />
+      <ContactList contacts={contactsWithJobs} />
     </>
   );
 }

@@ -18,7 +18,7 @@ export function ExampleJobCard({ className }: { className?: string }) {
     <Card component="section" aria-label="Example job" className={clsx(styles.exampleJobCard, className)}>
       <div className={styles.header}>
         <div className={styles.heading}>
-          <StatusLabel tone="primary">{status}</StatusLabel>
+          <StatusLabel tone={status.tone}>{status.label}</StatusLabel>
           <Typography variant="h2">{title}</Typography>
           <Typography variant="body2" color="textSecondary">
             {details}
@@ -38,7 +38,7 @@ export function ExampleJobCard({ className }: { className?: string }) {
       <Divider />
 
       <div className={styles.contact}>
-        <ToneAvatar tone="tertiary">{getInitials(contact.name)}</ToneAvatar>
+        <ToneAvatar tone={contact.status.tone}>{getInitials(contact.name)}</ToneAvatar>
         <div className={styles.contactText}>
           <Typography variant="subtitle1" component="p">
             {contact.name}{" "}
@@ -46,7 +46,7 @@ export function ExampleJobCard({ className }: { className?: string }) {
               · {contact.scope}
             </Typography>
           </Typography>
-          <Typography variant="body2" className={styles.summary}>
+          <Typography variant="body2" data-tone={contact.status.tone} className={styles.summary}>
             {contact.summary}
           </Typography>
         </div>

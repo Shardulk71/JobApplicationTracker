@@ -11,15 +11,18 @@ type SegmentedControlProps<Value extends string> = {
   options: { value: Value; label: string; count?: number }[];
   value: Value;
   onChange: (value: Value) => void;
+  /** "compact" fits in a card header. "rail" spans the page and can wrap. */
+  variant?: "compact" | "rail";
   className?: string;
 };
 
-/** A compact filter where exactly one option is always selected. */
+/** A filter where exactly one option is always selected. */
 export function SegmentedControl<Value extends string>({
   label,
   options,
   value,
   onChange,
+  variant = "compact",
   className,
 }: SegmentedControlProps<Value>) {
   return (
@@ -29,7 +32,7 @@ export function SegmentedControl<Value extends string>({
       value={value}
       // MUI sends null when the selected option is clicked again.
       onChange={(_, next: Value | null) => next !== null && onChange(next)}
-      className={clsx(styles.segmentedControl, className)}
+      className={clsx(styles.segmentedControl, styles[variant], className)}
     >
       {options.map((option) => (
         <ToggleButton

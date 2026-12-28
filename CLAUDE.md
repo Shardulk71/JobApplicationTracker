@@ -6,7 +6,7 @@ A job search and coffee chat tracker that anyone can sign up for, using Google s
 - `project-plan.docx`: features, match formula, rules
 - `design/design-system.md`: colors, type, spacing, shapes. Follow it exactly.
 - `design/screens/`: the chosen screens. `Main.dc.html` is Home. They are static references to match, not production code. They load a `support.js` that is not included, so read the markup rather than running them.
-- `design/design-brief.pdf`: original reference screenshots. Where they differ from `design/screens/`, the screens win.
+- `design/design-brief.pdf`: original reference screenshots. Where they differ from `design/screens/`, the screens win. Its status colors are out of date; use the table in `design/design-system.md`.
 
 ## Rules
 - Never log in to LinkedIn, scrape it, or send messages for the user.

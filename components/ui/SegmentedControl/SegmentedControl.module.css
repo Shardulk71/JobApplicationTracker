@@ -1,15 +1,35 @@
 .segmentedControl {
+  --option-height: 28px;
+  --option-radius: var(--radius-sm);
+  --option-selected-background: var(--mui-palette-background-paper);
+  --option-selected-text: var(--mui-palette-text-primary);
+}
+
+.compact {
   padding: 3px;
   border-radius: var(--radius-md);
   background: var(--mui-palette-surface-low);
 }
 
+.rail {
+  --option-height: 32px;
+  --option-radius: var(--radius-md);
+  --option-selected-background: var(--mui-palette-text-primary);
+  --option-selected-text: var(--mui-palette-background-paper);
+
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--mui-palette-divider);
+  border-radius: 0;
+}
+
 .option {
-  min-height: 28px;
+  min-height: var(--option-height);
   margin: 0;
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--option-radius);
   color: var(--mui-palette-text-secondary);
   font: 600 12px/18px var(--font-family-body);
   transition: background-color var(--duration-state) ease-out;
@@ -17,6 +37,6 @@
 
 .option.selected,
 .option.selected:hover {
-  background: var(--mui-palette-background-paper);
-  color: var(--mui-palette-text-primary);
+  background: var(--option-selected-background);
+  color: var(--option-selected-text);
 }

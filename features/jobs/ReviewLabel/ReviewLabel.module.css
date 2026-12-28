@@ -2,10 +2,6 @@
   color: var(--mui-palette-text-primary);
 }
 
-.reviewIcon {
+.icon {
   font-size: 16px;
-}
-
-.arrow {
-  font-size: 12px;
 }

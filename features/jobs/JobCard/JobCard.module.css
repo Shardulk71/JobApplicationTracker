@@ -1,0 +1,21 @@
+.news {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--tone-main);
+  font-weight: 500;
+}
+
+.newsIcon {
+  flex: none;
+  font-size: 16px;
+}
+
+.match {
+  flex: 1;
+  min-width: 0;
+}
+
+.matchLabel {
+  font-weight: 600;
+}

@@ -1,20 +1,17 @@
-import type { Contact, Job, JobStatus } from "./types";
+import type { Contact, Job } from "./types";
 
 /** Rounds to a whole percent. Returns 0 when there is nothing to divide by. */
 export function toPercent(part: number, whole: number) {
   return whole === 0 ? 0 : Math.round((part / whole) * 100);
 }
 
-export function countJobsByStatus(jobs: Job[]): Record<JobStatus, number> {
-  const counts: Record<JobStatus, number> = {
-    saved: 0,
-    applied: 0,
-    screening: 0,
-    interviewing: 0,
-    offer: 0,
-    rejected: 0,
-  };
-  for (const job of jobs) counts[job.status] += 1;
+/** Counts jobs or contacts in each status, including statuses with none. */
+export function countByStatus<Status extends string>(
+  items: { status: Status }[],
+  statuses: readonly Status[],
+): Record<Status, number> {
+  const counts = Object.fromEntries(statuses.map((status) => [status, 0])) as Record<Status, number>;
+  for (const item of items) counts[item.status] += 1;
   return counts;
 }
 

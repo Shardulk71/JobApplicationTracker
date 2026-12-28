@@ -1,13 +1,13 @@
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
-import { AddImageIcon, FlagIcon, MailIcon, WorkIcon } from "@/components/ui/icons/icons";
+import { AddImageIcon, MailIcon, WorkIcon } from "@/components/ui/icons/icons";
 import { ListRow } from "@/components/ui/ListRow/ListRow";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
+import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
 import { CHAT_STATUSES, JOB_STATUSES } from "@/lib/status";
 import { getInitials } from "@/lib/text";
 import type { JobStatus } from "@/lib/types";
 import type { UpdateWithDetails } from "./RecentUpdates";
-import styles from "./UpdateRow.module.css";
 
 const JOB_ICONS: Record<JobStatus, typeof MailIcon> = {
   saved: AddImageIcon,
@@ -60,20 +60,11 @@ export function UpdateRow({ update, isHighlighted }: UpdateRowProps) {
           <StatusLabel tone={status.tone} size="small">
             {status.label}
           </StatusLabel>
-          {job.needsReview && (
-            <StatusLabel
-              tone="neutral"
-              size="small"
-              icon={<FlagIcon className={styles.reviewIcon} />}
-              className={styles.reviewLabel}
-            >
-              Needs review
-            </StatusLabel>
-          )}
+          {job.needsReview && <ReviewLabel />}
         </>
       }
       description={summary}
-      action={<ActionButton label={actionLabel} variant={variant} endIcon={<span className={styles.arrow}>→</span>} />}
+      action={<ActionButton label={actionLabel} variant={variant} showArrow />}
     />
   );
 }

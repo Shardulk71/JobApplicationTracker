@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { Greeting } from "@/features/home/Greeting/Greeting";
 import { NextUpCard } from "@/features/home/NextUpCard/NextUpCard";
 import { PipelineCard } from "@/features/home/PipelineCard/PipelineCard";
@@ -9,7 +8,8 @@ import { ScreenshotCard } from "@/features/home/ScreenshotCard/ScreenshotCard";
 import { SkillGapsCard } from "@/features/home/SkillGapsCard/SkillGapsCard";
 import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs, getNextUp, getUpdates } from "@/lib/data/tracker";
-import { countActiveJobs, countJobsByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "@/lib/summary";
+import { JOB_STATUS_ORDER } from "@/lib/status";
+import { countActiveJobs, countByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "@/lib/summary";
 import { pluralize } from "@/lib/text";
 import styles from "./page.module.css";
 
@@ -35,11 +35,10 @@ export default async function HomePage() {
       <PageHeading
         title={<Greeting firstName={user.name?.split(/\s+/)[0]} />}
         description={`${attention} across ${scope}`}
-        aside={<StatusLabel tone="neutral">Sample data</StatusLabel>}
       />
       <div className={styles.overview}>
         <PipelineCard
-          jobCounts={countJobsByStatus(jobs)}
+          jobCounts={countByStatus(jobs, JOB_STATUS_ORDER)}
           averageMatch={getAverageMatch(jobs)}
           chats={getChatSummary(contacts)}
         />

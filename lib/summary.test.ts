@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_UPDATES } from "./data/sampleData.ts";
-import { countActiveJobs, countJobsByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "./summary.ts";
+import { JOB_STATUS_ORDER } from "./status.ts";
+import { countActiveJobs, countByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "./summary.ts";
 
 test("job totals match the Home design", () => {
-  assert.deepEqual(countJobsByStatus(SAMPLE_JOBS), {
+  assert.deepEqual(countByStatus(SAMPLE_JOBS, JOB_STATUS_ORDER), {
     saved: 3,
     applied: 3,
     screening: 2,

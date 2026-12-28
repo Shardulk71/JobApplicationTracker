@@ -4,7 +4,7 @@ import { ForumIcon } from "@/components/ui/icons/icons";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import { StackedBar } from "@/components/ui/StackedBar/StackedBar";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { JOB_STATUSES } from "@/lib/status";
+import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
 import type { ChatSummary } from "@/lib/summary";
 import { pluralize } from "@/lib/text";
 import type { JobStatus } from "@/lib/types";
@@ -19,7 +19,7 @@ type JobPipelineProps = {
 };
 
 export function JobPipeline({ jobCounts, chats, metrics, onFlip }: JobPipelineProps) {
-  const stages = (Object.keys(JOB_STATUSES) as JobStatus[]).map((id) => ({
+  const stages = JOB_STATUS_ORDER.map((id) => ({
     id,
     value: jobCounts[id],
     tone: JOB_STATUSES[id].tone,
