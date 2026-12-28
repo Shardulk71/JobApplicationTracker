@@ -1,0 +1,154 @@
+---
+name: "Brewline — Daylight Slate"
+description: "A calm, editorial Material Design 3 light-mode system for Brewline, a PM-first job search and coffee chat CRM."
+---
+
+## Overview
+
+Brewline ("Daylight Slate") is built for product managers running a high-volume, high-craft job search. The interface feels calm, structured, and editorial—never like a cluttered spreadsheet or a generic SaaS dashboard. It pairs generous whitespace, crisp typographic hierarchy, and Material Design 3 tonal surfaces with purposeful color accents so the user can scan application statuses, JD match scores, and coffee chat replies at a glance.
+
+## Colors
+
+The palette uses a slate-blue primary (`#3A6287`) for focus and navigation, a warm terracotta secondary (`#98482E`) for interviews and urgent follow-ups, and a forest-sage tertiary (`#2F6B4F`) for positive outcomes like offers, referrals, and synced states. Surfaces step subtly from cool slate (`#F7F9FC`) to pure white (`#FFFFFF`) and soft tonal containers (`#EFF3F8`, `#E7ECF4`). Never use color as the sole status signal; always pair it with a colored dot, uppercase monospace label, or icon.
+
+```yaml
+colors:
+  primary: "#3A6287"
+  on-primary: "#FFFFFF"
+  primary-container: "#D6E8FC"
+  on-primary-container: "#123859"
+  secondary: "#98482E"
+  on-secondary: "#FFFFFF"
+  secondary-container: "#FFE0D6"
+  on-secondary-container: "#6F2A14"
+  tertiary: "#2F6B4F"
+  on-tertiary: "#FFFFFF"
+  tertiary-container: "#D6F5E3"
+  on-tertiary-container: "#164530"
+  error: "#A83836"
+  on-error: "#FFFFFF"
+  error-container: "#FFDAD7"
+  on-error-container: "#6E0A12"
+  surface: "#F7F9FC"
+  surface-container-lowest: "#FFFFFF"
+  surface-container-low: "#EFF3F8"
+  surface-container: "#E7ECF4"
+  on-surface: "#1E242B"
+  on-surface-variant: "#5B6470"
+  outline-variant: "#D1D8E2"
+```
+
+## Typography
+
+Three Google Font families establish clear hierarchy: **Plus Jakarta Sans** for display headings, job titles, and metric numerals; **Inter** for body copy, email summaries, and UI controls; and **JetBrains Mono** for status tags, counts, match percentages, and timestamps. Icons use **Material Symbols Outlined** (`FILL 0, wght 400, GRAD 0, opsz 20`).
+
+```yaml
+typography:
+  display-lg:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: 30px
+    fontWeight: 700
+    lineHeight: 38px
+    letterSpacing: -0.5px
+  headline-lg:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: -0.25px
+  headline-sm:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    letterSpacing: 0px
+  title-md:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 20px
+    letterSpacing: 0px
+  body-md:
+    fontFamily: "Inter"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 22px
+    letterSpacing: 0px
+  body-sm:
+    fontFamily: "Inter"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: 0px
+  label-mono:
+    fontFamily: "JetBrains Mono"
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    letterSpacing: 0.5px
+```
+
+## Layout & Spacing
+
+Desktop screens use a centered fixed-max-width container (`1160px`, `24px` horizontal padding) over a 12-column grid with `24px` (`gap-6`) gutters. A strict `4px` / `8px` spacing rhythm governs internal card padding (`24px` on major bento cards, `20px` on compact cards) and list row dividers. Never nest rectangular bordered boxes inside cards; separate internal rows with `1px` hairline dividers (`outline-variant` at 50% opacity) and clean whitespace.
+
+```yaml
+spacing:
+  gutter-xs: 4px
+  gutter-sm: 8px
+  gutter-md: 16px
+  gutter-lg: 24px
+  gutter-xl: 32px
+  section: 32px
+  page-margin: 24px
+```
+
+## Elevation & Depth
+
+Hierarchy relies on tonal layering and subtle hairline outlines rather than heavy drop shadows. The page ground sits on `surface` (`#F7F9FC`), primary cards sit on `surface-container-lowest` (`#FFFFFF`) with a `1px` border in `outline-variant` at 70% opacity, and secondary or spotlight panels use `surface-container-low` (`#EFF3F8`) or `primary-container` at 55% opacity. The sticky top header uses `surface-container-lowest` at 90% opacity with backdrop blur. Urgent or prioritized items may use a `4px` left accent border (`border-l-4`) instead of heavy box shadows.
+
+## Shapes
+
+Shape language differentiates UI roles so controls never look monotonous:
+- **Top Navigation:** Full-height underline tabs (`border-b-2`), never pills.
+- **Filter Controls:** Compact segmented rails (`rounded-lg`, `8px`) with crisp active surface states.
+- **Status Indicators:** Colored dot + uppercase monospace label (`● OFFER`, `● INTERVIEWING`), never pill chips.
+- **Skill / Keyword Tags:** Compact square-ish tags (`rounded-md`, `6px`).
+- **Primary CTAs:** Material 3 squircles (`rounded-2xl`, `16px`).
+- **Bento & Content Cards:** Generous rounded containers (`rounded-[24px]` to `rounded-[28px]`).
+- **Contact Avatars:** Circular (`rounded-full`) initials-only badges (no scraped LinkedIn photos).
+
+```yaml
+rounded:
+  sm: 6px
+  DEFAULT: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  card: 28px
+  full: 9999px
+```
+
+## Motion & Micro-interaction
+
+Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. Always respect `prefers-reduced-motion` and animate only `transform` and `opacity`.
+
+```yaml
+motion:
+  state-change:
+    duration: 120ms
+    delay: 0ms
+    timingFunction: ease-out
+  card-flip:
+    duration: 550ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  surface-enter:
+    duration: 250ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+```
+
+## Voice & Content Strategy
+
+Copy is concise, direct, and outcome-oriented. Headings use title or sentence case without punctuation. Every job card and coffee chat card displays a single-line Gmail/outreach summary (e.g., *"Offer packet received from Linear Recruiting"*, *"Agreed to coffee chat (Thu 2:00 PM)"*, *"Offered to refer & shared panel tips"*). Action buttons name the exact outcome (*"Open Job →"*, *"Find Leads →"*, *"Review Offer"*, *"Prep Notes"*). Match scores are framed honestly as **"Match with this job post"** (or **JD Match %**), never as a prediction of getting hired.
