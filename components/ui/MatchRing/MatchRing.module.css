@@ -6,7 +6,7 @@
 }
 
 .track {
-  stroke: var(--mui-palette-surface-low);
+  stroke: var(--mui-palette-surface-medium);
   opacity: 1;
 }
 
@@ -17,15 +17,22 @@
 
 .value {
   position: absolute;
-  color: var(--tone-main);
+  color: var(--mui-palette-text-primary);
   font: var(--type-label);
 }
 
-.small .track {
-  stroke: var(--mui-palette-surface-medium);
+.small .value {
+  font-size: 10px;
 }
 
-.small .value {
-  color: var(--mui-palette-text-primary);
-  font-size: 10px;
+.medium .value {
+  font-weight: 700;
+}
+
+.large .track {
+  stroke: var(--mui-palette-surface-low);
+}
+
+.large .value {
+  color: var(--tone-main);
 }

@@ -1,6 +1,7 @@
 import "server-only";
-import type { Contact, Job, NextUpItem, Update } from "@/lib/types";
-import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sampleData";
+import type { Contact, Job, JobDetails, NextUpItem, Profile, Update } from "@/lib/types";
+import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_PROFILE, SAMPLE_UPDATES } from "./sampleData";
+import { SAMPLE_JOB_DETAILS } from "./sampleJobDetails";
 
 /**
  * All pages load data through these functions, so moving to the database only changes this file.
@@ -8,6 +9,24 @@ import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./
  */
 export async function getJobs(): Promise<Job[]> {
   return SAMPLE_JOBS;
+}
+
+/** Returns null when the job does not exist or belongs to someone else. */
+export async function getJob(jobId: string): Promise<Job | null> {
+  return SAMPLE_JOBS.find((job) => job.id === jobId) ?? null;
+}
+
+/** Kept apart from getJobs because lists do not need this much text. */
+export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
+  return SAMPLE_JOB_DETAILS.get(jobId) ?? null;
+}
+
+export async function getJobContacts(jobId: string): Promise<Contact[]> {
+  return SAMPLE_CONTACTS.filter((contact) => contact.jobId === jobId);
+}
+
+export async function getProfile(): Promise<Profile> {
+  return SAMPLE_PROFILE;
 }
 
 export async function getContacts(): Promise<Contact[]> {

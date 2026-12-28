@@ -9,10 +9,11 @@ type SearchFieldProps = {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  showIcon?: boolean;
   className?: string;
 };
 
-export function SearchField({ label, value, onChange, className }: SearchFieldProps) {
+export function SearchField({ label, value, onChange, showIcon = true, className }: SearchFieldProps) {
   return (
     <OutlinedInput
       type="search"
@@ -21,9 +22,11 @@ export function SearchField({ label, value, onChange, className }: SearchFieldPr
       value={value}
       onChange={(event) => onChange(event.target.value)}
       startAdornment={
-        <InputAdornment position="start">
-          <SearchIcon className={styles.icon} />
-        </InputAdornment>
+        showIcon && (
+          <InputAdornment position="start">
+            <SearchIcon className={styles.icon} />
+          </InputAdornment>
+        )
       }
       slotProps={{ input: { "aria-label": label } }}
       classes={{ input: styles.input, notchedOutline: styles.outline }}

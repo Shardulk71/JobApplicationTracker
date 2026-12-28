@@ -1,5 +1,5 @@
 .reviewLabel {
-  color: var(--mui-palette-text-primary);
+  --status-label-color: var(--mui-palette-text-primary);
 }
 
 .icon {

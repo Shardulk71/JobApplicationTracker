@@ -8,7 +8,7 @@ import { ScreenshotCard } from "@/features/home/ScreenshotCard/ScreenshotCard";
 import { SkillGapsCard } from "@/features/home/SkillGapsCard/SkillGapsCard";
 import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs, getNextUp, getUpdates } from "@/lib/data/tracker";
-import { JOB_STATUS_ORDER } from "@/lib/status";
+import { CHAT_STATUSES, JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
 import { countActiveJobs, countByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "@/lib/summary";
 import { pluralize } from "@/lib/text";
 import styles from "./page.module.css";
@@ -27,7 +27,14 @@ export default async function HomePage() {
     return job ? [{ ...update, job, contact }] : [];
   });
 
-  const attention = `${pluralize(nextUp.length, "item")} ${nextUp.length === 1 ? "needs" : "need"} your attention`;
+  const nextUpWithTones = nextUp.flatMap((item) => {
+    const job = jobsById.get(item.jobId);
+    const contact = item.contactId ? contactsById.get(item.contactId) : undefined;
+    if (contact) return [{ ...item, tone: CHAT_STATUSES[contact.status].tone }];
+    return job ? [{ ...item, tone: JOB_STATUSES[job.status].tone }] : [];
+  });
+
+  const attention = `${pluralize(nextUpWithTones.length, "item")} ${nextUpWithTones.length === 1 ? "needs" : "need"} your attention`;
   const scope = `${pluralize(countActiveJobs(jobs), "active role")} and ${pluralize(contacts.length, "coffee chat")}`;
 
   return (
@@ -42,7 +49,7 @@ export default async function HomePage() {
           averageMatch={getAverageMatch(jobs)}
           chats={getChatSummary(contacts)}
         />
-        <NextUpCard items={nextUp} />
+        <NextUpCard items={nextUpWithTones} />
       </div>
       <div className={styles.details}>
         <RecentUpdates updates={updatesWithDetails} />

@@ -1,0 +1,33 @@
+.source {
+  color: var(--mui-palette-text-secondary);
+}
+
+.summary {
+  color: var(--mui-palette-text-secondary);
+  font: var(--type-body-compact);
+}
+
+.news {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.newsItem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.date {
+  flex: none;
+  color: var(--mui-palette-primary-main);
+}
+
+.headline {
+  font: var(--type-body-compact);
+  font-weight: 600;
+}

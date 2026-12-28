@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import { StatusDot } from "@/components/ui/StatusDot/StatusDot";
 import type { Tone } from "@/theme/tone";
 import styles from "./StatusLabel.module.css";
 
@@ -16,7 +17,7 @@ type StatusLabelProps = {
 export function StatusLabel({ tone, size = "medium", icon, className, children }: StatusLabelProps) {
   return (
     <span data-tone={tone} className={clsx(styles.statusLabel, size === "small" && styles.small, className)}>
-      {icon ?? <span className={styles.dot} />}
+      {icon ?? <StatusDot />}
       {children}
     </span>
   );

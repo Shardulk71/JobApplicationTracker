@@ -26,6 +26,7 @@
   --font-family-display: var(--font-display), sans-serif;
   --font-family-body: var(--font-body), sans-serif;
   --font-family-mono: var(--font-mono), monospace;
+  --type-body-compact: 400 13px/22px var(--font-family-body);
   --type-label: 600 12px/16px var(--font-family-mono);
   --type-label-small: 600 11px/16px var(--font-family-mono);
   --tracking-label: 0.5px;

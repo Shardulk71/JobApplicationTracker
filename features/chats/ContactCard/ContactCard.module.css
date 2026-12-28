@@ -13,8 +13,3 @@
   color: var(--mui-palette-text-primary);
   font-weight: 600;
 }
-
-.message {
-  color: var(--tone-main);
-  font-weight: 500;
-}

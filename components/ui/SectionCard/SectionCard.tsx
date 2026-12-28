@@ -4,10 +4,12 @@ import clsx from "clsx";
 import { useId, type ReactNode } from "react";
 import styles from "./SectionCard.module.css";
 
+const TITLE_VARIANTS = { heading: "h3", compact: "h4", label: "overline" } as const;
+
 type SectionCardProps = {
   title: string;
-  /** "label" shows the title in small uppercase type. */
-  titleStyle?: "heading" | "label";
+  /** "compact" is a smaller card. "label" shows the title in small uppercase type. */
+  titleStyle?: keyof typeof TITLE_VARIANTS;
   /** Small label above the title. */
   eyebrow?: string;
   titleIcon?: ReactNode;
@@ -33,7 +35,11 @@ export function SectionCard({
   const titleId = useId();
 
   return (
-    <Card component="section" aria-labelledby={titleId} className={clsx(styles.sectionCard, className)}>
+    <Card
+      component="section"
+      aria-labelledby={titleId}
+      className={clsx(styles.sectionCard, titleStyle === "compact" && styles.compact, className)}
+    >
       <div className={styles.header}>
         <div>
           {eyebrow && (
@@ -45,7 +51,7 @@ export function SectionCard({
             {titleIcon}
             <Typography
               id={titleId}
-              variant={titleStyle === "label" ? "overline" : "h3"}
+              variant={TITLE_VARIANTS[titleStyle]}
               component="h2"
               className={clsx(titleStyle === "label" && styles.labelTitle)}
             >

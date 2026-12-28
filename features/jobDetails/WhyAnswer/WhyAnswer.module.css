@@ -1,0 +1,10 @@
+.whyAnswer {
+  gap: 18px;
+}
+
+.answer {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--mui-palette-primary-main);
+  font: var(--type-body-compact);
+}

@@ -16,6 +16,8 @@ import { RecordCard } from "@/components/ui/RecordCard/RecordCard";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
+import { calculateMatch } from "@/lib/match";
+import { getJobPath } from "@/lib/routes";
 import { JOB_STATUSES } from "@/lib/status";
 import type { Job, JobNewsType } from "@/lib/types";
 import styles from "./JobCard.module.css";
@@ -42,6 +44,7 @@ type JobCardProps = {
 
 export function JobCard({ job, className }: JobCardProps) {
   const { label, tone, emphasis } = JOB_STATUSES[job.status];
+  const match = calculateMatch(job.skills);
   const NewsIcon = NEWS_ICONS[job.latestNews.type];
   // Saved and applied jobs stay quiet; their status color is only for the dot.
   const accentTone = emphasis === "normal" ? "neutral" : tone;
@@ -71,10 +74,10 @@ export function JobCard({ job, className }: JobCardProps) {
       subtitle={[job.company, job.location, job.salary].filter(Boolean).join(" · ")}
       footer={
         <>
-          <MatchRing value={job.matchPercent} size="small" tone={ringTone} />
+          {match !== null && <MatchRing value={match} size="small" tone={ringTone} />}
           <div className={styles.match}>
             <Typography variant="body2" component="p" className={styles.matchLabel}>
-              JD Match
+              {match === null ? "JD Match not confirmed" : "JD Match"}
             </Typography>
             <Typography variant="body2" color="textSecondary">
               {job.reachedOut === 0 ? "0 reached out yet" : `${job.reachedOut} reached out · ${job.replied} replied`}
@@ -82,6 +85,8 @@ export function JobCard({ job, className }: JobCardProps) {
           </div>
           <ActionButton
             label={actionLabel}
+            // The review screen does not exist yet.
+            href={job.needsReview ? undefined : getJobPath(job.id)}
             aria-label={`${actionLabel} ${job.title} at ${job.company}`}
             variant="text"
             showArrow

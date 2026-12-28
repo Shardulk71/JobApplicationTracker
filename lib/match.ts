@@ -13,10 +13,8 @@ export function getSkillWeight(skill: Pick<Skill, "mustHave">) {
   return skill.mustHave ? 2 : 1;
 }
 
-/** "Match with this job post", from 0 to 100. Returns null when there are no skills to score. */
-export function calculateMatch(skills: Skill[]): number | null {
-  if (skills.length === 0) return null;
-
+/** The points behind the score, so the page can show how it was worked out. */
+export function getMatchPoints(skills: Skill[]) {
   let earned = 0;
   let possible = 0;
   for (const skill of skills) {
@@ -24,5 +22,11 @@ export function calculateMatch(skills: Skill[]): number | null {
     earned += weight * RESULT_POINTS[skill.result];
     possible += weight;
   }
-  return Math.round((earned / possible) * 100);
+  return { earned, possible };
+}
+
+/** "Match with this job post", from 0 to 100. Returns null when there are no skills to score. */
+export function calculateMatch(skills: Skill[]): number | null {
+  const { earned, possible } = getMatchPoints(skills);
+  return possible === 0 ? null : Math.round((earned / possible) * 100);
 }

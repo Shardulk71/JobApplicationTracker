@@ -2,7 +2,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--tone-main);
+  /* Set --status-label-color to change only the text. A variable works in any style sheet order. */
+  color: var(--status-label-color, var(--tone-main));
   font: var(--type-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -12,12 +13,4 @@
 .small {
   gap: 6px;
   font: var(--type-label-small);
-}
-
-.dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  background: var(--tone-fill);
 }

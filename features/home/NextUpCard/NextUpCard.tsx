@@ -3,10 +3,15 @@ import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
 import { BoltIcon } from "@/components/ui/icons/icons";
 import { ListRow } from "@/components/ui/ListRow/ListRow";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { StatusDot } from "@/components/ui/StatusDot/StatusDot";
 import type { NextUpItem } from "@/lib/types";
+import type { Tone } from "@/theme/tone";
 import styles from "./NextUpCard.module.css";
 
-export function NextUpCard({ items }: { items: NextUpItem[] }) {
+/** The tone comes from the status of the contact, or of the job when no contact is involved. */
+export type NextUpItemWithTone = NextUpItem & { tone: Tone };
+
+export function NextUpCard({ items }: { items: NextUpItemWithTone[] }) {
   return (
     <SectionCard
       title="Next up"
@@ -22,7 +27,12 @@ export function NextUpCard({ items }: { items: NextUpItem[] }) {
           {items.map((item) => (
             <ListRow
               key={item.id}
-              title={item.title}
+              title={
+                <>
+                  <StatusDot tone={item.tone} className={styles.dot} />
+                  {item.title}
+                </>
+              }
               description={item.summary}
               action={
                 item.isPrimary ? (

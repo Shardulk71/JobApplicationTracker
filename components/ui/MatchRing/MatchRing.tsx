@@ -3,7 +3,7 @@ import clsx from "clsx";
 import type { Tone } from "@/theme/tone";
 import styles from "./MatchRing.module.css";
 
-const DIAMETERS = { small: 36, medium: 52 } as const;
+const DIAMETERS = { small: 36, medium: 44, large: 52 } as const;
 
 type MatchRingProps = {
   /** From 0 to 100. Use calculateMatch in lib/match.ts for real jobs. */
@@ -19,7 +19,7 @@ export function MatchRing({ value, size = "medium", tone = "primary", className 
       role="img"
       aria-label={`${value}% match with this job post`}
       data-tone={tone}
-      className={clsx(styles.matchRing, size === "small" && styles.small, className)}
+      className={clsx(styles.matchRing, styles[size], className)}
     >
       <CircularProgress
         aria-hidden="true"

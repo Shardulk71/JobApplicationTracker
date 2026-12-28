@@ -1,3 +1,4 @@
+import { calculateMatch } from "./match.ts";
 import type { Contact, Job } from "./types";
 
 /** Rounds to a whole percent. Returns 0 when there is nothing to divide by. */
@@ -19,10 +20,11 @@ export function countActiveJobs(jobs: Job[]) {
   return jobs.filter((job) => job.status !== "rejected").length;
 }
 
-/** Returns null when there are no jobs, so the page can avoid showing 0%. */
+/** Skips jobs with no score. Returns null when none have one, so the page can avoid showing 0%. */
 export function getAverageMatch(jobs: Job[]) {
-  if (jobs.length === 0) return null;
-  return Math.round(jobs.reduce((total, job) => total + job.matchPercent, 0) / jobs.length);
+  const matches = jobs.map((job) => calculateMatch(job.skills)).filter((match) => match !== null);
+  if (matches.length === 0) return null;
+  return Math.round(matches.reduce((total, match) => total + match, 0) / matches.length);
 }
 
 /** Any status after "reached out" counts as a reply, including a polite no. */
@@ -45,11 +47,12 @@ export type ChatSummary = ReturnType<typeof getChatSummary>;
 
 export type SkillGap = { skill: string; jobCount: number };
 
-/** The most common gaps first, then alphabetical. */
+/** Skills the user is missing or only partly has. The most common come first, then alphabetical. */
 export function getTopSkillGaps(jobs: Job[], limit = 3): SkillGap[] {
   const counts = new Map<string, number>();
   for (const job of jobs) {
-    for (const skill of new Set(job.skillGaps)) counts.set(skill, (counts.get(skill) ?? 0) + 1);
+    const gaps = job.skills.filter((skill) => skill.result !== "has").map((skill) => skill.name);
+    for (const skill of new Set(gaps)) counts.set(skill, (counts.get(skill) ?? 0) + 1);
   }
   return [...counts]
     .map(([skill, jobCount]) => ({ skill, jobCount }))

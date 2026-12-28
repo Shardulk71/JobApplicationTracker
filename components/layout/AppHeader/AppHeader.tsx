@@ -1,7 +1,6 @@
-import AppBar from "@mui/material/AppBar";
 import Link from "next/link";
 import { Brand } from "@/components/layout/Brand/Brand";
-import { PageContainer } from "@/components/layout/PageContainer/PageContainer";
+import { TopBar } from "@/components/layout/TopBar/TopBar";
 import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
 import { AddPhotoIcon } from "@/components/ui/icons/icons";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
@@ -17,21 +16,19 @@ type AppHeaderProps = {
 
 export function AppHeader({ user, navItems }: AppHeaderProps) {
   return (
-    <AppBar position="sticky" color="inherit" elevation={0} className={styles.appHeader}>
-      <PageContainer className={styles.content}>
-        <Link href="/" className={styles.homeLink}>
-          <Brand />
-        </Link>
-        <MainNav items={navItems} className={styles.nav} />
-        <StatusLabel tone="neutral">Sample data</StatusLabel>
-        <ActionButton
-          label="Add Job Screenshot"
-          variant="contained"
-          startIcon={<AddPhotoIcon />}
-          className={styles.addButton}
-        />
-        <AccountMenu name={user.name} email={user.email} />
-      </PageContainer>
-    </AppBar>
+    <TopBar>
+      <Link href="/" className={styles.homeLink}>
+        <Brand />
+      </Link>
+      <MainNav items={navItems} className={styles.nav} />
+      <StatusLabel tone="neutral">Sample data</StatusLabel>
+      <ActionButton
+        label="Add Job Screenshot"
+        variant="contained"
+        startIcon={<AddPhotoIcon />}
+        className={styles.addButton}
+      />
+      <AccountMenu name={user.name} email={user.email} />
+    </TopBar>
   );
 }

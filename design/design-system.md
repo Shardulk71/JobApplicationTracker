@@ -62,7 +62,7 @@ A status color has the same meaning for jobs and coffee chats, so people only le
 
 - Violet and amber are for statuses only. Never use them for buttons, links or decoration.
 - Always show the written status label with its color.
-- Neutral is for dots and bars. Use `on-surface-variant` for its text.
+- Neutral is for bars and the dots in their legend. Use `on-surface-variant` for the Saved label and its dot everywhere else.
 
 ## Typography
 

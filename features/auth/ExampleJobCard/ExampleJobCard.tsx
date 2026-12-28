@@ -24,7 +24,7 @@ export function ExampleJobCard({ className }: { className?: string }) {
             {details}
           </Typography>
         </div>
-        <MatchRing value={match} />
+        <MatchRing value={match} size="large" />
       </div>
 
       <ul className={styles.skills}>

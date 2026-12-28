@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calculateMatch } from "./match.ts";
+import { calculateMatch, getMatchPoints } from "./match.ts";
 
 test("must-have skills count double and partly counts as half", () => {
   const match = calculateMatch([
@@ -25,4 +25,12 @@ test("missing a must-have costs more than missing a nice-to-have", () => {
 
 test("no skills gives no score", () => {
   assert.equal(calculateMatch([]), null);
+});
+
+test("points show how the score was worked out", () => {
+  const points = getMatchPoints([
+    { name: "A", mustHave: true, result: "partly" },
+    { name: "B", mustHave: false, result: "partly" },
+  ]);
+  assert.deepEqual(points, { earned: 1.5, possible: 3 });
 });

@@ -1,3 +1,5 @@
+import type { Skill } from "./match";
+
 export type JobStatus = "saved" | "applied" | "screening" | "interviewing" | "offer" | "rejected";
 
 export type ChatStatus = "reachedOut" | "inTalks" | "agreed" | "offeredToRefer" | "declined";
@@ -19,17 +21,66 @@ export type Job = {
   title: string;
   company: string;
   location: string;
+  /** How the work is done, such as "Hybrid". Left out when the post does not say. */
+  workplace?: string;
   salary: string;
   status: JobStatus;
-  /** "Match with this job post", from 0 to 100. */
-  matchPercent: number;
-  /** Skills the job asks for that the user is missing or only partly has. */
-  skillGaps: string[];
+  /** Skills the job asks for, compared with the user's resume. The match score comes from these. */
+  skills: Skill[];
   /** True until the user confirms the details read from the screenshot. */
   needsReview: boolean;
   latestNews: { type: JobNewsType; summary: string };
   /** Display text, such as "2h ago". */
   lastActivity: string;
+};
+
+/**
+ * The longer content shown inside a job. Empty lists and null mean "nothing yet",
+ * and the page says so instead of guessing.
+ */
+export type JobDetails = {
+  summary: string | null;
+  responsibilities: string[];
+  /** The whole job post, kept because posts get taken down. */
+  fullDescription: string | null;
+  /** The line from the user's resume that best supports the match. */
+  resumeProof: string | null;
+  companySummary: string | null;
+  news: NewsItem[];
+  /** Answer to "Why do you want to work here?" */
+  whyAnswer: string | null;
+  /** People found by the last search. They become contacts once the user reaches out. */
+  leads: Lead[];
+};
+
+export type NewsItem = {
+  id: string;
+  /** Display text, such as "Dec 2026". */
+  date: string;
+  headline: string;
+  url: string | null;
+};
+
+/** Someone the user could contact about a job. */
+export type Lead = {
+  id: string;
+  name: string;
+  role: string;
+  /** Why this person is worth messaging. */
+  reason: string;
+  checks: LeadCheck[];
+};
+
+export type LeadCheck = {
+  label: string;
+  /** Missing information is "unconfirmed", never "no". */
+  result: "yes" | "no" | "unconfirmed";
+};
+
+/** What the user told us about themselves. Used to suggest people searches. */
+export type Profile = {
+  school: string | null;
+  degree: string | null;
 };
 
 /** Someone the user contacted about one specific job. */
@@ -59,6 +110,8 @@ export type Update = {
 /** Something the user should act on soon. */
 export type NextUpItem = {
   id: string;
+  jobId: string;
+  contactId?: string;
   title: string;
   summary: string;
   actionLabel: string;

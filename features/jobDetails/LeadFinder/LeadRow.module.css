@@ -1,0 +1,51 @@
+.leadRow {
+  display: flex;
+  gap: var(--space-3);
+  padding: 14px 0;
+}
+
+.leadRow + .leadRow {
+  border-top: 1px solid var(--hairline);
+}
+
+.leadRow:last-child {
+  padding-bottom: 0;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--tone-main);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.checkIcon {
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}

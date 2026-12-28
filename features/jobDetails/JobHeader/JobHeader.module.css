@@ -1,0 +1,34 @@
+.jobHeader {
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  padding-block: 10px;
+}
+
+.back {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: var(--mui-palette-surface-low);
+  color: var(--mui-palette-text-primary);
+}
+
+.back:hover {
+  background: var(--mui-palette-surface-medium);
+}
+
+.backIcon {
+  font-size: 20px;
+}
+
+.heading {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}

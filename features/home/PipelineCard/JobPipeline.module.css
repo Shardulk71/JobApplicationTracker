@@ -7,14 +7,20 @@
   list-style: none;
 }
 
+/* Only as wide as its label, so the number is centered under the label. */
 .stage {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-self: start;
   gap: var(--space-1);
 }
 
 .stageLabel {
-  color: var(--mui-palette-text-secondary);
+  /* Match the bar above. */
+  --status-dot-color: var(--tone-fill);
+  --status-label-color: var(--mui-palette-text-secondary);
+
   letter-spacing: 0;
 }
 
