@@ -54,7 +54,7 @@ export function SkillReview({ skills, hasResume, showsAll, onShowAll, onChange }
           {blankCount > 0 && (
             <strong className={styles.toAnswer}>
               {isPrefilled
-                ? `${pluralize(blankCount, "item")} not in resume. Select your level.`
+                ? `${pluralize(blankCount, "item")} not in your resume. Pick an answer for each.`
                 : `${pluralize(blankCount, "item")} to answer.`}
             </strong>
           )}

@@ -34,7 +34,7 @@ export function SkillRow({ skill, question, showsMissing, onAnswer, onEdit }: Sk
         )}
         {isBlank && showsMissing && (
           <span data-tone="secondary" className={styles.missing}>
-            Not in resume, select your level
+            Not in resume
           </span>
         )}
       </Typography>
