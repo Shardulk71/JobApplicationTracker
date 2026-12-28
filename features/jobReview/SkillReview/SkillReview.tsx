@@ -1,96 +1,108 @@
 "use client";
 
-import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import Typography from "@mui/material/Typography";
+import Link from "next/link";
 import { useState } from "react";
-import { AddIcon, EditIcon } from "@/components/ui/icons/icons";
 import { MatchRing } from "@/components/ui/MatchRing/MatchRing";
 import { DetailSection } from "@/features/jobDetails/DetailSection/DetailSection";
-import { SKILL_RESULTS } from "@/features/jobs/skillResults";
-import { calculateMatch, getMatchPoints, getSkillWeight, type Skill } from "@/lib/match";
-import { getSkillNote, type ReviewSkill } from "@/lib/review";
+import {
+  calculateMatchSoFar,
+  countUnanswered,
+  getSkillsOfKind,
+  SKILL_KINDS,
+  type Skill,
+  type SkillKind,
+} from "@/lib/match";
+import { markRestYes, type ReviewSkill } from "@/lib/review";
+import { pluralize } from "@/lib/text";
 import { SkillDialog } from "./SkillDialog";
+import { SkillGroup } from "./SkillGroup";
 import styles from "./SkillReview.module.css";
 
 type SkillReviewProps = {
   skills: ReviewSkill[];
+  /** True when the user has resume insights saved now, even if this job was added before that. */
+  hasResume: boolean;
+  showsAll: boolean;
+  onShowAll: () => void;
   onChange: (skills: ReviewSkill[]) => void;
 };
 
-/** The match score with every skill behind it. Correcting a skill updates the score. */
-export function SkillReview({ skills, onChange }: SkillReviewProps) {
-  const [editing, setEditing] = useState<ReviewSkill | "new" | null>(null);
-  const editedSkill = editing === "new" ? null : editing;
-  const match = calculateMatch(skills);
-  const { earned, possible } = getMatchPoints(skills);
+/** What the job asks for, with answers filled in from the resume. Changing an answer updates the score. */
+export function SkillReview({ skills, hasResume, showsAll, onShowAll, onChange }: SkillReviewProps) {
+  const [editing, setEditing] = useState<{ kind: SkillKind; skill: ReviewSkill | null } | null>(null);
+  const [isPrefilled] = useState(() => skills.some((skill) => skill.result !== null));
+  const match = calculateMatchSoFar(skills);
+  const blankCount = countUnanswered(skills);
 
-  function saveSkill(skill: Skill) {
-    onChange(
-      editedSkill
-        ? skills.map((current) => (current === editedSkill ? { ...editedSkill, ...skill } : current))
-        : [...skills, { ...skill, original: null }],
-    );
-    setEditing(null);
+  function replaceSkill(skill: ReviewSkill, changes: Partial<Skill>) {
+    onChange(skills.map((current) => (current === skill ? { ...skill, ...changes } : current)));
   }
 
-  function removeSkill() {
-    onChange(skills.filter((skill) => skill !== editedSkill));
+  function saveSkill(changes: Skill) {
+    if (editing?.skill) replaceSkill(editing.skill, changes);
+    else onChange([...skills, { ...changes, kind: editing?.kind, original: null }]);
     setEditing(null);
   }
 
   return (
     <DetailSection
-      title="Match With This Job Post"
+      title="How You Match This Job"
       description={
-        match === null
-          ? "Add a skill to see your match"
-          : `${earned} of ${possible} points. Updates when you correct a skill`
+        <>
+          AI listed these from the job post
+          {isPrefilled ? " and pre-filled answers from your resume where found. " : ". "}
+          {blankCount > 0 && (
+            <strong className={styles.toAnswer}>
+              {isPrefilled
+                ? `${pluralize(blankCount, "item")} not in resume. Select your level.`
+                : `${pluralize(blankCount, "item")} to answer.`}
+            </strong>
+          )}
+          {!isPrefilled && !hasResume && (
+            <>
+              {" "}
+              <Link href="/resume" className={styles.resumeLink}>
+                Add your resume
+              </Link>{" "}
+              to have the next job pre-filled.
+            </>
+          )}
+          {!isPrefilled &&
+            hasResume &&
+            " Nothing was pre-filled. If you added your resume after this job, discard the job and add it again."}
+        </>
       }
-      leading={match !== null && <MatchRing value={match} />}
+      leading={match !== null && <MatchRing value={match} size="large" />}
     >
-      <ul className={styles.skills}>
-        {skills.map((skill) => {
-          const { Icon, shortLabel, tone } = SKILL_RESULTS[skill.result];
-          return (
-            <li key={skill.name} data-tone={tone} className={styles.skill}>
-              <Icon className={styles.resultIcon} />
-              <div className={styles.content}>
-                <strong className={styles.name}>{skill.name}</strong>
-                <Typography variant="body2" color="textSecondary">
-                  {getSkillNote(skill)}
-                </Typography>
-              </div>
-              <Typography variant="overline" component="span" color="textSecondary">
-                {skill.mustHave ? "Must have" : "Nice to have"} {getSkillWeight(skill)}×
-              </Typography>
-              <span className={styles.result}>{shortLabel}</span>
-              <IconButton
-                aria-label={`Correct ${skill.name}`}
-                onClick={() => setEditing(skill)}
-                className={styles.edit}
-              >
-                <EditIcon className={styles.editIcon} />
-              </IconButton>
-            </li>
-          );
-        })}
-      </ul>
-      <Button
-        variant="neutral"
-        size="small"
-        startIcon={<AddIcon />}
-        onClick={() => setEditing("new")}
-        className={styles.add}
-      >
-        Add Skill
-      </Button>
+      {SKILL_KINDS.map((kind) => {
+        const group = getSkillsOfKind(skills, kind);
+        // Skills always show, so the user can add one to an empty list.
+        if (group.length === 0 && kind !== "skill") return null;
+        return (
+          <SkillGroup
+            key={kind}
+            kind={kind}
+            skills={group}
+            showsMissing={isPrefilled}
+            showsAll={showsAll}
+            onShowAll={onShowAll}
+            onMarkRestYes={() => onChange(markRestYes(skills))}
+            onAdd={() => setEditing({ kind, skill: null })}
+            onEdit={(skill) => setEditing({ kind, skill })}
+            onAnswer={(skill, result) => replaceSkill(skill, { result })}
+          />
+        );
+      })}
       {editing && (
         <SkillDialog
-          skill={editedSkill}
-          otherSkills={skills.filter((skill) => skill !== editedSkill)}
+          skill={editing.skill}
+          kind={editing.kind}
+          otherSkills={skills.filter((skill) => skill !== editing.skill)}
           onSave={saveSkill}
-          onRemove={removeSkill}
+          onRemove={() => {
+            onChange(skills.filter((skill) => skill !== editing.skill));
+            setEditing(null);
+          }}
           onClose={() => setEditing(null)}
         />
       )}

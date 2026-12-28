@@ -1,10 +1,6 @@
-import { calculateMatch } from "./match.ts";
+import { calculateMatch, getSkillsOfKind } from "./match.ts";
+import { toPercent } from "./percent.ts";
 import type { Contact, Job } from "./types";
-
-/** Rounds to a whole percent. Returns 0 when there is nothing to divide by. */
-export function toPercent(part: number, whole: number) {
-  return whole === 0 ? 0 : Math.round((part / whole) * 100);
-}
 
 /** Counts jobs or contacts in each status, including statuses with none. */
 export function countByStatus<Status extends string>(
@@ -51,7 +47,7 @@ export type SkillGap = { skill: string; jobCount: number };
 export function getTopSkillGaps(jobs: Job[], limit = 3): SkillGap[] {
   const counts = new Map<string, number>();
   for (const job of jobs) {
-    const gaps = job.skills.filter((skill) => skill.result !== "has").map((skill) => skill.name);
+    const gaps = getSkillsOfKind(job.skills, "skill").filter((skill) => skill.result === "missing" || skill.result === "partly").map((skill) => skill.name);
     for (const skill of new Set(gaps)) counts.set(skill, (counts.get(skill) ?? 0) + 1);
   }
   return [...counts]

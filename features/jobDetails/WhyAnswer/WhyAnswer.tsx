@@ -3,6 +3,7 @@
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { useNotice } from "@/components/ui/Notice/NoticeProvider";
+import { getFirstName } from "@/lib/text";
 import { DetailSection } from "../DetailSection/DetailSection";
 import styles from "./WhyAnswer.module.css";
 
@@ -24,7 +25,7 @@ export function WhyAnswer({ answer, upcomingChatNames }: WhyAnswerProps) {
     }
   }
 
-  const leftOut = upcomingChatNames.map((name) => `${name.split(" ")[0]}’s chat is left out until it happens.`);
+  const leftOut = upcomingChatNames.map((name) => `${getFirstName(name)}’s chat is left out until it happens.`);
 
   return (
     <DetailSection

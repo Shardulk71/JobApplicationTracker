@@ -1,3 +1,4 @@
+import { joinParts } from "./text.ts";
 import type { Job, Profile } from "./types";
 
 /**
@@ -6,13 +7,13 @@ import type { Job, Profile } from "./types";
  */
 export function getLeadSearch({ company, location }: Pick<Job, "company" | "location">, { school, degree }: Profile) {
   const city = location === "Remote" ? null : location;
-  const education = [school, degree].filter(Boolean).join(" ");
+  const education = joinParts([school, degree], " ");
 
-  const google = ["site:linkedin.com/in", '"product manager"', company, education].filter(Boolean).join(" ");
-  const linkedIn = ['"product manager"', company, school].filter(Boolean).join(" ");
+  const google = joinParts(["site:linkedin.com/in", '"product manager"', company, education], " ");
+  const linkedIn = joinParts(['"product manager"', company, school], " ");
 
   return {
-    exaQuery: ["PM at", company, city, education].filter(Boolean).join(" "),
+    exaQuery: joinParts(["PM at", company, city, education], " "),
     googleUrl: `https://www.google.com/search?q=${encodeURIComponent(google)}`,
     linkedInUrl: `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(linkedIn)}`,
   };

@@ -1,6 +1,6 @@
 import type { Skill } from "./match.ts";
 import { getFieldsToCheck, getReviewDetails } from "./review.ts";
-import { formatTimeAgo, pluralize } from "./text.ts";
+import { formatTimeAgo, joinParts, pluralize } from "./text.ts";
 import type { Job, JobStatus } from "./types.ts";
 
 /** A job as the database returns it. Null means "not confirmed". */
@@ -22,8 +22,8 @@ export type JobRow = {
 function getLatestNews(job: Omit<Job, "latestNews">): Job["latestNews"] {
   if (job.needsReview) {
     const count = getFieldsToCheck(getReviewDetails(job)).length;
-    const summary = ["Added from job post", count > 0 && `${pluralize(count, "detail")} to check`];
-    return { type: "added", summary: summary.filter(Boolean).join(" · ") };
+    const summary = joinParts(["Added from job post", count > 0 && `${pluralize(count, "detail")} to check`]);
+    return { type: "added", summary };
   }
   if (job.status === "saved") return { type: "notApplied", summary: "Not applied yet" };
   return { type: "waiting", summary: "No updates yet" };
@@ -39,7 +39,8 @@ export function toJob(row: JobRow, now = new Date()): Job {
     salary: row.salary ?? "",
     deadline: row.deadline ?? undefined,
     status: row.status,
-    skills: row.skills,
+    // The query leaves out empty values, so an unconfirmed result arrives as undefined.
+    skills: row.skills.map((skill) => ({ ...skill, result: skill.result ?? null })),
     needsReview: row.needs_review,
     lastActivity: formatTimeAgo(row.updated_at, now),
   };

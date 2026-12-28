@@ -3,6 +3,8 @@ import { cache } from "react";
 import { requireUser } from "@/lib/auth";
 import { queryAsUser } from "@/lib/db";
 import { isJobId, toJob, type JobRow } from "@/lib/jobRow";
+import { findBestProof } from "@/lib/match";
+import type { ResumeInsight } from "@/lib/resumeReading";
 import type { Contact, Job, JobDetails, NextUpItem, PostTextLine, Profile, Update } from "@/lib/types";
 import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sampleData";
 import { SAMPLE_JOB_DETAILS } from "./sampleJobDetails";
@@ -22,7 +24,7 @@ export const getJobs = cache(async (): Promise<Job[]> => {
       select id, title, company, location, workplace, salary, deadline, status, needs_review, updated_at,
         coalesce((
           select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
-            'name', skill.name, 'mustHave', skill.must_have, 'result', skill.result, 'proof', skill.proof
+            'kind', skill.kind, 'name', skill.name, 'mustHave', skill.must_have, 'result', skill.result, 'proof', skill.proof
           )) order by skill.id)
           from app.job_skills skill
           where skill.job_id = job.id
@@ -58,7 +60,7 @@ export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
     summary: row.summary,
     responsibilities: sample?.responsibilities ?? [],
     fullDescription: row.full_description,
-    resumeProof: sample?.resumeProof ?? job?.skills.find((skill) => skill.result === "has" && skill.proof)?.proof ?? null,
+    resumeProof: sample?.resumeProof ?? findBestProof(job?.skills ?? []),
     companySummary: sample?.companySummary ?? null,
     news: sample?.news ?? [],
     whyAnswer: sample?.whyAnswer ?? null,
@@ -87,6 +89,16 @@ export async function getProfile(): Promise<Profile> {
   );
   return profile ?? { school: null, degree: null };
 }
+
+/** What the AI found in the resume. Null when the user has not agreed to have one read. */
+export const getResumeInsights = cache(async (): Promise<ResumeInsight[] | null> => {
+  const user = await requireUser();
+  const [row] = await queryAsUser(
+    user.id,
+    (sql) => sql<{ insights: ResumeInsight[] }[]>`select insights from app.resume_insights where user_id = ${user.id}`,
+  );
+  return row?.insights ?? null;
+});
 
 export async function getContacts(): Promise<Contact[]> {
   return linkToCopiedJobs(SAMPLE_CONTACTS, await getJobs());

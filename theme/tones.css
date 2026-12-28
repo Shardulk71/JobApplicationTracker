@@ -6,7 +6,12 @@
  *   --tone-fill          bars and charts
  *   --tone-container     soft background
  *   --tone-on-container  text on the soft background
+ *   --tone-shade         muted background for --tone-main text, quieter than --tone-container
  */
+[data-tone] {
+  --tone-shade: color-mix(in srgb, var(--tone-main) 14%, var(--mui-palette-background-paper));
+}
+
 [data-tone="neutral"] {
   --tone-main: var(--mui-palette-text-secondary);
   --tone-fill: var(--mui-palette-neutral-main);

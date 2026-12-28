@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { JobReview } from "@/features/jobReview/JobReview/JobReview";
 import { requireUser } from "@/lib/auth";
-import { getJob, getPostText } from "@/lib/data/tracker";
+import { getJob, getPostText, getResumeInsights } from "@/lib/data/tracker";
 import { getJobPath } from "@/lib/routes";
 
 type ReviewPageProps = { params: Promise<{ jobId: string }> };
@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: ReviewPageProps): Promise<Met
 export default async function ReviewPage({ params }: ReviewPageProps) {
   await requireUser();
   const { jobId } = await params;
-  const [job, postText] = await Promise.all([getJob(jobId), getPostText(jobId)]);
+  const [job, postText, resumeInsights] = await Promise.all([getJob(jobId), getPostText(jobId), getResumeInsights()]);
   if (!job) notFound();
   if (!job.needsReview) redirect(getJobPath(job.id));
 
-  return <JobReview job={job} postText={postText} />;
+  return <JobReview job={job} postText={postText} hasResume={resumeInsights !== null} />;
 }

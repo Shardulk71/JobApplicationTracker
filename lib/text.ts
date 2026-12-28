@@ -19,3 +19,24 @@ export function formatTimeAgo(date: Date, now: Date) {
   if (minutes < 7 * 24 * 60) return `${Math.floor(minutes / (24 * 60))}d ago`;
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
+
+/** "Akib Rahman" becomes "Akib". */
+export function getFirstName(name: string) {
+  return name.trim().split(/\s+/)[0];
+}
+
+/** Joins the parts that have text, so a blank one leaves no stray separator. */
+export function joinParts(parts: (string | false | null | undefined)[], separator = " · ") {
+  return parts.filter(Boolean).join(separator);
+}
+
+/** Ignores case and outer spaces. */
+export function isSameText(first: string, second: string) {
+  return first.trim().toLowerCase() === second.trim().toLowerCase();
+}
+
+export function getTimeGreeting(date: Date) {
+  const hour = date.getHours();
+  if (hour < 12) return "Good morning";
+  return hour < 18 ? "Good afternoon" : "Good evening";
+}

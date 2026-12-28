@@ -1,54 +1,9 @@
-.skills {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.toAnswer {
+  color: var(--mui-palette-secondary-main);
+  font-weight: 600;
 }
 
-.skill {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
-  padding: 10px 0;
-}
-
-.skill + .skill {
-  border-top: 1px solid var(--hairline);
-}
-
-.resultIcon {
-  color: var(--tone-main);
-  font-size: 18px;
-}
-
-.content {
-  flex: 1 1 200px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.name {
-  display: block;
-  font: 600 14px/20px var(--font-family-body);
-}
-
-.result {
-  flex: 0 0 64px;
-  color: var(--tone-main);
-  font: 600 12px/18px var(--font-family-body);
-}
-
-.edit {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-lg);
+.resumeLink {
   color: var(--mui-palette-primary-main);
-}
-
-.editIcon {
-  font-size: 18px;
-}
-
-.add {
-  align-self: flex-start;
+  font-weight: 600;
 }

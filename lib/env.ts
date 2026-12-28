@@ -15,6 +15,12 @@ export function getDatabaseUrl() {
   return url;
 }
 
+export function getGeminiKey() {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error("Add GEMINI_API_KEY to .env. See .env.example.");
+  return key;
+}
+
 export function getSiteUrl() {
   return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }

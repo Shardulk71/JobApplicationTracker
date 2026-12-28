@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
+import Link from "next/link";
 import { useState } from "react";
 import { signOut } from "@/app/auth/actions";
 import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
@@ -48,6 +49,9 @@ export function AccountMenu({ name, email }: AccountMenuProps) {
               </Typography>
             )}
           </div>
+          <Button component={Link} href="/resume" variant="neutral" size="small" fullWidth onClick={() => setAnchor(null)}>
+            My Resume
+          </Button>
           <form action={signOut}>
             <Button type="submit" variant="neutral" size="small" fullWidth>
               Sign Out

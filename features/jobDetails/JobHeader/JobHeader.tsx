@@ -6,6 +6,7 @@ import { useNotice } from "@/components/ui/Notice/NoticeProvider";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
 import { JOB_STATUSES } from "@/lib/status";
+import { joinParts } from "@/lib/text";
 import type { Job, JobStatus } from "@/lib/types";
 import { JobTopBar } from "../JobTopBar/JobTopBar";
 import { StatusMenu } from "./StatusMenu";
@@ -21,7 +22,7 @@ export function JobHeader({ job, isSample }: JobHeaderProps) {
   const [status, setStatus] = useState(job.status);
   const [isPending, startTransition] = useTransition();
   const { label, tone } = JOB_STATUSES[status];
-  const place = [job.location, job.workplace].filter(Boolean).join(" / ");
+  const place = joinParts([job.location, job.workplace], " / ");
 
   function changeStatus(nextStatus: JobStatus) {
     const previousStatus = status;
@@ -48,7 +49,7 @@ export function JobHeader({ job, isSample }: JobHeaderProps) {
           {job.needsReview && <ReviewLabel />}
         </>
       }
-      subtitle={[place, job.salary].filter(Boolean).join(" · ")}
+      subtitle={joinParts([place, job.salary])}
     >
       {isSample && <StatusLabel tone="neutral">Includes sample data</StatusLabel>}
       <StatusMenu status={status} disabled={isPending} onChange={changeStatus} />

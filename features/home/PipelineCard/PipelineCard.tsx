@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FlipCard } from "@/components/ui/FlipCard/FlipCard";
 import { Metric } from "@/components/ui/Metric/Metric";
+import { formatPercent } from "@/lib/percent";
 import type { ChatSummary } from "@/lib/summary";
 import type { JobStatus } from "@/lib/types";
 import { ChatFunnel } from "./ChatFunnel";
@@ -14,8 +15,6 @@ type PipelineCardProps = {
   averageMatch: number | null;
   chats: ChatSummary;
 };
-
-const formatPercent = (value: number | null) => (value === null ? "–" : `${value}%`);
 
 /** Shows the job pipeline, and flips to show the coffee chat funnel. */
 export function PipelineCard({ jobCounts, averageMatch, chats }: PipelineCardProps) {

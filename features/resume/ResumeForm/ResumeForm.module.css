@@ -1,0 +1,19 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.consent {
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.checkbox {
+  margin: -10px 0 0 -10px;
+}
+
+.submit {
+  align-self: flex-start;
+}

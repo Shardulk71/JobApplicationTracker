@@ -7,17 +7,23 @@ import { RecentUpdates } from "@/features/home/RecentUpdates/RecentUpdates";
 import { SkillGapsCard } from "@/features/home/SkillGapsCard/SkillGapsCard";
 import { PasteJobCard } from "@/features/jobs/PasteJobCard/PasteJobCard";
 import { requireUser } from "@/lib/auth";
-import { getContacts, getJobs, getNextUp, getUpdates } from "@/lib/data/tracker";
+import { getContacts, getJobs, getNextUp, getResumeInsights, getUpdates } from "@/lib/data/tracker";
 import { CHAT_STATUSES, JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
 import { countActiveJobs, countByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "@/lib/summary";
-import { pluralize } from "@/lib/text";
+import { getFirstName, pluralize } from "@/lib/text";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Home" };
 
 export default async function HomePage() {
   const user = await requireUser();
-  const [jobs, contacts, updates, nextUp] = await Promise.all([getJobs(), getContacts(), getUpdates(), getNextUp()]);
+  const [jobs, contacts, updates, nextUp, resumeInsights] = await Promise.all([
+    getJobs(),
+    getContacts(),
+    getUpdates(),
+    getNextUp(),
+    getResumeInsights(),
+  ]);
 
   const jobsById = new Map(jobs.map((job) => [job.id, job]));
   const contactsById = new Map(contacts.map((contact) => [contact.id, contact]));
@@ -40,7 +46,7 @@ export default async function HomePage() {
   return (
     <>
       <PageHeading
-        title={<Greeting firstName={user.name?.split(/\s+/)[0]} />}
+        title={<Greeting firstName={user.name ? getFirstName(user.name) : undefined} />}
         description={`${attention} across ${scope}`}
       />
       <div className={styles.overview}>
@@ -54,7 +60,7 @@ export default async function HomePage() {
       <div className={styles.details}>
         <RecentUpdates updates={updatesWithDetails} />
         <div className={styles.sidebar}>
-          <PasteJobCard rows={5} />
+          <PasteJobCard rows={5} hasResume={resumeInsights !== null} />
           <SkillGapsCard gaps={getTopSkillGaps(jobs)} jobCount={jobs.length} />
         </div>
       </div>

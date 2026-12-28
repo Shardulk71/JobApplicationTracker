@@ -9,14 +9,15 @@ type SegmentedControlProps<Value extends string> = {
   /** Describes the choice to screen readers, such as "Filter updates". */
   label: string;
   options: { value: Value; label: string; count?: number }[];
-  value: Value;
+  /** Null when nothing is chosen yet. */
+  value: Value | null;
   onChange: (value: Value) => void;
   /** "compact" fits in a card header. "rail" spans the page and can wrap. */
   variant?: "compact" | "rail";
   className?: string;
 };
 
-/** A filter where exactly one option is always selected. */
+/** A choice between a few options. Once one is selected, it can be changed but not cleared. */
 export function SegmentedControl<Value extends string>({
   label,
   options,

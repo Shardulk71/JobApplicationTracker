@@ -1,0 +1,80 @@
+.skillRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.skillRow + .skillRow {
+  border-top: 1px solid var(--hairline);
+}
+
+.name {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The gap follows the name, so a note that wraps still lines up with it. */
+.nameText {
+  margin-right: var(--space-3);
+}
+
+.proof,
+.missing {
+  font: 400 12px/18px var(--font-family-body);
+}
+
+.proof {
+  color: var(--mui-palette-text-secondary);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.missing {
+  color: var(--tone-main);
+}
+
+.answer {
+  --option-selected-background: var(--tone-shade);
+  --option-selected-text: var(--tone-main);
+
+  border: 1px solid var(--card-border);
+}
+
+/* Points out the rows that still need an answer. */
+.skillRow[data-unanswered] .answer {
+  border-color: color-mix(in srgb, var(--mui-palette-secondary-main) 45%, transparent);
+}
+
+.edit {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-lg);
+  color: var(--mui-palette-text-secondary);
+}
+
+.editIcon {
+  font-size: 18px;
+}
+
+/* Kept out of the way until needed. Touch screens cannot hover, so it always shows there. */
+@media (hover: hover) {
+  .edit {
+    opacity: 0;
+    transition: opacity var(--duration-state) ease-out;
+  }
+
+  .skillRow:hover .edit,
+  .edit:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .edit {
+    width: 44px;
+    height: 44px;
+  }
+}

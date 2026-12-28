@@ -7,7 +7,22 @@
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: start;
+  gap: var(--space-6);
+}
+
+/* The card fills this space without adding to it, so a long post ends level with the cards beside it and scrolls. */
+.post {
+  position: relative;
+}
+
+.postCard {
+  position: absolute;
+  inset: 0;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-6);
 }
 

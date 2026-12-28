@@ -60,7 +60,8 @@ A status color has the same meaning for jobs and coffee chats, so people only le
 | Green `#2F6B4F` | Great outcome | Offer | Offered to Refer |
 | Red `#A83836` | Closed | Rejected | Declined |
 
-- Violet and amber are for statuses only. Never use them for buttons, links or decoration.
+- Skill answers use muted shades: sage for Yes, amber for Somewhat, red for No.
+- Apart from skill answers, violet and amber are for statuses only. Never use them for buttons, links or decoration.
 - Always show the written status label with its color.
 - Neutral is for bars and the dots in their legend. Use `on-surface-variant` for the Saved label and its dot everywhere else.
 

@@ -1,7 +1,7 @@
 .skillTag {
   height: 26px;
-  background: var(--tone-container);
-  color: var(--tone-on-container);
+  background: var(--tone-shade);
+  color: var(--tone-main);
   font-size: 12px;
   font-weight: 500;
 }

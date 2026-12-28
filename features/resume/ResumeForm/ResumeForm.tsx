@@ -1,0 +1,144 @@
+"use client";
+
+import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormHelperText from "@mui/material/FormHelperText";
+import Typography from "@mui/material/Typography";
+import { useId, useState, useTransition, type FormEvent } from "react";
+import { readResume } from "@/app/(app)/(main)/resume/actions";
+import { AiNotice } from "@/components/ui/AiNotice/AiNotice";
+import { useNotice } from "@/components/ui/Notice/NoticeProvider";
+import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { TextInput } from "@/components/ui/TextInput/TextInput";
+import { redactContactDetails, redactResume } from "@/lib/redact";
+import { getResumeError } from "@/lib/resume";
+import { pluralize } from "@/lib/text";
+import styles from "./ResumeForm.module.css";
+
+type ResumeFormProps = {
+  /** True when the user already has saved insights. */
+  isReplacing: boolean;
+  userName: string | null;
+};
+
+/**
+ * Two steps: remove personal details here in the browser, then let the user read exactly
+ * what the AI will get before they agree. The original is never sent to our server, and no text is kept.
+ */
+export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
+  const showNotice = useNotice();
+  const consentErrorId = useId();
+  const [text, setText] = useState("");
+  const [isCleaned, setIsCleaned] = useState(false);
+  const [summary, setSummary] = useState<string>();
+  const [hasConsented, setHasConsented] = useState(false);
+  const [textError, setTextError] = useState<string>();
+  const [consentError, setConsentError] = useState<string>();
+  const [isPending, startTransition] = useTransition();
+  const pasteTitle = isReplacing ? "Replace With a New Resume" : "Paste Your Resume";
+
+  function handleTextChange(value: string) {
+    setText(value);
+    setTextError(undefined);
+    // An empty box means the user is starting again with another resume.
+    if (!value.trim()) {
+      setIsCleaned(false);
+      setSummary(undefined);
+    }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const error = getResumeError(text);
+    setTextError(error);
+    if (error) {
+      event.currentTarget.querySelector("textarea")?.focus();
+      return;
+    }
+
+    const cleaned = isCleaned ? redactContactDetails(text, userName) : redactResume(text, userName);
+    // Edits can add details back. Show the change first, so the user always sees what is sent.
+    if (!isCleaned || cleaned.count > 0) {
+      setText(cleaned.text);
+      setIsCleaned(true);
+      setSummary(cleaned.count > 0 ? `${pluralize(cleaned.count, "personal detail")} removed.` : "No contact details found.");
+      return;
+    }
+
+    if (!hasConsented) {
+      setConsentError("Tick the box to continue");
+      return;
+    }
+    startTransition(async () => {
+      const result = await readResume(text, hasConsented).catch(() => ({ error: "Could not read your resume. Please try again" }));
+      if ("error" in result) {
+        setTextError(result.error);
+        return;
+      }
+      showNotice(`${pluralize(result.insightCount, "insight")} saved. Your resume text was not kept.`);
+      handleTextChange("");
+      setHasConsented(false);
+    });
+  }
+
+  return (
+    <SectionCard title={isCleaned ? "What the AI Will Read" : pasteTitle} titleStyle="compact">
+      <AiNotice>
+        Google Gemini, an outside AI service, reads this text once to list your skills, jobs and
+        responsibilities. Google may use it to improve its
+        products, and people may read it, so leave out anything private. We keep only the list. You can skip this and
+        answer each item yourself.
+      </AiNotice>
+      <form noValidate onSubmit={handleSubmit} className={styles.form}>
+        <TextInput
+          label="Resume text"
+          name="resume"
+          value={text}
+          onChange={handleTextChange}
+          placeholder="Paste the text of your resume"
+          rows={16}
+          required
+          error={textError}
+        />
+        <Typography variant="body2" color="textSecondary" role="status">
+          {isCleaned
+            ? `${summary ?? ""} This check can miss things. Read the text and delete anything else you do not want to share, such as names of people or employers.`.trim()
+            : "Next, we remove your name, email, phone, links and address. This happens in your browser."}
+        </Typography>
+        {isCleaned && (
+          <div>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={hasConsented}
+                  onChange={(_, checked) => {
+                    setHasConsented(checked);
+                    setConsentError(undefined);
+                  }}
+                  slotProps={{
+                    input: {
+                      "aria-describedby": consentError ? consentErrorId : undefined,
+                      "aria-invalid": Boolean(consentError),
+                    },
+                  }}
+                  className={styles.checkbox}
+                />
+              }
+              label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job."
+              className={styles.consent}
+            />
+            {consentError && (
+              <FormHelperText id={consentErrorId} error role="alert">
+                {consentError}
+              </FormHelperText>
+            )}
+          </div>
+        )}
+        <Button type="submit" variant="contained" size="small" disabled={isPending} className={styles.submit}>
+          {isPending ? "Reading your resume…" : isCleaned ? "Find My Insights" : "Remove Personal Details"}
+        </Button>
+      </form>
+    </SectionCard>
+  );
+}

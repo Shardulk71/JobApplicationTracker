@@ -19,6 +19,7 @@ import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
 import { calculateMatch } from "@/lib/match";
 import { getJobPath, getReviewPath } from "@/lib/routes";
 import { JOB_STATUSES } from "@/lib/status";
+import { joinParts } from "@/lib/text";
 import type { Job, JobNewsType } from "@/lib/types";
 import styles from "./JobCard.module.css";
 
@@ -71,7 +72,7 @@ export function JobCard({ job, className }: JobCardProps) {
         </ToneAvatar>
       }
       title={job.title}
-      subtitle={[job.company, job.location, job.salary].filter(Boolean).join(" · ")}
+      subtitle={joinParts([job.company, job.location, job.salary])}
       footer={
         <>
           {match !== null && <MatchRing value={match} size="small" tone={ringTone} />}

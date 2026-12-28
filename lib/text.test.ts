@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatTimeAgo, getInitials, pluralize } from "./text.ts";
+import { formatTimeAgo, getFirstName, getInitials, getTimeGreeting, isSameText, joinParts, pluralize } from "./text.ts";
 
 test("initials use the first and last names", () => {
   assert.equal(getInitials("Akib Rahman"), "AR");
@@ -22,4 +22,23 @@ test("time ago gets less exact, then becomes a date", () => {
   assert.equal(ago(60), "1h ago");
   assert.equal(ago(24 * 60), "1d ago");
   assert.equal(ago(10 * 24 * 60), "Dec 18, 2026");
+});
+
+test("a first name is the first word", () => {
+  assert.equal(getFirstName(" Akib  Rahman"), "Akib");
+});
+
+test("blank parts leave no stray separator", () => {
+  assert.equal(joinParts(["Acme", "", undefined, "$90K"]), "Acme · $90K");
+  assert.equal(joinParts(["Toronto", null], " / "), "Toronto");
+});
+
+test("text is compared without case or outer spaces", () => {
+  assert.equal(isSameText(" SQL ", "sql"), true);
+  assert.equal(isSameText("SQL", "SQL Server"), false);
+});
+
+test("the greeting follows the time of day", () => {
+  const at = (hour: number) => getTimeGreeting(new Date(2026, 0, 1, hour));
+  assert.deepEqual([at(11), at(12), at(18)], ["Good morning", "Good afternoon", "Good evening"]);
 });

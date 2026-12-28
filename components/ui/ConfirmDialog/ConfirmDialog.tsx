@@ -2,16 +2,31 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import Typography from "@mui/material/Typography";
 import { useId } from "react";
-import styles from "./DiscardDialog.module.css";
+import styles from "./ConfirmDialog.module.css";
 
-type DiscardDialogProps = {
+type ConfirmDialogProps = {
   open: boolean;
+  title: string;
+  /** What will happen, and that it cannot be undone. */
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
   isPending: boolean;
   onConfirm: () => void;
   onClose: () => void;
 };
 
-export function DiscardDialog({ open, isPending, onConfirm, onClose }: DiscardDialogProps) {
+/** Asks before something is permanently deleted. */
+export function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmLabel,
+  cancelLabel,
+  isPending,
+  onConfirm,
+  onClose,
+}: ConfirmDialogProps) {
   const titleId = useId();
 
   return (
@@ -21,18 +36,18 @@ export function DiscardDialog({ open, isPending, onConfirm, onClose }: DiscardDi
       fullWidth
       maxWidth="xs"
       aria-labelledby={titleId}
-      slotProps={{ paper: { className: styles.discardDialog } }}
+      slotProps={{ paper: { className: styles.confirmDialog } }}
     >
       <Typography id={titleId} variant="h3" component="h2">
-        Discard This Job?
+        {title}
       </Typography>
-      <Typography>This deletes the job and the text of its post. You cannot undo it.</Typography>
+      <Typography>{message}</Typography>
       <div className={styles.actions}>
         <Button variant="neutral" size="small" onClick={onClose}>
-          Keep Job
+          {cancelLabel}
         </Button>
         <Button variant="contained" color="error" size="small" disabled={isPending} onClick={onConfirm}>
-          Discard Job
+          {confirmLabel}
         </Button>
       </div>
     </Dialog>

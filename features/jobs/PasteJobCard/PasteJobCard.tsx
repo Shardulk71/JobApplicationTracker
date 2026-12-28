@@ -2,31 +2,44 @@
 
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { useState, type FormEvent } from "react";
-import { useNotice } from "@/components/ui/Notice/NoticeProvider";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition, type FormEvent } from "react";
+import { addJob } from "@/app/(app)/(main)/jobs/new/actions";
+import { AiNotice } from "@/components/ui/AiNotice/AiNotice";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import { TextInput } from "@/components/ui/TextInput/TextInput";
 import { getPostError } from "@/lib/jobPost";
+import { getReviewPath } from "@/lib/routes";
 import styles from "./PasteJobCard.module.css";
 
 type PasteJobCardProps = {
   /** Height of the text box, in lines. */
   rows: number;
+  /** True when the user's saved resume insights are sent with each post, which they agreed to. */
+  hasResume: boolean;
 };
 
 /** The main way to add a job: paste the text of the post. */
-export function PasteJobCard({ rows }: PasteJobCardProps) {
-  const showNotice = useNotice();
+export function PasteJobCard({ rows, hasResume }: PasteJobCardProps) {
+  const router = useRouter();
   const [text, setText] = useState("");
   const [error, setError] = useState<string>();
+  const [isPending, startTransition] = useTransition();
 
-  // TODO: send the text to a server action that reads the details, then open the review screen.
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const postError = getPostError(text);
     setError(postError);
-    if (postError) event.currentTarget.querySelector("textarea")?.focus();
-    else showNotice("Reading job posts is not available yet. Your text was not sent or saved.");
+    if (postError) {
+      event.currentTarget.querySelector("textarea")?.focus();
+      return;
+    }
+    startTransition(async () => {
+      const result = await addJob(text).catch(() => ({ error: "Could not add the job. Please try again" }));
+      if ("error" in result) setError(result.error);
+      else router.push(getReviewPath(result.jobId));
+    });
   }
 
   return (
@@ -48,8 +61,15 @@ export function PasteJobCard({ rows }: PasteJobCardProps) {
           required
           error={error}
         />
-        <Button type="submit" variant="contained" size="small" className={styles.submit}>
-          Add Job
+        <AiNotice>
+          Google Gemini, an outside AI service, reads this post{hasResume && " and your resume insights"}. Leave out
+          anything private.{" "}
+          <Link href="/resume" className={styles.link}>
+            {hasResume ? "See your insights" : "Add your resume to get match suggestions"}
+          </Link>
+        </AiNotice>
+        <Button type="submit" variant="contained" size="small" disabled={isPending} className={styles.submit}>
+          {isPending ? "Reading the post…" : "Add Job"}
         </Button>
       </form>
     </SectionCard>

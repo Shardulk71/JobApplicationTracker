@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
+import { ResumeForm } from "@/features/resume/ResumeForm/ResumeForm";
+import { ResumeInsights } from "@/features/resume/ResumeInsights/ResumeInsights";
+import { requireUser } from "@/lib/auth";
+import { getResumeInsights } from "@/lib/data/tracker";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = { title: "My Resume" };
+
+export default async function ResumePage() {
+  const user = await requireUser();
+  const insights = await getResumeInsights();
+
+  return (
+    <>
+      <PageHeading title="My Resume" description="We keep insights to compare with each job post, not your resume" />
+      <div className={styles.cards}>
+        {insights && <ResumeInsights insights={insights} />}
+        <ResumeForm isReplacing={insights !== null} userName={user.name} />
+      </div>
+    </>
+  );
+}

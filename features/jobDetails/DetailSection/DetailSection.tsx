@@ -5,8 +5,8 @@ import styles from "./DetailSection.module.css";
 
 type DetailSectionProps = {
   title: string;
-  /** One line under the title. */
-  description?: string;
+  /** Short text under the title. */
+  description?: ReactNode;
   /** Shown before the title, such as a match ring. */
   leading?: ReactNode;
   /** Shown at the right, usually one button. */

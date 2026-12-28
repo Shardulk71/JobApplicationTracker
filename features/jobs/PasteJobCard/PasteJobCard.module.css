@@ -11,3 +11,8 @@
 .submit {
   border-radius: var(--radius-xl);
 }
+
+.link {
+  color: inherit;
+  font-weight: 600;
+}

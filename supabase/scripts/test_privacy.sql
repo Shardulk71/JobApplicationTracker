@@ -20,18 +20,21 @@ begin
   insert into app.job_skills (job_id, user_id, name, must_have, result)
   values (job_a, user_a, 'SQL', true, 'has'), (job_b, user_b, 'SQL', true, 'has');
 
+  insert into app.resume_insights (user_id, insights, ai_consent_at) values (user_a, '[]', now()), (user_b, '[]', now());
+  insert into app.ai_uses (user_id) values (user_a), (user_b);
+
   -- Act as the app from here on. The grant is undone at the end too.
   execute format('grant app_user to %I with set true', current_user);
   set local role app_user;
 
   perform set_config('app.user_id', '', true);
-  foreach table_name in array array['profiles', 'jobs', 'job_skills'] loop
+  foreach table_name in array array['profiles', 'jobs', 'job_skills', 'resume_insights', 'ai_uses'] loop
     execute format('select count(*) from app.%I', table_name) into found;
     if found <> 0 then raise exception 'FAILED: % shows rows when nobody is signed in', table_name; end if;
   end loop;
 
   perform set_config('app.user_id', user_a::text, true);
-  foreach table_name in array array['profiles', 'jobs', 'job_skills'] loop
+  foreach table_name in array array['profiles', 'jobs', 'job_skills', 'resume_insights', 'ai_uses'] loop
     execute format('select count(*) from app.%I', table_name) into found;
     if found <> 1 then raise exception 'FAILED: user A sees % rows in %, not 1', found, table_name; end if;
     execute format('select count(*) from app.%I where user_id = $1', table_name) into found using user_b;
@@ -47,6 +50,12 @@ begin
   begin
     insert into app.jobs (user_id, title, company) values (user_b, 'X', 'X');
     raise exception 'FAILED: user A can create a job for user B';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    update app.resume_insights set user_id = user_b;
+    raise exception 'FAILED: user A can give resume insights to user B';
   exception when insufficient_privilege then null;
   end;
 

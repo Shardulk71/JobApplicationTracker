@@ -27,6 +27,10 @@ Do not add Gmail permissions here. Connecting Gmail will be a separate step.
 4. Run `supabase/scripts/test_privacy.sql`. It should say `ALL PASSED`.
 5. Optional: to try the app with sample jobs, sign in once, then follow the notes in `supabase/scripts/copy_sample_jobs.sql`.
 
+## Set up the AI
+
+Create an API key in [Google AI Studio](https://aistudio.google.com) and add it to `.env` as `GEMINI_API_KEY`. On the free plan, Google may use what it reads to improve its products, so the app removes contact details first and asks users to consent before their resume is sent.
+
 ## Where things are
 
 | Folder | What it holds |

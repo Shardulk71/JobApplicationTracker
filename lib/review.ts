@@ -1,4 +1,5 @@
-import type { Skill, SkillResult } from "./match.ts";
+import { getSkillsOfKind, SKILL_KINDS, SKILL_RESULTS, type Skill, type SkillResult } from "./match.ts";
+import { isSameText } from "./text.ts";
 import type { Job } from "./types.ts";
 
 /** Listed in the order shown on the review screen. */
@@ -27,24 +28,29 @@ export function getFieldsToCheck(details: ReviewDetails): ReviewField[] {
   return REVIEW_FIELDS.filter((field) => !details[field].trim());
 }
 
-/** Explains a result. Resume proof is dropped once the user changes the result, because it no longer supports it. */
-export function getSkillNote({ name, result, original }: ReviewSkill): string {
-  if (!original) return "Added by you";
-  if (name !== original.name || result !== original.result) return "Corrected by you";
-  return original.proof ?? (result === "missing" ? "Not found in your resume" : "Resume proof not confirmed");
+/** The words from the resume behind an answer. Null once the user changes it, because they may no longer fit. */
+export function getResumeProof({ name, result, original }: ReviewSkill): string | null {
+  const isUnchanged = name === original?.name && result === original.result;
+  return isUnchanged ? (original.proof ?? null) : null;
 }
 
 /** Counting the same skill twice would skew the match score. */
 export function hasSkillNamed(skills: Skill[], name: string): boolean {
-  const normalize = (text: string) => text.trim().toLowerCase();
-  return skills.some((skill) => normalize(skill.name) === normalize(name));
+  return skills.some((skill) => isSameText(skill.name, name));
+}
+
+/** Answers "yes" to the blank skills. Answers already given, and the other kinds, stay as they are. */
+export function markRestYes(skills: ReviewSkill[]): ReviewSkill[] {
+  const toFill = getSkillsOfKind(skills, "skill").filter((skill) => skill.result === null);
+  return skills.map((skill) => (toFill.includes(skill) ? { ...skill, result: "has" } : skill));
 }
 
 export type ReviewInput = { details: ReviewDetails; skills: Skill[] };
 
 const MAX_TEXT_LENGTH = 300;
 const MAX_SKILLS = 100;
-const RESULTS: readonly unknown[] = ["has", "partly", "missing"] satisfies SkillResult[];
+const KINDS: readonly unknown[] = SKILL_KINDS;
+const RESULTS: readonly unknown[] = SKILL_RESULTS;
 
 function readText(value: unknown): string | null {
   return typeof value === "string" && value.trim().length <= MAX_TEXT_LENGTH ? value.trim() : null;
@@ -70,8 +76,9 @@ export function parseReview(input: unknown): ReviewInput | null {
   for (const skill of skills as Partial<Skill>[]) {
     const name = readText(skill?.name);
     if (!name || typeof skill.mustHave !== "boolean" || !RESULTS.includes(skill.result)) return null;
-    if (hasSkillNamed(cleanSkills, name)) return null;
-    cleanSkills.push({ name, mustHave: skill.mustHave, result: skill.result as SkillResult });
+    const kind = skill.kind ?? "skill";
+    if (!KINDS.includes(kind) || hasSkillNamed(cleanSkills, name)) return null;
+    cleanSkills.push({ kind, name, mustHave: skill.mustHave, result: skill.result as SkillResult });
   }
   return { details: cleanDetails, skills: cleanSkills };
 }

@@ -1,7 +1,10 @@
+// Chip checks the icon it is given, which can fail when a server component creates that icon.
+"use client";
+
 import Chip from "@mui/material/Chip";
 import clsx from "clsx";
-import { SKILL_RESULTS } from "@/features/jobs/skillResults";
-import { getSkillWeight, type Skill } from "@/lib/match";
+import { getSkillResult } from "@/features/jobs/skillResults";
+import type { Skill } from "@/lib/match";
 import styles from "./SkillTag.module.css";
 
 type SkillTagProps = {
@@ -9,15 +12,15 @@ type SkillTagProps = {
   className?: string;
 };
 
-/** Shows a skill with its result icon and weight. Used where the match is explained. */
+/** Shows a skill with its result icon. Used where the match is explained. */
 export function SkillTag({ skill, className }: SkillTagProps) {
-  const { Icon, label, tone } = SKILL_RESULTS[skill.result];
+  const { Icon, label, tone } = getSkillResult(skill.result);
 
   return (
     <Chip
       data-tone={tone}
       icon={<Icon className={styles.icon} aria-hidden={false} titleAccess={label} />}
-      label={`${skill.name} (${getSkillWeight(skill)}×)`}
+      label={skill.name}
       className={clsx(styles.skillTag, className)}
     />
   );
@@ -34,7 +37,7 @@ export function CompactSkillTag({ skill, className }: CompactSkillTagProps) {
 
   return (
     <Chip
-      data-tone={isGap ? "secondary" : SKILL_RESULTS[skill.result].tone}
+      data-tone={isGap ? "secondary" : getSkillResult(skill.result).tone}
       label={isGap ? `Gap: ${skill.name}` : skill.name}
       className={clsx(styles.skillTag, styles.compact, className)}
     />

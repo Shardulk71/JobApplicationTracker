@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
+import { insertJobSkills } from "@/lib/data/jobSkills";
 import { queryAsUser } from "@/lib/db";
 import { isJobId } from "@/lib/jobRow";
 import { parseReview, type ReviewInput } from "@/lib/review";
@@ -56,12 +57,11 @@ export async function saveReview(jobId: string, input: ReviewInput): ActionResul
     const previous = await sql<{ name: string; result: string; proof: string | null }[]>`
       delete from app.job_skills where job_id = ${jobId} and user_id = ${user.id}
       returning name, result, proof`;
-    for (const { name, mustHave, result } of skills) {
-      const proof = previous.find((skill) => skill.name === name && skill.result === result)?.proof ?? null;
-      await sql`
-        insert into app.job_skills (job_id, user_id, name, must_have, result, proof)
-        values (${jobId}, ${user.id}, ${name}, ${mustHave}, ${result}, ${proof})`;
-    }
+    const withProof = skills.map((skill) => {
+      const proof = previous.find(({ name, result }) => name === skill.name && result === skill.result)?.proof;
+      return { ...skill, proof: proof ?? undefined };
+    });
+    await insertJobSkills(sql, user.id, jobId, withProof);
     return true;
   });
 }
