@@ -27,12 +27,14 @@ Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private 
 - Never store screenshots. Read them in memory, send them to the AI for parsing, then discard them. Do not write them to disk, storage or logs. The text and details read from them are saved right away as a job that needs review, so the user can leave and finish later.
 
 ## Database
-- The tables are defined in `supabase/migrations/`. Read those files for the exact columns. The app still uses sample data until `lib/data/tracker.ts` is switched to real queries.
+- The tables are defined in `supabase/migrations/`. Read those files for the exact columns.
 - The user runs each file once in the Supabase SQL Editor. Never edit a file that has been run; add a new one named `YYYYMMDDHHMMSS_what_it_does.sql`.
 - Tables live in the `app` schema, not `public`: `profiles` (school and degree), `jobs`, and `job_skills` (one row per skill in a job).
-- The server connects as `app_user`, never as `postgres`, which skips the privacy rules. Run each user's queries in one transaction that starts with `select set_config('app.user_id', <signed-in user's ID>, true)`. Take the ID from `requireUser()`, never from the browser. Without it, queries return no rows.
+- The server connects as `app_user`, never as `postgres`, which skips the privacy rules. Query only through `queryAsUser` in `lib/db.ts`, which tells the database who is signed in. Take the ID from `requireUser()`, never from the browser. Without it, queries return no rows.
 - Always pass values as query parameters. Never build SQL from text.
-- Every new table needs a `user_id`, row level security, a policy for `app_user` with both `using` and `with check`, and a grant. A table linked to a job uses the key `(job_id, user_id)`, so it cannot be attached to another user's job. Test each new table with two users.
+- Every new table needs a `user_id`, row level security, a policy for `app_user` with both `using` and `with check`, and a grant. A table linked to a job uses the key `(job_id, user_id)`, so it cannot be attached to another user's job. Add each new table to `supabase/scripts/test_privacy.sql`, which the user runs in the SQL Editor.
+- Pages read through `lib/data/tracker.ts`. Changes are server actions, such as `app/(app)/jobs/[jobId]/actions.ts`. Each one calls `requireUser()` and checks its input, because anyone can call it directly.
+- Contacts, updates, news and leads have no tables yet. `tracker.ts` shows made-up ones only for jobs copied by `supabase/scripts/copy_sample_jobs.sql`, which have fixed IDs (`lib/data/sampleLinks.ts`). Never show them for a real job.
 - Do not store the match %. Calculate it from `job_skills`.
 - Null means "not confirmed".
 - `jobs.full_description` keeps the whole job post, and the user can open it from the job page.
@@ -46,6 +48,6 @@ Next.js (App Router), React, TypeScript, MUI and Supabase. Vercel and a private 
 - No hex colors outside `theme/theme.ts`. Use the MUI variables for colors, `theme/tokens.css` for spacing, corners, type and motion, and `data-tone` (`theme/tones.css`) for color sets.
 - Desktop first. Use flexible grids and avoid fixed page widths, so phone layouts can be added with media queries.
 - Folders: `components/ui` for general pieces, `components/layout` for the page frame, `features/<area>` for screen-specific parts, and `lib/` for logic with no UI, with tests.
-- Pages load data through `lib/data/tracker.ts`, which returns sample data until the database is ready. Calculate totals and percentages from the data; do not type them in.
+- Pages load data through `lib/data/tracker.ts`. Calculate totals and percentages from the data; do not type them in.
 - Comments explain why, or how to use something. Do not describe what the code already shows.
 - Before finishing, run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`.

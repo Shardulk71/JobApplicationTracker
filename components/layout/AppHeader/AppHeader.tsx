@@ -12,16 +12,18 @@ import { MainNav, type NavItem } from "./MainNav";
 type AppHeaderProps = {
   user: User;
   navItems: NavItem[];
+  /** Set when parts of the page are made up. */
+  isSample: boolean;
 };
 
-export function AppHeader({ user, navItems }: AppHeaderProps) {
+export function AppHeader({ user, navItems, isSample }: AppHeaderProps) {
   return (
     <TopBar>
       <Link href="/" className={styles.homeLink}>
         <Brand />
       </Link>
       <MainNav items={navItems} className={styles.nav} />
-      <StatusLabel tone="neutral">Sample data</StatusLabel>
+      {isSample && <StatusLabel tone="neutral">Includes sample data</StatusLabel>}
       <ActionButton
         label="Add Job Screenshot"
         variant="contained"

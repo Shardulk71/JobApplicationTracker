@@ -7,6 +7,14 @@ export function getSupabaseEnv() {
   return url && key ? { url, key } : null;
 }
 
+/** Stops the app from using the owner login, which skips the privacy rules. */
+export function getDatabaseUrl() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("Add DATABASE_URL to .env. See .env.example.");
+  if (!/^app_user(\.|$)/.test(new URL(url).username)) throw new Error("DATABASE_URL must use the app_user role.");
+  return url;
+}
+
 export function getSiteUrl() {
   return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }

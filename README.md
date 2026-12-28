@@ -22,9 +22,10 @@ Do not add Gmail permissions here. Connecting Gmail will be a separate step.
 ## Set up the database
 
 1. In Supabase, open SQL Editor. Run each file in `supabase/migrations/` once, oldest first.
-2. In a new query, run `alter role app_user with password 'your-long-password';` with your own password. Never save it in the project.
-
-The app shows sample data until it is connected to these tables.
+2. In a new query, run `alter role app_user with password 'your-long-password';` with your own password. Do not save it in any file except `.env`.
+3. Copy the Transaction pooler address from Connect into `DATABASE_URL` in `.env`. Change the username from `postgres.` to `app_user.` and use the password from step 2.
+4. Run `supabase/scripts/test_privacy.sql`. It should say `ALL PASSED`.
+5. Optional: to try the app with sample jobs, sign in once, then follow the notes in `supabase/scripts/copy_sample_jobs.sql`.
 
 ## Where things are
 
@@ -37,6 +38,7 @@ The app shows sample data until it is connected to these tables.
 | `theme/` | Colors, fonts, spacing and MUI settings |
 | `lib/` | Logic with no UI, such as the match formula, plus sample data |
 | `supabase/migrations/` | SQL files that create the database tables and privacy rules |
+| `supabase/scripts/` | SQL to run by hand: the privacy test and sample jobs |
 | `design/` | Design system and reference screens |
 
 ## Checks

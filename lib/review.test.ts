@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { SAMPLE_JOBS } from "./data/sampleData.ts";
 import { SAMPLE_POST_TEXT } from "./data/samplePostText.ts";
 import type { Skill } from "./match.ts";
-import { getFieldsToCheck, getReviewDetails, getSkillNote, hasSkillNamed } from "./review.ts";
+import { getFieldsToCheck, getReviewDetails, getSkillNote, hasSkillNamed, parseReview } from "./review.ts";
 
 const SQL: Skill = { name: "SQL", mustHave: true, result: "partly", proof: "Course project only" };
 
@@ -37,4 +37,19 @@ test("repeated skills are found in any case", () => {
 test("every sample job that needs review has its post text", () => {
   const needsReview = SAMPLE_JOBS.filter((job) => job.needsReview).map((job) => job.id);
   assert.deepEqual([...SAMPLE_POST_TEXT.keys()], needsReview);
+});
+
+test("a review from the browser is cleaned before it is saved", () => {
+  const details = { title: " PM ", company: "Acme", location: "", salary: "", workplace: "", deadline: "" };
+  const parsed = parseReview({ details, skills: [{ ...SQL, name: " SQL ", proof: "Made up" }] });
+  assert.equal(parsed?.details.title, "PM");
+  assert.deepEqual(parsed?.skills, [{ name: "SQL", mustHave: true, result: "partly" }]);
+
+  assert.equal(parseReview(null), null);
+  assert.equal(parseReview({ details: { ...details, title: " " }, skills: [] }), null);
+  assert.equal(parseReview({ details: { ...details, salary: 5 }, skills: [] }), null);
+  assert.equal(parseReview({ details: { ...details, salary: "x".repeat(301) }, skills: [] }), null);
+  assert.equal(parseReview({ details, skills: [SQL, { ...SQL, name: "sql" }] }), null);
+  assert.equal(parseReview({ details, skills: [{ ...SQL, result: "expert" }] }), null);
+  assert.equal(parseReview({ details, skills: [null] }), null);
 });

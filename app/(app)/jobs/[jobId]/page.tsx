@@ -6,7 +6,7 @@ import { JobOverview } from "@/features/jobDetails/JobOverview/JobOverview";
 import { LeadFinder } from "@/features/jobDetails/LeadFinder/LeadFinder";
 import { OutreachCard } from "@/features/jobDetails/OutreachCard/OutreachCard";
 import { requireUser } from "@/lib/auth";
-import { getJob, getJobContacts, getJobDetails, getProfile } from "@/lib/data/tracker";
+import { getJob, getJobContacts, getJobDetails, getProfile, hasSampleData } from "@/lib/data/tracker";
 import { getLeadSearch } from "@/lib/leadSearch";
 import styles from "./page.module.css";
 
@@ -21,17 +21,18 @@ export async function generateMetadata({ params }: JobPageProps): Promise<Metada
 export default async function JobPage({ params }: JobPageProps) {
   await requireUser();
   const { jobId } = await params;
-  const [job, details, contacts, profile] = await Promise.all([
+  const [job, details, contacts, profile, isSample] = await Promise.all([
     getJob(jobId),
     getJobDetails(jobId),
     getJobContacts(jobId),
     getProfile(),
+    hasSampleData(jobId),
   ]);
   if (!job || !details) notFound();
 
   return (
     <>
-      <JobHeader job={job} />
+      <JobHeader job={job} isSample={isSample} />
       <PageContent>
         <div className={styles.columns}>
           <JobOverview job={job} details={details} contacts={contacts} />

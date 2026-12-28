@@ -5,7 +5,8 @@ import Card from "@mui/material/Card";
 import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
 import { useRouter } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, useTransition, type FormEvent } from "react";
+import { discardJob, saveReview } from "@/app/(app)/jobs/[jobId]/actions";
 import { PageContent } from "@/components/layout/PageContent/PageContent";
 import { useNotice } from "@/components/ui/Notice/NoticeProvider";
 import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
@@ -23,6 +24,7 @@ import {
 } from "@/lib/review";
 import { JOB_STATUSES } from "@/lib/status";
 import type { Job, PostTextLine } from "@/lib/types";
+import { DiscardDialog } from "../DiscardDialog/DiscardDialog";
 import { PostText } from "../PostText/PostText";
 import { SkillReview } from "../SkillReview/SkillReview";
 import styles from "./JobReview.module.css";
@@ -49,11 +51,23 @@ export function JobReview({ job, postText }: JobReviewProps) {
   const formId = useId();
   const [details, setDetails] = useState<ReviewDetails>(() => getReviewDetails(job));
   const [skills, setSkills] = useState<ReviewSkill[]>(() => job.skills.map((skill) => ({ ...skill, original: skill })));
+  const [isDiscarding, setIsDiscarding] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const [notFound] = useState(() => getFieldsToCheck(details));
   const fieldsToCheck = getFieldsToCheck(details);
   const { label, tone } = JOB_STATUSES[job.status];
 
-  // TODO: save through a server action once the database is ready.
+  /** Returns to My Jobs when the change is saved. Otherwise the user keeps their edits and can try again. */
+  function finish(change: Promise<boolean>, successNotice: string, errorNotice: string) {
+    startTransition(async () => {
+      const isDone = await change.catch(() => false);
+      showNotice(isDone ? successNotice : errorNotice);
+      if (!isDone) return;
+      router.push("/jobs");
+      router.refresh();
+    });
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const missingField = fieldsToCheck.find((field) => FIELDS[field].requiredMessage);
@@ -61,14 +75,12 @@ export function JobReview({ job, postText }: JobReviewProps) {
       event.currentTarget.querySelector<HTMLInputElement>(`[name="${missingField}"]`)?.focus();
       return;
     }
-    showNotice("Review finished. This is sample data, so your changes are not saved yet.");
-    router.push("/jobs");
+    finish(saveReview(job.id, { details, skills }), "Job saved.", "Could not save the job. Please try again.");
   }
 
-  // TODO: delete the job, after asking the user to confirm, once the database is ready.
   function discard() {
-    showNotice("Changes discarded. This is sample data, so the job stays in your list.");
-    router.push("/jobs");
+    setIsDiscarding(false);
+    finish(discardJob(job.id), "Job discarded.", "Could not discard the job. Please try again.");
   }
 
   return (
@@ -85,12 +97,11 @@ export function JobReview({ job, postText }: JobReviewProps) {
         }
         subtitle={[details.title, details.company].filter(Boolean).join(" · ")}
       >
-        <StatusLabel tone="neutral">Sample data · Not saved yet</StatusLabel>
         <div className={styles.actions}>
-          <Button variant="neutral" size="small" onClick={discard}>
+          <Button variant="neutral" size="small" disabled={isPending} onClick={() => setIsDiscarding(true)}>
             Discard
           </Button>
-          <Button type="submit" form={formId} variant="contained" size="small">
+          <Button type="submit" form={formId} variant="contained" size="small" disabled={isPending}>
             Save Job
           </Button>
         </div>
@@ -139,6 +150,12 @@ export function JobReview({ job, postText }: JobReviewProps) {
           <PostText lines={postText} />
         </div>
       </PageContent>
+      <DiscardDialog
+        open={isDiscarding}
+        isPending={isPending}
+        onConfirm={discard}
+        onClose={() => setIsDiscarding(false)}
+      />
     </>
   );
 }

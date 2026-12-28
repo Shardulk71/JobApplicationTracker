@@ -12,11 +12,12 @@ import styles from "./StatusMenu.module.css";
 
 type StatusMenuProps = {
   status: JobStatus;
+  disabled?: boolean;
   /** Called only when a different status is chosen. */
   onChange: (status: JobStatus) => void;
 };
 
-export function StatusMenu({ status, onChange }: StatusMenuProps) {
+export function StatusMenu({ status, disabled, onChange }: StatusMenuProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const buttonId = useId();
   const menuId = useId();
@@ -33,6 +34,7 @@ export function StatusMenu({ status, onChange }: StatusMenuProps) {
         id={buttonId}
         variant="neutral"
         size="small"
+        disabled={disabled}
         endIcon={<ChevronDownIcon />}
         aria-haspopup="menu"
         aria-expanded={isOpen}

@@ -1,48 +1,137 @@
 import "server-only";
+import { cache } from "react";
+import { requireUser } from "@/lib/auth";
+import { queryAsUser } from "@/lib/db";
+import { isJobId, toJob, type JobRow } from "@/lib/jobRow";
 import type { Contact, Job, JobDetails, NextUpItem, PostTextLine, Profile, Update } from "@/lib/types";
-import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_PROFILE, SAMPLE_UPDATES } from "./sampleData";
+import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sampleData";
 import { SAMPLE_JOB_DETAILS } from "./sampleJobDetails";
-import { SAMPLE_POST_TEXT } from "./samplePostText";
+import { getCopiedJobId, getSampleId } from "./sampleLinks";
 
 /**
- * All pages load data through these functions, so moving to the database only changes this file.
- * They are async, and will need the signed-in user's ID, once they run real queries.
+ * All pages load data through these functions. Jobs, skills and profiles come from the database.
+ * Contacts, updates, news and leads have no tables yet, so they are sample data for copied sample jobs only.
  */
-export async function getJobs(): Promise<Job[]> {
-  return SAMPLE_JOBS;
-}
+
+/** Cached for one request, because the page frame and the page both need the jobs. */
+export const getJobs = cache(async (): Promise<Job[]> => {
+  const user = await requireUser();
+  const rows = await queryAsUser(
+    user.id,
+    (sql) => sql<JobRow[]>`
+      select id, title, company, location, workplace, salary, deadline, status, needs_review, updated_at,
+        coalesce((
+          select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+            'name', skill.name, 'mustHave', skill.must_have, 'result', skill.result, 'proof', skill.proof
+          )) order by skill.id)
+          from app.job_skills skill
+          where skill.job_id = job.id
+        ), '[]') as skills
+      from app.jobs job
+      where user_id = ${user.id}
+      order by updated_at desc, id`,
+  );
+  return rows.map((row) => withSampleNews(toJob(row)));
+});
 
 /** Returns null when the job does not exist or belongs to someone else. */
 export async function getJob(jobId: string): Promise<Job | null> {
-  return SAMPLE_JOBS.find((job) => job.id === jobId) ?? null;
+  const jobs = await getJobs();
+  return jobs.find((job) => job.id === jobId) ?? null;
 }
 
 /** Kept apart from getJobs because lists do not need this much text. */
 export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
-  return SAMPLE_JOB_DETAILS.get(jobId) ?? null;
+  const user = await requireUser();
+  if (!isJobId(jobId)) return null;
+
+  const [row] = await queryAsUser(
+    user.id,
+    (sql) => sql<{ summary: string | null; full_description: string | null }[]>`
+      select summary, full_description from app.jobs where id = ${jobId} and user_id = ${user.id}`,
+  );
+  if (!row) return null;
+
+  const sample = SAMPLE_JOB_DETAILS.get(getSampleId(jobId) ?? "");
+  const job = await getJob(jobId);
+  return {
+    summary: row.summary,
+    responsibilities: sample?.responsibilities ?? [],
+    fullDescription: row.full_description,
+    resumeProof: sample?.resumeProof ?? job?.skills.find((skill) => skill.result === "has" && skill.proof)?.proof ?? null,
+    companySummary: sample?.companySummary ?? null,
+    news: sample?.news ?? [],
+    whyAnswer: sample?.whyAnswer ?? null,
+    leads: sample?.leads ?? [],
+  };
 }
 
 /** The text read from a job's screenshot, for the review screen. */
 export async function getPostText(jobId: string): Promise<PostTextLine[] | null> {
-  return SAMPLE_POST_TEXT.get(jobId) ?? null;
-}
+  const user = await requireUser();
+  if (!isJobId(jobId)) return null;
 
-export async function getJobContacts(jobId: string): Promise<Contact[]> {
-  return SAMPLE_CONTACTS.filter((contact) => contact.jobId === jobId);
+  const [row] = await queryAsUser(
+    user.id,
+    (sql) => sql<{ review_text: PostTextLine[] | null }[]>`
+      select review_text from app.jobs where id = ${jobId} and user_id = ${user.id}`,
+  );
+  return row?.review_text ?? null;
 }
 
 export async function getProfile(): Promise<Profile> {
-  return SAMPLE_PROFILE;
+  const user = await requireUser();
+  const [profile] = await queryAsUser(
+    user.id,
+    (sql) => sql<Profile[]>`select school, degree from app.profiles where user_id = ${user.id}`,
+  );
+  return profile ?? { school: null, degree: null };
 }
 
 export async function getContacts(): Promise<Contact[]> {
-  return SAMPLE_CONTACTS;
+  return linkToCopiedJobs(SAMPLE_CONTACTS, await getJobs());
+}
+
+export async function getJobContacts(jobId: string): Promise<Contact[]> {
+  return (await getContacts()).filter((contact) => contact.jobId === jobId);
 }
 
 export async function getUpdates(): Promise<Update[]> {
-  return SAMPLE_UPDATES;
+  const jobs = await getJobs();
+  const toReview = jobs
+    .filter((job) => job.needsReview)
+    .map((job) => ({
+      id: `review-${job.id}`,
+      jobId: job.id,
+      summary: job.latestNews.summary,
+      actionLabel: "Review",
+    }));
+  const samples = SAMPLE_UPDATES.filter((update) => update.actionLabel !== "Review");
+  return [...toReview, ...linkToCopiedJobs(samples, jobs)];
 }
 
 export async function getNextUp(): Promise<NextUpItem[]> {
-  return SAMPLE_NEXT_UP;
+  return linkToCopiedJobs(SAMPLE_NEXT_UP, await getJobs());
+}
+
+/** True when the page mixes in made-up content, so it can say so. */
+export async function hasSampleData(jobId?: string): Promise<boolean> {
+  const jobs = await getJobs();
+  return jobs.some((job) => getSampleId(job.id) !== undefined && (jobId === undefined || job.id === jobId));
+}
+
+/** Points sample records at the user's copied jobs, and drops those whose job is gone. */
+function linkToCopiedJobs<Item extends { jobId: string }>(items: Item[], jobs: Job[]): Item[] {
+  const jobIds = new Set(jobs.map((job) => job.id));
+  return items.flatMap((item) => {
+    const jobId = getCopiedJobId(item.jobId);
+    return jobId && jobIds.has(jobId) ? [{ ...item, jobId }] : [];
+  });
+}
+
+/** The made-up news only fits while the job is still in its original status. */
+function withSampleNews(job: Job): Job {
+  const sample = SAMPLE_JOBS.find(({ id }) => id === getSampleId(job.id));
+  if (!sample || job.needsReview || sample.needsReview || sample.status !== job.status) return job;
+  return { ...job, latestNews: sample.latestNews };
 }
