@@ -9,6 +9,7 @@ import { addJob } from "@/app/(app)/(main)/jobs/new/actions";
 import { AiNotice } from "@/components/ui/AiNotice/AiNotice";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import { TextInput } from "@/components/ui/TextInput/TextInput";
+import { parseJobLink } from "@/lib/jobLink";
 import { getPostError } from "@/lib/jobPost";
 import { getReviewPath } from "@/lib/routes";
 import styles from "./PasteJobCard.module.css";
@@ -24,19 +25,24 @@ type PasteJobCardProps = {
 export function PasteJobCard({ rows, hasResume }: PasteJobCardProps) {
   const router = useRouter();
   const [text, setText] = useState("");
+  const [link, setLink] = useState("");
   const [error, setError] = useState<string>();
+  const [linkError, setLinkError] = useState<string>();
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const postError = getPostError(text);
+    const source = parseJobLink(link);
+    const newLinkError = "error" in source ? source.error : undefined;
     setError(postError);
-    if (postError) {
-      event.currentTarget.querySelector("textarea")?.focus();
+    setLinkError(newLinkError);
+    if (postError || newLinkError) {
+      event.currentTarget.querySelector<HTMLElement>(`[name=${postError ? "jobPost" : "jobLink"}]`)?.focus();
       return;
     }
     startTransition(async () => {
-      const result = await addJob(text).catch(() => ({ error: "Could not add the job. Please try again" }));
+      const result = await addJob(text, link).catch(() => ({ error: "Could not add the job. Please try again" }));
       if ("error" in result) setError(result.error);
       else router.push(getReviewPath(result.jobId));
     });
@@ -60,6 +66,17 @@ export function PasteJobCard({ rows, hasResume }: PasteJobCardProps) {
           rows={rows}
           required
           error={error}
+        />
+        <TextInput
+          label="Link to the post (optional)"
+          name="jobLink"
+          value={link}
+          onChange={(value) => {
+            setLink(value);
+            setLinkError(undefined);
+          }}
+          placeholder="https://"
+          error={linkError}
         />
         <AiNotice>
           Google Gemini, an outside AI service, reads this post{hasResume && " and your resume insights"}. Leave out

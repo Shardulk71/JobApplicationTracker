@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calculateMatch, calculateMatchSoFar, countUnanswered, findBestProof, getMatchPoints, getSkillsOfKind, type Skill } from "./match.ts";
+import { calculateMatch, calculateMatchSoFar, countUnanswered, getMatchPoints, getSkillsOfKind, type Skill } from "./match.ts";
 
 test("must-have skills count double and partly counts as half", () => {
   const match = calculateMatch([
@@ -54,12 +54,4 @@ test("an item with no kind is a skill", () => {
   assert.deepEqual(getSkillsOfKind(skills, "skill"), [skills[0]]);
   assert.deepEqual(getSkillsOfKind(skills, "years"), [skills[1]]);
   assert.equal(countUnanswered(skills), 1);
-});
-
-test("the proof shown is a quote behind a yes", () => {
-  const years: Skill = { kind: "years", name: "3+ years", mustHave: true, result: "has", proof: "About 4 years" };
-  const partly: Skill = { name: "SQL", mustHave: true, result: "partly", proof: "One course" };
-  const has: Skill = { name: "Figma", mustHave: false, result: "has", proof: "Designed in Figma" };
-  assert.equal(findBestProof([years, partly, has]), "Designed in Figma");
-  assert.equal(findBestProof([years, partly]), null);
 });

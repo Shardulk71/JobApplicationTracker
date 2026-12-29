@@ -99,6 +99,12 @@ test("repeated and blank skills are skipped", () => {
   assert.equal(reading?.skills.length, 1);
 });
 
+test("the summary is checked, and a job can be read without one", () => {
+  const summary = ["You write SQL.", "You manage 12 people."];
+  assert.equal(read({ ...DETAILS, skills: [], summary })?.summary, "You write SQL.");
+  assert.equal(read({ ...DETAILS, skills: [] })?.summary, null);
+});
+
 test("an answer in the wrong format is rejected", () => {
   assert.equal(parseReading("Here is the JSON", POST, null, NOW), null);
   assert.equal(parseReading("null", POST, null, NOW), null);

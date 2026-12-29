@@ -1,0 +1,4 @@
+.summary {
+  color: var(--mui-palette-text-secondary);
+  font: var(--type-body-compact);
+}

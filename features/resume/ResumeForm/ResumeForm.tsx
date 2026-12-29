@@ -126,7 +126,7 @@ export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
                       className={styles.checkbox}
                     />
                   }
-                  label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job."
+                  label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job or draft an answer."
                   className={styles.consent}
                 />
                 {consentError && (

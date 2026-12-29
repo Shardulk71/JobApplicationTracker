@@ -47,10 +47,8 @@ export function JobCard({ job, className }: JobCardProps) {
   const { label, tone, emphasis } = JOB_STATUSES[job.status];
   const match = calculateMatch(job.skills);
   const NewsIcon = NEWS_ICONS[job.latestNews.type];
-  // Saved and applied jobs stay quiet; their status color is only for the dot.
+  // Saved and applied jobs stay quiet; their status color is only for the dot and the match ring.
   const accentTone = emphasis === "normal" ? "neutral" : tone;
-  // The ring stays blue unless the outcome is decided.
-  const ringTone = job.status === "offer" || job.status === "rejected" ? tone : "primary";
   const actionLabel = job.needsReview ? "Review" : "Open";
 
   return (
@@ -75,7 +73,7 @@ export function JobCard({ job, className }: JobCardProps) {
       subtitle={joinParts([job.company, job.location, job.salary])}
       footer={
         <>
-          {match !== null && <MatchRing value={match} size="small" tone={ringTone} />}
+          {match !== null && <MatchRing value={match} size="small" tone={tone} />}
           <div className={styles.match}>
             <Typography variant="body2" component="p" className={styles.matchLabel}>
               {match === null ? "JD Match not confirmed" : "JD Match"}

@@ -1,8 +1,4 @@
-.source {
-  color: var(--mui-palette-text-secondary);
-}
-
-.summary {
+.empty {
   color: var(--mui-palette-text-secondary);
   font: var(--type-body-compact);
 }
@@ -10,7 +6,7 @@
 .news {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -19,15 +15,26 @@
 .newsItem {
   display: flex;
   align-items: baseline;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
+/* Lines up the headlines. A date from last year can be wider. */
 .date {
   flex: none;
-  color: var(--mui-palette-primary-main);
+  min-width: 56px;
+  color: var(--mui-palette-text-secondary);
+}
+
+.story {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .headline {
   font: var(--type-body-compact);
   font-weight: 600;
+}
+
+.more {
+  align-self: flex-start;
 }

@@ -5,8 +5,15 @@
   padding: var(--space-6);
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .tabs {
-  align-self: flex-start;
   max-width: 100%;
 }
 

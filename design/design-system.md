@@ -144,7 +144,9 @@ Hierarchy relies on tonal layering and subtle hairline outlines rather than heav
 Shape language differentiates UI roles so controls never look monotonous:
 - **Top Navigation:** Full-height underline tabs (`border-b-2`), never pills.
 - **Filter Controls:** Compact segmented rails (`rounded-lg`, `8px`) with crisp active surface states.
-- **Job Page Tabs:** Overview (summary and match), Full Job Post, and Company & Prep, with leads and contacts always beside them. This replaces the single long card in `design/screens/Option1-Job.dc.html`. Use tabs for views of one thing, and a segmented control to filter a list.
+- **Job Page Tabs:** Overview (summary and match), Full Job Post, and Company & Prep, with leads and contacts always beside them. If the user saved a link to the post, "Original link ↗" sits at the right of the tabs. This replaces the single long card in `design/screens/Option1-Job.dc.html`. The Full Job Post tab has no title or buttons, only the tidy post. The role summary is 4 to 5 lines and says AI wrote it. Do not add a resume proof line: the skill colors already show it. Use tabs for views of one thing, and a segmented control to filter a list.
+- **Company & Prep:** Company summary, "In the News", then the "Why do you want to work here?" box. "Draft My Answer" is the only solid button; the rest are text buttons. The sparkle icon marks buttons that make AI write something ("Generate Summary", "Draft My Answer"). "Find News" has the search icon. Headlines are links in the dark text color, underlined on hover, so blue stays for buttons.
+- **Match Ring:** On job cards it takes the status color. Elsewhere it is blue.
 - **Status Indicators:** Colored dot + uppercase monospace label (`● OFFER`, `● INTERVIEWING`), never pill chips.
 - **Skill / Keyword Tags:** Compact square-ish tags (`rounded-md`, `6px`).
 - **Primary CTAs:** Material 3 squircles (`rounded-2xl`, `16px`).

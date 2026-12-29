@@ -12,11 +12,22 @@ import styles from "./SkillMatch.module.css";
 
 type SkillMatchProps = {
   job: Pick<Job, "id" | "skills" | "needsReview">;
-  resumeProof: string | null;
 };
 
+function getReviewPrompt({ id, needsReview }: SkillMatchProps["job"]) {
+  if (!needsReview) return "Some items have no answer yet";
+  return (
+    <>
+      <Link component={NextLink} href={getReviewPath(id)}>
+        Review this job
+      </Link>{" "}
+      and answer every item to see your match
+    </>
+  );
+}
+
 /** The match score with everything behind it. */
-export function SkillMatch({ job, resumeProof }: SkillMatchProps) {
+export function SkillMatch({ job }: SkillMatchProps) {
   const { skills } = job;
   const match = calculateMatch(skills);
   const groups = SKILL_KINDS.map((kind) => ({ kind, items: getSkillsOfKind(skills, kind) }));
@@ -28,7 +39,7 @@ export function SkillMatch({ job, resumeProof }: SkillMatchProps) {
         match === null
           ? skills.length === 0
             ? "No skills found in this job post yet"
-            : "Review this job and answer every item to see your match"
+            : getReviewPrompt(job)
           : "Match with this job post, based on your answers"
       }
       leading={match !== null && <MatchRing value={match} />}
@@ -48,17 +59,6 @@ export function SkillMatch({ job, resumeProof }: SkillMatchProps) {
           </ul>
         </div>
       ))}
-      <Typography variant="body2" color="textSecondary">
-        <strong className={styles.proofLabel}>Resume proof:</strong> {resumeProof ? `“${resumeProof}”` : "not confirmed"}
-        {!resumeProof && job.needsReview && (
-          <>
-            {" · "}
-            <Link component={NextLink} href={getReviewPath(job.id)}>
-              review checklist
-            </Link>
-          </>
-        )}
-      </Typography>
     </DetailSection>
   );
 }

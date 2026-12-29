@@ -2,19 +2,29 @@
 
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import Link from "next/link";
+import { draftWhyAnswer } from "@/app/(app)/jobs/[jobId]/actions";
+import { SparkleIcon } from "@/components/ui/icons/icons";
 import { useNotice } from "@/components/ui/Notice/NoticeProvider";
 import { getFirstName } from "@/lib/text";
 import { DetailSection } from "../DetailSection/DetailSection";
+import { useJobRequest } from "../useJobRequest";
 import styles from "./WhyAnswer.module.css";
 
 type WhyAnswerProps = {
+  jobId: string;
   answer: string | null;
+  /** The answer needs a saved post to read. */
+  hasPost: boolean;
+  /** True when the user's saved resume insights are used too. */
+  hasResume: boolean;
   /** People whose chats have not happened yet, so the answer cannot use them. */
   upcomingChatNames: string[];
 };
 
-export function WhyAnswer({ answer, upcomingChatNames }: WhyAnswerProps) {
+export function WhyAnswer({ jobId, answer, hasPost, hasResume, upcomingChatNames }: WhyAnswerProps) {
   const showNotice = useNotice();
+  const { run, isPending, error } = useJobRequest(() => draftWhyAnswer(jobId));
 
   async function copyAnswer(text: string) {
     try {
@@ -26,25 +36,58 @@ export function WhyAnswer({ answer, upcomingChatNames }: WhyAnswerProps) {
   }
 
   const leftOut = upcomingChatNames.map((name) => `${getFirstName(name)}’s chat is left out until it happens.`);
+  const sources = hasResume ? "this job post and your resume insights" : "this job post";
 
   return (
     <DetailSection
       title="“Why do you want to work here?”"
       aside={
-        answer && (
-          <Button variant="tonal" size="small" onClick={() => copyAnswer(answer)}>
-            Copy Answer
+        answer ? (
+          <Button variant="text" size="small" onClick={() => copyAnswer(answer)}>
+            Copy
           </Button>
+        ) : (
+          hasPost && (
+            <Button variant="contained" size="small" startIcon={<SparkleIcon />} onClick={run} disabled={isPending}>
+              {isPending ? "Drafting…" : "Draft My Answer"}
+            </Button>
+          )
         )
       }
       className={styles.whyAnswer}
     >
-      {answer && <blockquote className={styles.answer}>“{answer}”</blockquote>}
-      <Typography variant="body2" color="textSecondary">
-        {answer
-          ? ["Built from the job post and your resume.", ...leftOut, "Names appear only if you approve them."].join(" ")
-          : "No answer yet. It will use only the job post, your resume and your chat notes."}
-      </Typography>
+      {answer && <blockquote className={styles.answer}>{answer}</blockquote>}
+      <div className={styles.footer}>
+        <Typography variant="body2" color="textSecondary" className={styles.note}>
+          {answer ? (
+            ["AI draft. Check it and make it your own before you use it.", ...leftOut].join(" ")
+          ) : hasPost ? (
+            <>
+              Get a first draft to make your own. Google Gemini, an outside AI service, reads {sources}.
+              {!hasResume && (
+                <>
+                  {" "}
+                  <Link href="/resume" className={styles.link}>
+                    Add your resume for a more personal answer
+                  </Link>
+                </>
+              )}
+            </>
+          ) : (
+            "A draft needs the job post, and none was saved for this job."
+          )}
+        </Typography>
+        {answer && hasPost && (
+          <Button variant="text" size="small" onClick={run} disabled={isPending}>
+            {isPending ? "Drafting…" : "Try Another"}
+          </Button>
+        )}
+      </div>
+      {error && (
+        <Typography role="alert" variant="body2" color="error">
+          {error}
+        </Typography>
+      )}
     </DetailSection>
   );
 }

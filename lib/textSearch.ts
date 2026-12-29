@@ -28,7 +28,7 @@ export function findInText(text: string, value: unknown): string | null {
 }
 
 /** Includes the private characters Word uses for its bullets. */
-const BULLETS = "•●▪■◦○‣➢✓*·\uF0B7\uF0A7–-";
+export const BULLETS = "•●▪■◦○‣➢✓*·\uF0B7\uF0A7–-";
 /** The end of a sentence or bullet point. A line that starts with a lowercase letter continues the one before. */
 const SENTENCE_END = new RegExp(`[.!?;](?=\\s|$)|\\n\\s*(?:\\n|[${BULLETS}]\\s|\\p{Lu})|[•●▪■\uF0B7\uF0A7]|$`, "u");
 /** Tried after the full opening, in case the rest was copied with a mistake. */

@@ -1,9 +1,9 @@
 import "server-only";
 import { cache } from "react";
 import { requireUser } from "@/lib/auth";
+import { toNewsItem, type SavedNews } from "@/lib/companyNews";
 import { queryAsUser } from "@/lib/db";
 import { isJobId, toJob, type JobRow } from "@/lib/jobRow";
-import { findBestProof } from "@/lib/match";
 import type { ResumeInsight } from "@/lib/resumeReading";
 import type { Contact, Job, JobDetails, NextUpItem, PostTextLine, Profile, Update } from "@/lib/types";
 import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sampleData";
@@ -12,7 +12,7 @@ import { getCopiedJobId, getSampleId } from "./sampleLinks";
 
 /**
  * All pages load data through these functions. Jobs, skills and profiles come from the database.
- * Contacts, updates, news and leads have no tables yet, so they are sample data for copied sample jobs only.
+ * Contacts, updates and leads have no tables yet, so they are sample data for copied sample jobs only.
  */
 
 /** Cached for one request, because the page frame and the page both need the jobs. */
@@ -42,6 +42,15 @@ export async function getJob(jobId: string): Promise<Job | null> {
   return jobs.find((job) => job.id === jobId) ?? null;
 }
 
+type DetailsRow = {
+  summary: string | null;
+  full_description: string | null;
+  source_url: string | null;
+  company_summary: string | null;
+  news: SavedNews[] | null;
+  why_answer: string | null;
+};
+
 /** Kept apart from getJobs because lists do not need this much text. */
 export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
   const user = await requireUser();
@@ -49,21 +58,23 @@ export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
 
   const [row] = await queryAsUser(
     user.id,
-    (sql) => sql<{ summary: string | null; full_description: string | null }[]>`
-      select summary, full_description from app.jobs where id = ${jobId} and user_id = ${user.id}`,
+    (sql) => sql<DetailsRow[]>`
+      select summary, full_description, source_url, company_summary, news, why_answer
+      from app.jobs
+      where id = ${jobId} and user_id = ${user.id}`,
   );
   if (!row) return null;
 
+  const now = new Date();
   const sample = SAMPLE_JOB_DETAILS.get(getSampleId(jobId) ?? "");
-  const job = await getJob(jobId);
   return {
     summary: row.summary,
     responsibilities: sample?.responsibilities ?? [],
     fullDescription: row.full_description,
-    resumeProof: sample?.resumeProof ?? findBestProof(job?.skills ?? []),
-    companySummary: sample?.companySummary ?? null,
-    news: sample?.news ?? [],
-    whyAnswer: sample?.whyAnswer ?? null,
+    sourceUrl: row.source_url,
+    companySummary: row.company_summary ?? sample?.companySummary ?? null,
+    news: row.news?.map((item) => toNewsItem(item, now)) ?? sample?.news ?? null,
+    whyAnswer: row.why_answer ?? sample?.whyAnswer ?? null,
     leads: sample?.leads ?? [],
   };
 }

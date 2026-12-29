@@ -23,6 +23,7 @@ export function NoticeProvider({ children }: { children: ReactNode }) {
         key={notice.id}
         open={notice.isOpen}
         message={notice.message}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
         autoHideDuration={5000}
         onClose={(_, reason) => {
           if (reason !== "clickaway") setNotice((current) => ({ ...current, isOpen: false }));

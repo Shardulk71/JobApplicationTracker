@@ -1,6 +1,41 @@
-/* Keeps the line breaks from the original job post. */
-.text {
-  font: var(--type-body-compact);
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font: 400 14px/22px var(--font-family-body);
   overflow-wrap: anywhere;
-  white-space: pre-line;
+}
+
+.heading,
+.paragraph,
+.list {
+  margin: 0;
+  font: inherit;
+}
+
+.heading {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Keeps a heading closer to its own text than to the part before it. */
+.heading:not(:first-child) {
+  margin-top: var(--space-3);
+}
+
+.paragraph,
+.list {
+  color: var(--mui-palette-text-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 20px;
+}
+
+.empty {
+  color: var(--mui-palette-text-secondary);
+  font: var(--type-body-compact);
 }

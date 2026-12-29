@@ -62,8 +62,3 @@ export function calculateMatch(skills: Skill[]): number | null {
   const { earned, possible } = getMatchPoints(skills);
   return possible === 0 ? null : toPercent(earned, possible);
 }
-
-/** A line from the resume that supports a "yes". Years are left out, because their proof is a sum, not a quote. */
-export function findBestProof(skills: Skill[]): string | null {
-  return skills.find(({ kind, result, proof }) => kind !== "years" && result === "has" && proof)?.proof ?? null;
-}

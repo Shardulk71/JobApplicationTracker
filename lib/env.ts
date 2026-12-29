@@ -21,6 +21,11 @@ export function getGeminiKey() {
   return key;
 }
 
+/** Returns null until the key is added, because the app works without news. */
+export function getExaKey() {
+  return process.env.EXA_API_KEY || null;
+}
+
 export function getSiteUrl() {
   return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }

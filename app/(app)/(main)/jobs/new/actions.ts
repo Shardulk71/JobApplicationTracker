@@ -8,35 +8,39 @@ import { insertJobSkills } from "@/lib/data/jobSkills";
 import { getResumeInsights } from "@/lib/data/tracker";
 import { queryAsUser } from "@/lib/db";
 import { askGemini } from "@/lib/gemini";
-import { getPostError, removeSuggestedPeople } from "@/lib/jobPost";
+import { parseJobLink } from "@/lib/jobLink";
+import { getPostError } from "@/lib/jobPost";
 import { getReadingInput, parseReading, READING_INSTRUCTIONS, READING_SCHEMA } from "@/lib/jobReading";
 import { cleanPastedText } from "@/lib/pastedText";
+import { applyLayout, getNumberedPost } from "@/lib/postLayout";
 import { getPostLines } from "@/lib/postLines";
-import { redactContactDetails } from "@/lib/redact";
 import { joinParts } from "@/lib/text";
 
 type AddJobResult = { jobId: string } | { error: string };
 
-/** Reads a pasted job post with the AI and saves it as a job to review. */
-export async function addJob(text: string): Promise<AddJobResult> {
+/** Reads a pasted job post with the AI and saves it as a job to review. The link is saved but never opened or sent to the AI. */
+export async function addJob(text: string, link: string): Promise<AddJobResult> {
   const user = await requireUser();
   const postError = getPostError(text);
   if (postError) return { error: postError };
+  const source = parseJobLink(link);
+  if ("error" in source) return { error: source.error };
   const post = cleanPastedText(text);
 
   if (!(await countAiUse(user.id))) return { error: LIMIT_MESSAGE };
 
-  // Posts can name a recruiter, so people and contact details are removed from the copy the AI reads.
   const resumeInsights = await getResumeInsights();
   const answer = await askGemini({
     instructions: READING_INSTRUCTIONS,
-    input: getReadingInput(redactContactDetails(removeSuggestedPeople(post)).text, resumeInsights),
+    input: getReadingInput(getNumberedPost(post), resumeInsights),
     schema: READING_SCHEMA,
   });
   const reading = answer && parseReading(answer, post, resumeInsights, new Date());
   if (!reading) return { error: "The AI could not read this post right now. Wait a few minutes, then try again" };
 
-  const { details, skills } = reading;
+  const { details, skills, summary, companySummary } = reading;
+  // The review screen still shows everything that was pasted, until the user saves the job.
+  const savedPost = applyLayout(post, reading.layout);
   const missing = joinParts([!details.title && "job title", !details.company && "company name"], " or ");
   if (missing) return { error: `We could not find the ${missing}. Add it at the top of the post, then try again` };
 
@@ -44,11 +48,12 @@ export async function addJob(text: string): Promise<AddJobResult> {
   const jobId = await queryAsUser(user.id, async (sql) => {
     const [job] = await sql<{ id: string }[]>`
       insert into app.jobs
-        (user_id, title, company, location, salary, workplace, deadline, full_description, review_text)
+        (user_id, title, company, location, salary, workplace, deadline, summary, company_summary, source_url, full_description, review_text)
       values (
         ${user.id}, ${details.title}, ${details.company}, nullif(${details.location}, ''),
         nullif(${details.salary}, ''), nullif(${details.workplace}, ''), nullif(${details.deadline}, ''),
-        ${post}, ${sql.json(getPostLines(post, details) as postgres.JSONValue)}
+        ${summary}, ${companySummary}, ${source.url}, ${savedPost},
+        ${sql.json(getPostLines(post, details) as postgres.JSONValue)}
       )
       returning id`;
     await insertJobSkills(sql, user.id, job.id, skills);

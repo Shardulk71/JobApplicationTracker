@@ -47,10 +47,12 @@ export type JobDetails = {
   responsibilities: string[];
   /** The whole job post, kept because posts get taken down. */
   fullDescription: string | null;
-  /** The line from the user's resume that best supports the match. */
-  resumeProof: string | null;
+  /** The web address of the original post, if the user added one. */
+  sourceUrl: string | null;
+  /** Written by the AI from the post. Empty when the post does not say what the company does. */
   companySummary: string | null;
-  news: NewsItem[];
+  /** Null until the user searches. */
+  news: NewsItem[] | null;
   /** Answer to "Why do you want to work here?" */
   whyAnswer: string | null;
   /** People found by the last search. They become contacts once the user reaches out. */
@@ -72,6 +74,8 @@ export type NewsItem = {
   date: string;
   headline: string;
   url: string | null;
+  /** The site it was published on, such as "example.com". */
+  source?: string;
 };
 
 /** Someone the user could contact about a job. */

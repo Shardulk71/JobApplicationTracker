@@ -6,9 +6,9 @@ const NOTHING_YET: JobDetails = {
   summary: null,
   responsibilities: [],
   fullDescription: null,
-  resumeProof: null,
+  sourceUrl: null,
   companySummary: null,
-  news: [],
+  news: null,
   whyAnswer: null,
   leads: [],
 };
@@ -35,7 +35,7 @@ Experience with API platforms, usage billing and LLM evaluation frameworks.
 
 Nice to have
 B2B SaaS and GraphQL experience.`,
-      resumeProof: "Led B2B payments API v3 launch and metered usage telemetry for 14k developers.",
+      sourceUrl: null,
       companySummary:
         "Programmable financial infrastructure for internet businesses. Revenue comes from payment processing fees and billing software.",
       news: [
