@@ -12,7 +12,7 @@ import { JobTopBar } from "../JobTopBar/JobTopBar";
 import { StatusMenu } from "./StatusMenu";
 
 type JobHeaderProps = {
-  job: Pick<Job, "id" | "title" | "company" | "location" | "workplace" | "salary" | "status" | "needsReview">;
+  job: Job;
   /** Set when parts of the page are made up. */
   isSample: boolean;
 };
@@ -49,7 +49,7 @@ export function JobHeader({ job, isSample }: JobHeaderProps) {
           {job.needsReview && <ReviewLabel />}
         </>
       }
-      subtitle={joinParts([place, job.salary])}
+      subtitle={joinParts([place, job.salary, job.savedOn && `Saved ${job.savedOn}`])}
     >
       {isSample && <StatusLabel tone="neutral">Includes sample data</StatusLabel>}
       <StatusMenu status={status} disabled={isPending} onChange={changeStatus} />

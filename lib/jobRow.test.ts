@@ -13,6 +13,7 @@ const ROW: JobRow = {
   deadline: null,
   status: "saved",
   needs_review: true,
+  created_at: new Date("2026-12-22T12:00:00Z"),
   updated_at: new Date("2026-12-28T11:46:00Z"),
   skills: [],
 };
@@ -21,6 +22,7 @@ test("a job to review says how many details to check", () => {
   const job = toJob(ROW, NOW);
   assert.equal(job.latestNews.summary, "Added from job post · 3 details to check");
   assert.equal(job.lastActivity, "14m ago");
+  assert.equal(job.savedOn, "Dec 22");
   assert.equal(job.salary, "");
   assert.equal(job.workplace, undefined);
 });

@@ -1,18 +1,23 @@
+import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
+import NextLink from "next/link";
 import { MatchRing } from "@/components/ui/MatchRing/MatchRing";
 import { KIND_DETAILS } from "@/features/jobs/skillKinds";
 import { SkillTag } from "@/features/jobs/SkillTag/SkillTag";
-import { calculateMatch, getSkillsOfKind, SKILL_KINDS, type Skill } from "@/lib/match";
+import { calculateMatch, getSkillsOfKind, SKILL_KINDS } from "@/lib/match";
+import { getReviewPath } from "@/lib/routes";
+import type { Job } from "@/lib/types";
 import { DetailSection } from "../DetailSection/DetailSection";
 import styles from "./SkillMatch.module.css";
 
 type SkillMatchProps = {
-  skills: Skill[];
+  job: Pick<Job, "id" | "skills" | "needsReview">;
   resumeProof: string | null;
 };
 
 /** The match score with everything behind it. */
-export function SkillMatch({ skills, resumeProof }: SkillMatchProps) {
+export function SkillMatch({ job, resumeProof }: SkillMatchProps) {
+  const { skills } = job;
   const match = calculateMatch(skills);
   const groups = SKILL_KINDS.map((kind) => ({ kind, items: getSkillsOfKind(skills, kind) }));
 
@@ -45,6 +50,14 @@ export function SkillMatch({ skills, resumeProof }: SkillMatchProps) {
       ))}
       <Typography variant="body2" color="textSecondary">
         <strong className={styles.proofLabel}>Resume proof:</strong> {resumeProof ? `“${resumeProof}”` : "not confirmed"}
+        {!resumeProof && job.needsReview && (
+          <>
+            {" · "}
+            <Link component={NextLink} href={getReviewPath(job.id)}>
+              review checklist
+            </Link>
+          </>
+        )}
       </Typography>
     </DetailSection>
   );

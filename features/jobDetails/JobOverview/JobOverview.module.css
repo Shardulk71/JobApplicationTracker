@@ -1,6 +1,17 @@
 .jobOverview {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 28px;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.tabs {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }

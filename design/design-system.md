@@ -65,7 +65,7 @@ A status color has the same meaning for jobs and coffee chats, so people only le
 | Red `#A83836` | Closed | Rejected | Declined |
 
 - "Needs review" is orange `#9A4A00` on `#FFDDB3`, and nothing else uses this orange. It is filled because it asks the user to act. Job and chat statuses stay as a dot and text.
-- Skill answers use muted shades: sage for Yes, amber for Somewhat, red for No.
+- Skill answers are green for Yes, amber for Somewhat and red for No. The review buttons use muted shades (`--tone-shade`). Tags on the job page use the soft containers.
 - Apart from skill answers, violet and amber are for statuses only. Never use them for buttons, links or decoration.
 - Always show the written status label with its color.
 - Neutral is for bars and the dots in their legend. Use `on-surface-variant` for the Saved label and its dot everywhere else.
@@ -144,6 +144,7 @@ Hierarchy relies on tonal layering and subtle hairline outlines rather than heav
 Shape language differentiates UI roles so controls never look monotonous:
 - **Top Navigation:** Full-height underline tabs (`border-b-2`), never pills.
 - **Filter Controls:** Compact segmented rails (`rounded-lg`, `8px`) with crisp active surface states.
+- **Job Page Tabs:** Overview (summary and match), Full Job Post, and Company & Prep, with leads and contacts always beside them. This replaces the single long card in `design/screens/Option1-Job.dc.html`. Use tabs for views of one thing, and a segmented control to filter a list.
 - **Status Indicators:** Colored dot + uppercase monospace label (`● OFFER`, `● INTERVIEWING`), never pill chips.
 - **Skill / Keyword Tags:** Compact square-ish tags (`rounded-md`, `6px`).
 - **Primary CTAs:** Material 3 squircles (`rounded-2xl`, `16px`).

@@ -1,32 +1,22 @@
-"use client";
-
 import Button from "@mui/material/Button";
-import Collapse from "@mui/material/Collapse";
 import Typography from "@mui/material/Typography";
-import { useId, useState } from "react";
 import type { JobDetails } from "@/lib/types";
 import { DetailSection } from "../DetailSection/DetailSection";
 import styles from "./RoleSummary.module.css";
 
-type RoleSummaryProps = Pick<JobDetails, "summary" | "responsibilities" | "fullDescription">;
+type RoleSummaryProps = Pick<JobDetails, "summary" | "responsibilities"> & {
+  /** Leave out when no post was saved. */
+  onReadPost?: () => void;
+};
 
-export function RoleSummary({ summary, responsibilities, fullDescription }: RoleSummaryProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const descriptionId = useId();
-
+export function RoleSummary({ summary, responsibilities, onReadPost }: RoleSummaryProps) {
   return (
     <DetailSection
       title="Role Summary"
       aside={
-        fullDescription && (
-          <Button
-            variant="text"
-            size="small"
-            aria-expanded={isExpanded}
-            aria-controls={isExpanded ? descriptionId : undefined}
-            onClick={() => setIsExpanded((current) => !current)}
-          >
-            {isExpanded ? "Hide full JD" : "Show full JD"}
+        onReadPost && (
+          <Button variant="text" size="small" onClick={onReadPost}>
+            Read full post →
           </Button>
         )
       }
@@ -38,11 +28,6 @@ export function RoleSummary({ summary, responsibilities, fullDescription }: Role
             <li key={responsibility}>{responsibility}</li>
           ))}
         </ul>
-      )}
-      {fullDescription && (
-        <Collapse in={isExpanded} unmountOnExit id={descriptionId}>
-          <Typography className={styles.fullDescription}>{fullDescription}</Typography>
-        </Collapse>
       )}
     </DetailSection>
   );

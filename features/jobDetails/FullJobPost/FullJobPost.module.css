@@ -1,0 +1,6 @@
+/* Keeps the line breaks from the original job post. */
+.text {
+  font: var(--type-body-compact);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

@@ -1,0 +1,50 @@
+.tabBar {
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--mui-palette-surface-low);
+}
+
+/* The filled tab already shows which one is chosen. */
+.indicator {
+  display: none;
+}
+
+.tab {
+  min-width: 0;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  color: var(--mui-palette-text-secondary);
+  font: 600 12px/18px var(--font-family-body);
+  transition: background-color var(--duration-state) ease-out;
+}
+
+.tab.selected {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+}
+
+.tab .icon {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Inside the edge, because the bar would cut off an outer outline. */
+.tab:focus-visible {
+  outline-width: 2px;
+  outline-offset: -4px;
+}
+
+/* Blue on blue would not show. */
+.tab.selected:focus-visible {
+  outline-color: var(--mui-palette-primary-contrastText);
+}
+
+@media (hover: none) {
+  .tab {
+    min-height: 40px;
+  }
+}

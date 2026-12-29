@@ -8,10 +8,3 @@
   padding-left: 18px;
   font: var(--type-body-compact);
 }
-
-/* Keeps the line breaks from the original job post. */
-.fullDescription {
-  padding-top: var(--space-2);
-  font: var(--type-body-compact);
-  white-space: pre-line;
-}

@@ -34,6 +34,8 @@ export type Job = {
   latestNews: { type: JobNewsType; summary: string };
   /** Display text, such as "2h ago". */
   lastActivity: string;
+  /** Display text for the day the job was added, such as "Dec 22". Sample data leaves it out. */
+  savedOn?: string;
 };
 
 /**

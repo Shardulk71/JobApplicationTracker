@@ -1,6 +1,6 @@
 import type { Skill } from "./match.ts";
 import { getFieldsToCheck, getReviewDetails } from "./review.ts";
-import { formatTimeAgo, joinParts, pluralize } from "./text.ts";
+import { formatDay, formatTimeAgo, joinParts, pluralize } from "./text.ts";
 import type { Job, JobStatus } from "./types.ts";
 
 /** A job as the database returns it. Null means "not confirmed". */
@@ -14,6 +14,7 @@ export type JobRow = {
   deadline: string | null;
   status: JobStatus;
   needs_review: boolean;
+  created_at: Date;
   updated_at: Date;
   skills: Skill[];
 };
@@ -43,6 +44,7 @@ export function toJob(row: JobRow, now = new Date()): Job {
     skills: row.skills.map((skill) => ({ ...skill, result: skill.result ?? null })),
     needsReview: row.needs_review,
     lastActivity: formatTimeAgo(row.updated_at, now),
+    savedOn: formatDay(row.created_at, now),
   };
   return { ...job, latestNews: getLatestNews(job) };
 }

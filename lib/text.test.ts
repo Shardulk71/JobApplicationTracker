@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatTimeAgo, getFirstName, getInitials, getTimeGreeting, isSameText, joinParts, pluralize, shorten } from "./text.ts";
+import { formatDay, formatTimeAgo, getFirstName, getInitials, getTimeGreeting, isSameText, joinParts, pluralize, shorten } from "./text.ts";
 
 test("initials use the first and last names", () => {
   assert.equal(getInitials("Akib Rahman"), "AR");
@@ -47,4 +47,10 @@ test("long text is cut after a whole word", () => {
   assert.equal(shorten("Built reports", 13), "Built reports");
   assert.equal(shorten("Built reports, then dashboards", 18), "Built reports…");
   assert.equal(shorten("abcdef", 3), "abc…");
+});
+
+test("a day shows its year only when it is not this year", () => {
+  const now = new Date(2026, 11, 29);
+  assert.equal(formatDay(new Date(2026, 11, 22), now), "Dec 22");
+  assert.equal(formatDay(new Date(2025, 11, 22), now), "Dec 22, 2025");
 });

@@ -21,7 +21,7 @@ export const getJobs = cache(async (): Promise<Job[]> => {
   const rows = await queryAsUser(
     user.id,
     (sql) => sql<JobRow[]>`
-      select id, title, company, location, workplace, salary, deadline, status, needs_review, updated_at,
+      select id, title, company, location, workplace, salary, deadline, status, needs_review, created_at, updated_at,
         coalesce((
           select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
             'kind', skill.kind, 'name', skill.name, 'mustHave', skill.must_have, 'result', skill.result, 'proof', skill.proof
