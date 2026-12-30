@@ -6,6 +6,7 @@ import Link from "next/link";
 import { draftWhyAnswer } from "@/app/(app)/jobs/[jobId]/prepActions";
 import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
 import { ErrorText } from "@/components/ui/feedback/ErrorText/ErrorText";
+import { LoadingLines } from "@/components/ui/feedback/LoadingLines/LoadingLines";
 import { SparkleIcon } from "@/components/ui/icons/icons";
 import { getFirstName } from "@/lib/utils/text";
 import { DetailSection } from "../../shared/DetailSection/DetailSection";
@@ -49,7 +50,7 @@ export function WhyAnswer({ jobId, answer, hasPost, hasResume, upcomingChatNames
           </Button>
         ) : (
           hasPost && (
-            <Button variant="contained" size="small" startIcon={<SparkleIcon />} onClick={run} disabled={isPending}>
+            <Button variant="contained" size="small" startIcon={<SparkleIcon />} onClick={run} loading={isPending} loadingPosition="start">
               {isPending ? "Drafting…" : "Draft My Answer"}
             </Button>
           )
@@ -58,6 +59,7 @@ export function WhyAnswer({ jobId, answer, hasPost, hasResume, upcomingChatNames
       className={styles.whyAnswer}
     >
       {answer && <blockquote className={styles.answer}>{answer}</blockquote>}
+      {isPending && !answer && <LoadingLines count={6} />}
       <div className={styles.footer}>
         <Typography variant="body2" color="textSecondary" className={styles.note}>
           {answer ? (
@@ -79,7 +81,7 @@ export function WhyAnswer({ jobId, answer, hasPost, hasResume, upcomingChatNames
           )}
         </Typography>
         {answer && hasPost && (
-          <Button variant="text" size="small" onClick={run} disabled={isPending}>
+          <Button variant="text" size="small" onClick={run} loading={isPending} loadingPosition="start">
             {isPending ? "Drafting…" : "Try Another"}
           </Button>
         )}

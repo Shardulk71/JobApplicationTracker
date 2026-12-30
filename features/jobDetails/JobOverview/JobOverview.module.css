@@ -25,4 +25,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  animation: show var(--duration-enter) var(--ease-enter);
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }

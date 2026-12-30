@@ -137,7 +137,7 @@ export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
               </div>
             )}
           </div>
-          <Button type="submit" variant="contained" size="small" disabled={isPending}>
+          <Button type="submit" variant="contained" size="small" loading={isPending} loadingPosition="start">
             {isPending ? "Reading your resume…" : isCleaned ? "Find My Insights" : "Remove Personal Details"}
           </Button>
         </div>

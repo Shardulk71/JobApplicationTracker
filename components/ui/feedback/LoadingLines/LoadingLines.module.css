@@ -1,0 +1,13 @@
+.loadingLines {
+  width: 100%;
+}
+
+.line {
+  height: 22px;
+  background: color-mix(in srgb, var(--mui-palette-divider) 55%, transparent);
+}
+
+/* A shorter last line looks like the end of a paragraph. */
+.line:last-child {
+  width: 60%;
+}

@@ -137,13 +137,13 @@ spacing:
 
 ## Elevation & Depth
 
-Hierarchy relies on tonal layering and subtle hairline outlines rather than heavy drop shadows. The page ground sits on `surface` (`#F7F9FC`), primary cards sit on `surface-container-lowest` (`#FFFFFF`) with a `1px` border in `outline-variant` at 70% opacity, and secondary or spotlight panels use `surface-container-low` (`#EFF3F8`) or `primary-container` at 55% opacity. The sticky top header uses `surface-container-lowest` at 90% opacity with backdrop blur. Urgent or prioritized items may use a `4px` left accent border (`border-l-4`) instead of heavy box shadows.
+Hierarchy relies on tonal layering and subtle hairline outlines rather than heavy drop shadows. Shadows appear only on hover: `--shadow-hover` for job and contact cards, `--shadow-hover-soft` for large panels and solid buttons. The page ground sits on `surface` (`#F7F9FC`), primary cards sit on `surface-container-lowest` (`#FFFFFF`) with a `1px` border in `outline-variant` at 70% opacity, and secondary or spotlight panels use `surface-container-low` (`#EFF3F8`) or `primary-container` at 55% opacity. The sticky top header uses `surface-container-lowest` at 90% opacity with backdrop blur. Urgent or prioritized items may use a `4px` left accent border (`border-l-4`) instead of heavy box shadows.
 
 ## Shapes
 
 Shape language differentiates UI roles so controls never look monotonous:
 - **Top Navigation:** Full-height underline tabs (`border-b-2`), never pills.
-- **Filter Controls:** Compact segmented rails (`rounded-lg`, `8px`) with crisp active surface states.
+- **Filter Controls:** Compact segmented rails (`rounded-lg`, `8px`) with crisp active surface states. My Jobs and Coffee Chats use the status filter: a thin `6px` bar of separate rounded pieces on a light track, one per status in its status color, above a soft bordered rail (`12px` corners) of equal-width options. The selected option is dark with light text, and its dot uses the light version of its status color. Counts are in small mono type. A status with something in it has a dot and count in its status color; one with nothing is grey with no dot.
 - **Job Page Tabs:** Overview (summary and match), Full Job Post, and Company & Prep, with leads and contacts always beside them. If the user saved a link to the post, "Original link ↗" sits at the right of the tabs. This replaces the single long card in `design/screens/Option1-Job.dc.html`. The Full Job Post tab has no title or buttons, only the tidy post. The role summary is 4 to 5 lines and says AI wrote it. Do not add a resume proof line: the skill colors already show it. Use tabs for views of one thing, and a segmented control to filter a list.
 - **Company & Prep:** Company summary, "In the News", then the "Why do you want to work here?" box. "Draft My Answer" is the only solid button; the rest are text buttons. The sparkle icon marks buttons that make AI write something ("Generate Summary", "Draft My Answer"). "Find News" has the search icon. Headlines are links in the dark text color, underlined on hover, so blue stays for buttons.
 - **Match Ring:** On job cards it takes the status color. Elsewhere it is blue.
@@ -166,7 +166,12 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. Always respect `prefers-reduced-motion` and animate only `transform` and `opacity`.
+Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. Always respect `prefers-reduced-motion` and animate only `transform`, `opacity` and hover shadows, plus the one-time chart reveals below.
+
+- **Cards in a grid** lift 2px and grow 1% on hover, and appear one after another (at most 120ms apart in total). Large panels never move or grow, because they hold forms and lists.
+- **Numbers and charts** count up or fill once when they appear (`1600ms`, `cubic-bezier(0.4, 0, 0.2, 1)`). Small match rings fill but do not count, because a page can have many.
+- **Buttons** press in slightly, and an arrow moves 3px on hover.
+- **Loading:** a spinner in the button that was pressed, with words that say what is happening, and grey lines where AI text or news will appear. Page placeholders wait `200ms` so fast pages do not flicker.
 
 ```yaml
 motion:

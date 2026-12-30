@@ -97,10 +97,18 @@ export const theme = createTheme({
         root: {
           borderRadius: "var(--radius-xl)",
           whiteSpace: "nowrap",
+          transition: ["background-color", "border-color", "color", "box-shadow", "transform"]
+            .map((property) => `${property} var(--duration-state) ease-out`)
+            .join(", "),
+          "&:active": { transform: "scale(0.98)" },
           variants: [
             {
               props: { size: "small" },
               style: { minHeight: 36, padding: "0 16px", borderRadius: "var(--radius-lg)", fontSize: 12 },
+            },
+            {
+              props: { variant: "contained" },
+              style: { "&:hover": { boxShadow: "var(--shadow-hover-soft)" } },
             },
             {
               props: { size: "small", variant: "text" },

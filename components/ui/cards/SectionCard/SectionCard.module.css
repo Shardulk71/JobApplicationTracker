@@ -7,6 +7,14 @@
   box-sizing: border-box;
   min-width: 0;
   padding: var(--space-6);
+  transition: box-shadow var(--duration-state) ease-out;
+}
+
+/* Large panels hold forms and lists, so they never move or grow. */
+@media (hover: hover) {
+  .sectionCard:hover {
+    box-shadow: var(--shadow-hover-soft);
+  }
 }
 
 .compact {

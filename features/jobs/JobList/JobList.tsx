@@ -8,9 +8,9 @@ import { CardGrid } from "@/components/ui/cards/CardGrid/CardGrid";
 import { EmptyState } from "@/components/ui/feedback/EmptyState/EmptyState";
 import { AddIcon, SearchIcon } from "@/components/ui/icons/icons";
 import { SearchField } from "@/components/ui/inputs/SearchField/SearchField";
-import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
+import { StatusFilter } from "@/components/ui/inputs/StatusFilter/StatusFilter";
 import { JobCard, type JobWithOutreach } from "@/features/jobs/JobCard/JobCard";
-import { filterByStatus, searchJobs, type StatusFilter } from "@/lib/job/filter";
+import { filterByStatus, searchJobs, type StatusFilter as StatusFilterValue } from "@/lib/job/filter";
 import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/job/status";
 import { countByStatus } from "@/lib/summary";
 import type { JobStatus } from "@/lib/types";
@@ -18,7 +18,7 @@ import type { JobStatus } from "@/lib/types";
 /** The My Jobs page: heading, search, status filter and cards. */
 export function JobList({ jobs }: { jobs: JobWithOutreach[] }) {
   const [query, setQuery] = useState("");
-  const [status, setStatus] = useState<StatusFilter<JobStatus>>("all");
+  const [status, setStatus] = useState<StatusFilterValue<JobStatus>>("all");
 
   const counts = countByStatus(jobs, JOB_STATUS_ORDER);
   const matchingIds = new Set(searchJobs(jobs, query).map((job) => job.id));
@@ -54,15 +54,12 @@ export function JobList({ jobs }: { jobs: JobWithOutreach[] }) {
   return (
     <>
       {heading}
-      <SegmentedControl
-        variant="rail"
-        label="Filter by status"
+      <StatusFilter
+        statuses={JOB_STATUS_ORDER}
+        details={JOB_STATUSES}
+        counts={counts}
         value={status}
         onChange={setStatus}
-        options={[
-          { value: "all", label: "All", count: jobs.length },
-          ...JOB_STATUS_ORDER.map((id) => ({ value: id, label: JOB_STATUSES[id].label, count: counts[id] })),
-        ]}
       />
       {visibleJobs.length === 0 ? (
         <EmptyState

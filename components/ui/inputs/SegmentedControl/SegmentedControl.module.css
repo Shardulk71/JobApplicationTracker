@@ -12,16 +12,17 @@
 }
 
 .rail {
-  --option-height: 32px;
+  --option-height: 36px;
   --option-radius: var(--radius-md);
   --option-selected-background: var(--mui-palette-text-primary);
   --option-selected-text: var(--mui-palette-background-paper);
 
   flex-wrap: wrap;
   gap: var(--space-1);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--mui-palette-divider);
-  border-radius: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--radius-lg);
+  background: var(--mui-palette-surface-low);
 }
 
 .option {
@@ -35,8 +36,43 @@
   transition: background-color var(--duration-state) ease-out;
 }
 
-.option.selected,
-.option.selected:hover {
+.rail .option {
+  /* Equal widths. Below this size, options wrap onto another line. */
+  flex: 1 1 96px;
+  border: 1px solid transparent;
+  color: var(--mui-palette-text-primary);
+}
+
+.rail .option.empty {
+  color: var(--mui-palette-text-secondary);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--tone-fill);
+}
+
+.count {
+  margin-left: var(--space-2);
+  color: var(--tone-main, inherit);
+  font: var(--type-label-small);
+}
+
+/* The status colors are too dark to read on the selected background. */
+.rail .selected .dot {
+  background: var(--tone-container);
+}
+
+.rail .selected .count {
+  color: inherit;
+}
+
+.segmentedControl .option.selected,
+.segmentedControl .option.selected:hover {
   background: var(--option-selected-background);
   color: var(--option-selected-text);
 }

@@ -1,6 +1,7 @@
 import CircularProgress from "@mui/material/CircularProgress";
 import clsx from "clsx";
 import type { Tone } from "@/theme/tone";
+import { CountUp } from "../CountUp/CountUp";
 import styles from "./MatchRing.module.css";
 
 const DIAMETERS = { small: 36, medium: 44, large: 52 } as const;
@@ -30,7 +31,10 @@ export function MatchRing({ value, size = "medium", tone = "primary", className 
         thickness={4.2}
         classes={{ track: styles.track, circle: styles.circle }}
       />
-      <span className={styles.value}>{value}%</span>
+      <span className={styles.value}>
+        {/* Small rings come many to a page, where counting would distract. */}
+        {size === "small" ? `${value}%` : <CountUp value={value} suffix="%" />}
+      </span>
     </span>
   );
 }

@@ -6,6 +6,37 @@
   min-width: 0;
   padding: var(--space-5);
   border-radius: var(--radius-2xl);
+  transition:
+    transform var(--duration-state) ease-out,
+    box-shadow var(--duration-state) ease-out;
+  animation: enter var(--duration-enter) var(--ease-enter) backwards;
+}
+
+/* The first cards appear one after another. The rest come with the last of them, so nobody waits. */
+.recordCard:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.recordCard:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.recordCard:nth-child(n + 4) {
+  animation-delay: 120ms;
+}
+
+@media (hover: hover) {
+  .recordCard:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px) scale(1.01);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 .strong {

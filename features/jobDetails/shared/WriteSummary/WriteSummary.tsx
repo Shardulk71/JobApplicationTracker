@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { writeSummary } from "@/app/(app)/jobs/[jobId]/prepActions";
 import { ErrorText } from "@/components/ui/feedback/ErrorText/ErrorText";
+import { LoadingLines } from "@/components/ui/feedback/LoadingLines/LoadingLines";
 import { SparkleIcon } from "@/components/ui/icons/icons";
 import { useJobRequest } from "../useJobRequest";
 import styles from "./WriteSummary.module.css";
@@ -17,9 +18,10 @@ export function WriteSummary({ jobId }: { jobId: string }) {
       <Typography variant="body2" color="textSecondary">
         No summary yet. Google Gemini, an outside AI service, can read this post and generate one.
       </Typography>
-      <Button variant="outlined" size="small" startIcon={<SparkleIcon />} onClick={run} disabled={isPending}>
+      <Button variant="outlined" size="small" startIcon={<SparkleIcon />} onClick={run} loading={isPending} loadingPosition="start">
         {isPending ? "Generating…" : "Generate Summary"}
       </Button>
+      {isPending && <LoadingLines />}
       <ErrorText>{error}</ErrorText>
     </div>
   );

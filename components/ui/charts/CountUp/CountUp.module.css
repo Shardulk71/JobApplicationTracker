@@ -1,0 +1,32 @@
+.countUp {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hidden from view but still read aloud. */
+.label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.number {
+  --count: var(--count-to);
+
+  counter-reset: count var(--count);
+  transition: --count var(--duration-enter) ease-out;
+  animation: count-up var(--duration-reveal) var(--ease-reveal) backwards;
+}
+
+.number::before {
+  content: counter(count);
+}
+
+@keyframes count-up {
+  from {
+    --count: 0;
+  }
+}

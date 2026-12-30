@@ -5,13 +5,15 @@ import styles from "./StackedBar.module.css";
 
 type StackedBarProps = {
   segments: { id: string; value: number; tone: Tone }[];
+  /** "thin" shows separate rounded pieces, for use above a filter. */
+  variant?: "solid" | "thin";
   className?: string;
 };
 
 /** Shows how a total is split. Decorative: list the numbers as text beside it. */
-export function StackedBar({ segments, className }: StackedBarProps) {
+export function StackedBar({ segments, variant = "solid", className }: StackedBarProps) {
   return (
-    <div aria-hidden="true" className={clsx(styles.stackedBar, className)}>
+    <div aria-hidden="true" className={clsx(styles.stackedBar, styles[variant], className)}>
       {segments
         .filter((segment) => segment.value > 0)
         .map(({ id, value, tone }) => (

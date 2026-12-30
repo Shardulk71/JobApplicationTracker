@@ -85,7 +85,7 @@ export function PasteJobCard({ rows, hasResume }: PasteJobCardProps) {
             {hasResume ? "See your insights" : "Add your resume to get match suggestions"}
           </Link>
         </AiNotice>
-        <Button type="submit" variant="contained" size="small" disabled={isPending} className={styles.submit}>
+        <Button type="submit" variant="contained" size="small" loading={isPending} loadingPosition="start" className={styles.submit}>
           {isPending ? "Reading the post…" : "Add Job"}
         </Button>
       </form>

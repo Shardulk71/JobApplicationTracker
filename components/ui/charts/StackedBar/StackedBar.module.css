@@ -1,10 +1,37 @@
 .stackedBar {
   display: flex;
+  animation: reveal var(--duration-reveal) var(--ease-reveal) backwards;
+}
+
+.solid {
   gap: 2px;
   height: 14px;
   overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--mui-palette-surface-low);
+}
+
+.thin {
+  gap: 2px;
+  box-sizing: border-box;
+  height: 10px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background: var(--mui-palette-surface-medium);
+}
+
+.thin .segment {
+  border-radius: var(--radius-full);
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
 }
 
 .segment {

@@ -1,0 +1,26 @@
+.pageLoading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  animation: show var(--duration-enter) var(--ease-enter) 200ms backwards;
+}
+
+.title {
+  max-width: 360px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  padding: var(--space-6);
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}

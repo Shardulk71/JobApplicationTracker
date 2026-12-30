@@ -3,16 +3,18 @@
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import clsx from "clsx";
+import type { Tone } from "@/theme/tone";
 import styles from "./SegmentedControl.module.css";
 
 type SegmentedControlProps<Value extends string> = {
   /** Describes the choice to screen readers, such as "Filter updates". */
   label: string;
-  options: { value: Value; label: string; count?: number }[];
+  /** A tone adds a colored dot and count, unless the count is 0. */
+  options: { value: Value; label: string; count?: number; tone?: Tone }[];
   /** Null when nothing is chosen yet. */
   value: Value | null;
   onChange: (value: Value) => void;
-  /** "compact" fits in a card header. "rail" spans the page and can wrap. */
+  /** "compact" fits in a card header. "rail" fills the page width with equal options and can wrap. */
   variant?: "compact" | "rail";
   className?: string;
 };
@@ -39,11 +41,18 @@ export function SegmentedControl<Value extends string>({
         <ToggleButton
           key={option.value}
           value={option.value}
-          className={styles.option}
+          data-tone={option.count === 0 ? undefined : option.tone}
+          className={clsx(styles.option, option.count === 0 && styles.empty)}
           classes={{ selected: styles.selected }}
         >
+          {option.tone && option.count !== 0 && <span className={styles.dot} />}
           {option.label}
-          {option.count !== undefined && ` · ${option.count}`}
+          {option.count !== undefined && (
+            <>
+              {" "}
+              <span className={styles.count}>{option.count}</span>
+            </>
+          )}
         </ToggleButton>
       ))}
     </ToggleButtonGroup>

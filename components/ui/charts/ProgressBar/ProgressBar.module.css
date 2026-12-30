@@ -11,4 +11,11 @@
 .bar {
   border-radius: var(--radius-full);
   background: var(--tone-fill);
+  animation: fill var(--duration-reveal) var(--ease-reveal) backwards;
+}
+
+@keyframes fill {
+  from {
+    transform: translateX(-100%);
+  }
 }

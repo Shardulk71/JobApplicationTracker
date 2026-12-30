@@ -29,7 +29,7 @@ export function CompanySummary({ jobId, company, summary, hasPost }: CompanySumm
       aside={
         hasPost &&
         !isMissing && (
-          <Button variant="text" size="small" startIcon={<SparkleIcon />} onClick={run} disabled={isPending}>
+          <Button variant="text" size="small" startIcon={<SparkleIcon />} onClick={run} loading={isPending} loadingPosition="start">
             {isPending ? "Generating…" : "Regenerate"}
           </Button>
         )

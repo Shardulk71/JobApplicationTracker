@@ -13,6 +13,14 @@
 .circle {
   stroke: var(--tone-main);
   stroke-linecap: round;
+  animation: fill var(--duration-reveal) var(--ease-reveal) backwards;
+}
+
+/* Starts from an empty ring, whose length around is about 125px at this thickness. */
+@keyframes fill {
+  from {
+    stroke-dashoffset: 125px;
+  }
 }
 
 .value {

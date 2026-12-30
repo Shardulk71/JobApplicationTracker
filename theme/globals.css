@@ -7,10 +7,18 @@
   outline-offset: 2px;
 }
 
+/* Registered so the browser can count through whole numbers. Used by CountUp. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 }

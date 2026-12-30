@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { findNews } from "@/app/(app)/jobs/[jobId]/prepActions";
 import { ExternalLink } from "@/components/ui/actions/ExternalLink/ExternalLink";
 import { ErrorText } from "@/components/ui/feedback/ErrorText/ErrorText";
+import { LoadingLines } from "@/components/ui/feedback/LoadingLines/LoadingLines";
 import { SearchIcon } from "@/components/ui/icons/icons";
 import { getGoogleNewsUrl } from "@/lib/companyPrep/companyNews";
 import type { Job, NewsItem } from "@/lib/types";
@@ -28,12 +29,13 @@ export function CompanyNews({ job, news }: CompanyNewsProps) {
       title="In the News"
       description={news === null && "See what the company has been up to lately"}
       aside={
-        <Button variant="text" size="small" startIcon={<SearchIcon />} onClick={run} disabled={isPending}>
+        <Button variant="text" size="small" startIcon={<SearchIcon />} onClick={run} loading={isPending} loadingPosition="start">
           {isPending ? "Searching…" : news ? "Check Again" : "Find News"}
         </Button>
       }
     >
       <ErrorText>{error}</ErrorText>
+      {isPending && !news && <LoadingLines count={3} />}
       {news?.length === 0 && <Typography className={styles.empty}>No news from the last 6 months found.</Typography>}
       {news && news.length > 0 && (
         <ul className={styles.news}>

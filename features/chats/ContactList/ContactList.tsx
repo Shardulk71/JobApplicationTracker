@@ -6,16 +6,16 @@ import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton"
 import { CardGrid } from "@/components/ui/cards/CardGrid/CardGrid";
 import { EmptyState } from "@/components/ui/feedback/EmptyState/EmptyState";
 import { ForumIcon } from "@/components/ui/icons/icons";
-import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
+import { StatusFilter } from "@/components/ui/inputs/StatusFilter/StatusFilter";
 import { ContactCard, type ContactWithJob } from "@/features/chats/ContactCard/ContactCard";
-import { filterByStatus, type StatusFilter } from "@/lib/job/filter";
+import { filterByStatus, type StatusFilter as StatusFilterValue } from "@/lib/job/filter";
 import { CHAT_STATUS_ORDER, CHAT_STATUSES } from "@/lib/job/status";
 import { countByStatus } from "@/lib/summary";
 import type { ChatStatus } from "@/lib/types";
 
 /** The status filter and contact cards on the Coffee Chats page. */
 export function ContactList({ contacts }: { contacts: ContactWithJob[] }) {
-  const [status, setStatus] = useState<StatusFilter<ChatStatus>>("all");
+  const [status, setStatus] = useState<StatusFilterValue<ChatStatus>>("all");
 
   if (contacts.length === 0) {
     return (
@@ -33,15 +33,12 @@ export function ContactList({ contacts }: { contacts: ContactWithJob[] }) {
 
   return (
     <>
-      <SegmentedControl
-        variant="rail"
-        label="Filter by status"
+      <StatusFilter
+        statuses={CHAT_STATUS_ORDER}
+        details={CHAT_STATUSES}
+        counts={counts}
         value={status}
         onChange={setStatus}
-        options={[
-          { value: "all", label: "All", count: contacts.length },
-          ...CHAT_STATUS_ORDER.map((id) => ({ value: id, label: CHAT_STATUSES[id].label, count: counts[id] })),
-        ]}
       />
       {visibleContacts.length === 0 ? (
         <EmptyState

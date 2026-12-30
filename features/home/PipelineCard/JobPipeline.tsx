@@ -1,6 +1,7 @@
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
 import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { CountUp } from "@/components/ui/charts/CountUp/CountUp";
 import { StackedBar } from "@/components/ui/charts/StackedBar/StackedBar";
 import { ForumIcon } from "@/components/ui/icons/icons";
 import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
@@ -36,7 +37,7 @@ export function JobPipeline({ jobCounts, chats, metrics, onFlip }: JobPipelinePr
               {stage.label}
             </StatusLabel>
             <Typography variant="h3" component="span">
-              {stage.value}
+              <CountUp value={stage.value} />
             </Typography>
           </li>
         ))}
