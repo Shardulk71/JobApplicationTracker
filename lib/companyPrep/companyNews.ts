@@ -1,6 +1,7 @@
+import { getShortCompanyName } from "../job/companyName.ts";
 import { parseJobLink } from "../job/jobLink.ts";
 import type { Job, NewsItem } from "../types.ts";
-import { formatDay, isSameText } from "../utils/text.ts";
+import { foldAccents, formatDay, isSameText } from "../utils/text.ts";
 import { getWordsPattern } from "../utils/textSearch.ts";
 
 /** What we ask the news search, and how its results are checked. Only the company name is sent. */
@@ -13,36 +14,20 @@ const DAY = 24 * 60 * 60 * 1000;
 /** News as it is saved. The date is kept in full, so it can be shown in any style. */
 export type SavedNews = { headline: string; url: string; source: string; publishedAt: string };
 
-/** A place after one of these is part of the name, as in "Bank of Montreal". */
-const PLACE_BELONGS = /^(?:of|de|du|des|the|at|in|for)$/;
-
 type Employer = Pick<Job, "company" | "location">;
 
-/** Without "Inc." or the office's city, because headlines say "Ubisoft", not "Ubisoft Montréal". */
-export function getNewsName({ company, location }: Employer): string {
-  const places = foldAccents(location).split(/[^\p{L}]+/u).filter((word) => word.length > 2);
-  const words = company.trim().split(/\s+/);
-  while (words.length > 1) {
-    const last = foldAccents(words[words.length - 1]).replace(/[.,()]/g, "");
-    const isPlace = places.includes(last) && !PLACE_BELONGS.test(foldAccents(words[words.length - 2]));
-    if (!isPlace && !/^(?:inc|ltd|llc|corp|co|limited|corporation)$/.test(last)) break;
-    words.pop();
-  }
-  return words.join(" ").replace(/[,]+$/, "");
-}
-
 export function getGoogleNewsUrl(employer: Employer) {
-  return `https://news.google.com/search?q=${encodeURIComponent(`"${getNewsName(employer)}"`)}`;
+  return `https://news.google.com/search?q=${encodeURIComponent(`"${getShortCompanyName(employer)}"`)}`;
 }
 
 export function getNewsSearch(employer: Employer, now: Date) {
   return {
-    query: `${getNewsName(employer)} company news`,
+    query: `${getShortCompanyName(employer)} company news`,
     type: "lite",
     category: "news",
     numResults: 10,
     startPublishedDate: new Date(now.getTime() - MAX_AGE_DAYS * DAY).toISOString(),
-    // The app never reads LinkedIn.
+    // LinkedIn posts are not news.
     excludeDomains: ["linkedin.com"],
     moderation: true,
   };
@@ -55,7 +40,7 @@ export function getNewsSearch(employer: Employer, now: Date) {
 export function parseNews(answer: unknown, employer: Employer, now: Date): SavedNews[] | null {
   const results = (answer as { results?: unknown } | null)?.results;
   if (!Array.isArray(results)) return null;
-  const name = getWordsPattern(foldAccents(getNewsName(employer)));
+  const name = getWordsPattern(foldAccents(getShortCompanyName(employer)));
 
   const found: SavedNews[] = [];
   for (const result of results) {
@@ -95,9 +80,4 @@ function removeSiteName(headline: string, source: string) {
   if (parts.length > 2 && isSiteName(parts[parts.length - 1])) parts.splice(-2);
   if (parts.length > 2 && isSiteName(parts[0])) parts.splice(0, 2);
   return parts.join("");
-}
-
-/** "Montréal" and "Montreal" are the same place. */
-function foldAccents(text: string) {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }

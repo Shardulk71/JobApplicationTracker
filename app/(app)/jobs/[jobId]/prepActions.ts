@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { askGemini } from "@/lib/ai/gemini";
 import { getNewsSearch, parseNews } from "@/lib/companyPrep/companyNews";
-import { searchExa } from "@/lib/companyPrep/exa";
 import { getSummaryInput, parseSummary, SUMMARY_INSTRUCTIONS, SUMMARY_SCHEMA } from "@/lib/companyPrep/roleSummary";
 import { getDraftProblems, parseWhyAnswer, WHY_INSTRUCTIONS, WHY_SCHEMA } from "@/lib/companyPrep/whyAnswer";
 import { countAiUse, LIMIT_MESSAGE } from "@/lib/data/aiUses";
@@ -14,6 +13,7 @@ import { getReadingInput } from "@/lib/jobPost/jobReading";
 import { requireUser } from "@/lib/server/auth";
 import { queryAsUser } from "@/lib/server/db";
 import { getExaKey } from "@/lib/server/env";
+import { searchExa } from "@/lib/server/exa";
 
 /** Nothing when it worked, because the page refreshes with the result. */
 type RequestResult = Promise<{ error: string } | undefined>;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getGoogleNewsUrl, getNewsName, getNewsSearch, parseNews, toNewsItem } from "./companyNews.ts";
+import { getGoogleNewsUrl, getNewsSearch, parseNews, toNewsItem } from "./companyNews.ts";
 
 const NOW = new Date("2026-12-29T12:00:00Z");
 const JOB = { company: "Maple Example Co.", location: "Toronto, ON" };
@@ -10,17 +10,6 @@ const result = (title: string, publishedDate: unknown = "2026-12-18T00:00:00.000
   publishedDate,
 });
 const read = (...results: unknown[]) => parseNews({ results }, JOB, NOW)?.map(({ headline }) => headline);
-
-test("the search uses the name headlines use", () => {
-  assert.equal(getNewsName({ company: "Ubisoft Montréal", location: "Montreal, QC" }), "Ubisoft");
-  assert.equal(getNewsName({ company: "Birch Sample, Inc.", location: "" }), "Birch Sample");
-  assert.equal(getNewsName({ company: "Toronto", location: "Toronto, ON" }), "Toronto");
-  assert.equal(getNewsName({ company: "Bank of Montreal", location: "Montreal, QC" }), "Bank of Montreal");
-  assert.equal(getNewsName({ company: "Université de Montréal Inc.", location: "Montreal, QC" }), "Université de Montréal");
-  assert.equal(getNewsSearch(JOB, NOW).query, "Maple Example company news");
-  assert.equal(getNewsSearch(JOB, NOW).startPublishedDate, "2026-07-02T12:00:00.000Z");
-  assert.equal(getGoogleNewsUrl({ company: "A&B", location: "" }), "https://news.google.com/search?q=%22A%26B%22");
-});
 
 test("only recent headlines that name the company are kept", () => {
   assert.deepEqual(
@@ -74,4 +63,10 @@ test("saved news shows its date and source", () => {
     source: "example.com",
     date: "Dec 18",
   });
+});
+
+test("the search uses the short company name and recent dates", () => {
+  assert.equal(getNewsSearch(JOB, NOW).query, "Maple Example company news");
+  assert.equal(getNewsSearch(JOB, NOW).startPublishedDate, "2026-07-02T12:00:00.000Z");
+  assert.equal(getGoogleNewsUrl({ company: "A&B", location: "" }), "https://news.google.com/search?q=%22A%26B%22");
 });

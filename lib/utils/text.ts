@@ -54,3 +54,8 @@ export function formatDay(date: Date, now: Date) {
   const year = date.getFullYear() === now.getFullYear() ? undefined : "numeric";
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year });
 }
+
+/** "Montréal" becomes "montreal", so both spellings match. */
+export function foldAccents(text: string) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}

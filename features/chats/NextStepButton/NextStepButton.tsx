@@ -1,5 +1,5 @@
 import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
-import { getNextStep } from "@/lib/contacts";
+import { getNextStep } from "@/lib/contacts/nextStep";
 import type { Contact } from "@/lib/types";
 
 type NextStepButtonProps = {

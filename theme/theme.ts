@@ -8,6 +8,8 @@ import { createTheme } from "@mui/material/styles";
  * Spacing, corners and motion are in tokens.css.
  */
 
+type AvatarColors = Record<"coral" | "sun" | "mint" | "sky" | "grape" | "pink", { background: string; character: string }>;
+
 // "container" is the soft background version of a color; "onContainer" is its text color.
 declare module "@mui/material/styles" {
   interface PaletteColor {
@@ -25,6 +27,7 @@ declare module "@mui/material/styles" {
     amber: PaletteColor;
     orange: PaletteColor;
     surface: { low: string; medium: string };
+    avatar: AvatarColors;
   }
   interface PaletteOptions {
     tertiary: SimplePaletteColorOptions;
@@ -33,6 +36,7 @@ declare module "@mui/material/styles" {
     amber: SimplePaletteColorOptions;
     orange: SimplePaletteColorOptions;
     surface: { low: string; medium: string };
+    avatar: AvatarColors;
   }
 }
 
@@ -67,6 +71,15 @@ export const theme = createTheme({
     orange: { main: "#9A4A00", contrastText: "#FFFFFF", container: "#FFDDB3", onContainer: "#5C2C00" },
     background: { default: "#F7F9FC", paper: "#FFFFFF" },
     surface: { low: "#EFF3F8", medium: "#E7ECF4" },
+    // Only for the characters beside people's names. Bright on purpose, and with no meaning.
+    avatar: {
+      coral: { background: "#FFE1D9", character: "#FF8A6B" },
+      sun: { background: "#FFF0C2", character: "#FFC23D" },
+      mint: { background: "#D4F5E6", character: "#3CC796" },
+      sky: { background: "#D9EEFF", character: "#4FADF2" },
+      grape: { background: "#E9E0FF", character: "#9C7BF0" },
+      pink: { background: "#FFE0EE", character: "#F77FB3" },
+    },
     text: { primary: "#1E242B", secondary: "#5B6470" },
     divider: "#D1D8E2",
   },

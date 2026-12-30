@@ -2,17 +2,18 @@ import "server-only";
 import { cache } from "react";
 import { toNewsItem, type SavedNews } from "@/lib/companyPrep/companyNews";
 import { isJobId, toJob, type JobRow } from "@/lib/job/jobRow";
+import { sortContacts } from "@/lib/contacts/potentialContact";
 import type { ResumeInsight } from "@/lib/resume/resumeReading";
 import { requireUser } from "@/lib/server/auth";
 import { queryAsUser } from "@/lib/server/db";
-import type { Contact, Job, JobDetails, NextUpItem, PostTextLine, Profile, Update } from "@/lib/types";
+import type { Contact, Job, JobDetails, NextUpItem, PotentialContact, PostTextLine, Profile, Update } from "@/lib/types";
 import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sample/sampleData";
 import { SAMPLE_JOB_DETAILS } from "./sample/sampleJobDetails";
 import { getCopiedJobId, getSampleId } from "./sample/sampleLinks";
 
 /**
- * All pages load data through these functions. Jobs, skills and profiles come from the database.
- * Contacts, updates and leads have no tables yet, so they are sample data for copied sample jobs only.
+ * All pages load data through these functions. Jobs, skills, potential contacts and profiles come from the database.
+ * Coffee chats and updates are not stored yet, so they are sample data for copied sample jobs only.
  */
 
 /** Cached for one request, because the page frame and the page both need the jobs. */
@@ -75,8 +76,22 @@ export async function getJobDetails(jobId: string): Promise<JobDetails | null> {
     companySummary: row.company_summary ?? sample?.companySummary ?? null,
     news: row.news?.map((item) => toNewsItem(item, now)) ?? sample?.news ?? null,
     whyAnswer: row.why_answer ?? sample?.whyAnswer ?? null,
-    leads: sample?.leads ?? [],
   };
+}
+
+/** People the user could talk to about this job but has not messaged yet, best first. */
+export async function getPotentialContacts(jobId: string): Promise<PotentialContact[]> {
+  const user = await requireUser();
+  if (!isJobId(jobId)) return [];
+
+  const contacts = await queryAsUser(
+    user.id,
+    (sql) => sql<PotentialContact[]>`
+      select id, name, role, profile_url as "profileUrl", source, matches, saved as "isSaved"
+      from app.contacts
+      where job_id = ${jobId} and user_id = ${user.id} and status is null`,
+  );
+  return sortContacts(contacts);
 }
 
 /** The highlighted job post, for the review screen. */

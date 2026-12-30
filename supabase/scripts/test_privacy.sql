@@ -22,19 +22,20 @@ begin
 
   insert into app.resume_insights (user_id, insights, ai_consent_at) values (user_a, '[]', now()), (user_b, '[]', now());
   insert into app.ai_uses (user_id) values (user_a), (user_b);
+  insert into app.contacts (job_id, user_id, name, source) values (job_a, user_a, 'A', 'user'), (job_b, user_b, 'B', 'user');
 
   -- Act as the app from here on. The grant is undone at the end too.
   execute format('grant app_user to %I with set true', current_user);
   set local role app_user;
 
   perform set_config('app.user_id', '', true);
-  foreach table_name in array array['profiles', 'jobs', 'job_skills', 'resume_insights', 'ai_uses'] loop
+  foreach table_name in array array['profiles', 'jobs', 'job_skills', 'resume_insights', 'ai_uses', 'contacts'] loop
     execute format('select count(*) from app.%I', table_name) into found;
     if found <> 0 then raise exception 'FAILED: % shows rows when nobody is signed in', table_name; end if;
   end loop;
 
   perform set_config('app.user_id', user_a::text, true);
-  foreach table_name in array array['profiles', 'jobs', 'job_skills', 'resume_insights', 'ai_uses'] loop
+  foreach table_name in array array['profiles', 'jobs', 'job_skills', 'resume_insights', 'ai_uses', 'contacts'] loop
     execute format('select count(*) from app.%I', table_name) into found;
     if found <> 1 then raise exception 'FAILED: user A sees % rows in %, not 1', found, table_name; end if;
     execute format('select count(*) from app.%I where user_id = $1', table_name) into found using user_b;
@@ -62,6 +63,12 @@ begin
   begin
     insert into app.job_skills (job_id, user_id, name, must_have, result) values (job_b, user_a, 'X', true, 'has');
     raise exception 'FAILED: user A can add a skill to a job of user B';
+  exception when foreign_key_violation then null;
+  end;
+
+  begin
+    insert into app.contacts (job_id, user_id, name, source) values (job_b, user_a, 'X', 'user');
+    raise exception 'FAILED: user A can add a contact to a job of user B';
   exception when foreign_key_violation then null;
   end;
 

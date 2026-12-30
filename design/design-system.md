@@ -70,6 +70,19 @@ A status color has the same meaning for jobs and coffee chats, so people only le
 - Always show the written status label with its color.
 - Neutral is for bars and the dots in their legend. Use `on-surface-variant` for the Saved label and its dot everywhere else.
 
+### Avatar colors
+
+Bright colors used only for the characters in Find People. They have no meaning, so never use them for statuses, buttons or text.
+
+| Name | Background | Character |
+| --- | --- | --- |
+| Coral | `#FFE1D9` | `#FF8A6B` |
+| Sun | `#FFF0C2` | `#FFC23D` |
+| Mint | `#D4F5E6` | `#3CC796` |
+| Sky | `#D9EEFF` | `#4FADF2` |
+| Grape | `#E9E0FF` | `#9C7BF0` |
+| Pink | `#FFE0EE` | `#F77FB3` |
+
 ## Typography
 
 Three Google Font families establish clear hierarchy: **Plus Jakarta Sans** for display headings, job titles, and metric numerals; **Inter** for body copy, email summaries, and UI controls; and **JetBrains Mono** for status tags, counts, match percentages, and timestamps. Icons use **Material Symbols Outlined** (`FILL 0, wght 400, GRAD 0, opsz 20`).
@@ -143,15 +156,17 @@ Hierarchy relies on tonal layering and subtle hairline outlines rather than heav
 
 Shape language differentiates UI roles so controls never look monotonous:
 - **Top Navigation:** Full-height underline tabs (`border-b-2`), never pills.
-- **Filter Controls:** Compact segmented rails (`rounded-lg`, `8px`) with crisp active surface states. My Jobs and Coffee Chats use the status filter: a thin `6px` bar of separate rounded pieces on a light track, one per status in its status color, above a soft bordered rail (`12px` corners) of equal-width options. The selected option is dark with light text, and its dot uses the light version of its status color. Counts are in small mono type. A status with something in it has a dot and count in its status color; one with nothing is grey with no dot.
-- **Job Page Tabs:** Overview (summary and match), Full Job Post, and Company & Prep, with leads and contacts always beside them. If the user saved a link to the post, "Original link ↗" sits at the right of the tabs. This replaces the single long card in `design/screens/Option1-Job.dc.html`. The Full Job Post tab has no title or buttons, only the tidy post. The role summary is 4 to 5 lines and says AI wrote it. Do not add a resume proof line: the skill colors already show it. Use tabs for views of one thing, and a segmented control to filter a list.
+- **Small Choices:** A compact segmented control (`8px` corners) on a soft background, with the selected option in white. Used inside cards and forms, such as Yes, Somewhat or No.
+- **Status Filter:** On My Jobs and Coffee Chats: a thin `6px` bar of separate rounded pieces on a light track, one per status in its status color, above a soft bordered rail with fully round ends and equal-width options. The selected option is a dark pill with light text, and its dot uses the light version of its status color. Counts are in small mono type. A status with something in it has a dot and count in its status color; one with nothing is grey with no dot. Use the short status names. On narrow screens the options wrap.
+- **Job Page Tabs:** Overview (summary and match), Full Job Post, and Company & Prep, with Find People and Reached Out always beside them. If the user saved a link to the post, "Original link ↗" sits at the right of the tabs. This replaces the single long card in `design/screens/Option1-Job.dc.html`. The Full Job Post tab has no title or buttons, only the tidy post. The role summary is 4 to 5 lines and says AI wrote it. Do not add a resume proof line: the skill colors already show it. Use tabs for views of one thing, and a segmented control to filter a list.
 - **Company & Prep:** Company summary, "In the News", then the "Why do you want to work here?" box. "Draft My Answer" is the only solid button; the rest are text buttons. The sparkle icon marks buttons that make AI write something ("Generate Summary", "Draft My Answer"). "Find News" has the search icon. Headlines are links in the dark text color, underlined on hover, so blue stays for buttons.
 - **Match Ring:** On job cards it takes the status color. Elsewhere it is blue.
 - **Status Indicators:** Colored dot + uppercase monospace label (`● OFFER`, `● INTERVIEWING`), never pill chips.
 - **Skill / Keyword Tags:** Compact square-ish tags (`rounded-md`, `6px`).
 - **Primary CTAs:** Material 3 squircles (`rounded-2xl`, `16px`).
 - **Bento & Content Cards:** Generous rounded containers (`rounded-[24px]` to `rounded-[28px]`).
-- **Contact Avatars:** Circular (`rounded-full`) initials-only badges (no scraped LinkedIn photos).
+- **Contact Avatars:** Circular (`rounded-full`) initials-only badges in the status color. In Find People, `ContactAvatar` shows a small colorful character instead, picked from the name so it never changes. Characters blink and bob gently, and none suggests a gender, because we do not know it. Never show profile photos.
+- **Find People:** One search box for three searches: Find People (Exa) lists results in the card, and the Google and LinkedIn links open the same words. The search box has its own line, so the user can see everything that will be sent, with a full-width solid button below. "Add Someone" is for people found on Google or LinkedIn. Everyone goes in one list, saved people first, with 4 shown until the user asks for more. Someone the user has messaged moves out of this list. Show only what a profile confirms, such as "Works at Stripe" or "Same school".
 
 ```yaml
 rounded:
@@ -166,12 +181,13 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. Always respect `prefers-reduced-motion` and animate only `transform`, `opacity` and hover shadows, plus the one-time chart reveals below.
+Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. Always respect `prefers-reduced-motion` and animate only `transform`, `opacity` and hover shadows, plus the one-time chart reveals below. Nothing loops except loading states and the Find People characters.
 
 - **Cards in a grid** lift 2px and grow 1% on hover, and appear one after another (at most 120ms apart in total). Large panels never move or grow, because they hold forms and lists.
 - **Numbers and charts** count up or fill once when they appear (`1600ms`, `cubic-bezier(0.4, 0, 0.2, 1)`). Small match rings fill but do not count, because a page can have many.
 - **Buttons** press in slightly, and an arrow moves 3px on hover.
-- **Loading:** a spinner in the button that was pressed, with words that say what is happening, and grey lines where AI text or news will appear. Page placeholders wait `200ms` so fast pages do not flicker.
+- **Find People characters** blink and bob by 1.5px every 5 seconds, each starting at a different moment.
+- **Loading:** a spinner in the button that was pressed, with words that say what is happening, and grey lines where AI text, news or people will appear. Page placeholders wait `200ms` so fast pages do not flicker.
 
 ```yaml
 motion:
@@ -191,4 +207,4 @@ motion:
 
 ## Voice & Content Strategy
 
-Copy is concise, direct, and outcome-oriented. Headings use title or sentence case without punctuation. Every job card and coffee chat card displays a single-line Gmail/outreach summary (e.g., *"Offer packet received from Linear Recruiting"*, *"Agreed to coffee chat (Thu 2:00 PM)"*, *"Offered to refer & shared panel tips"*). Action buttons name the exact outcome (*"Open Job →"*, *"Find Leads →"*, *"Review Offer"*, *"Prep Notes"*). Match scores are framed honestly as **"Match with this job post"** (or **JD Match %**), never as a prediction of getting hired.
+Copy is concise, direct, and outcome-oriented. Headings use title or sentence case without punctuation. Every job card and coffee chat card displays a single-line Gmail/outreach summary (e.g., *"Offer packet received from Linear Recruiting"*, *"Agreed to coffee chat (Thu 2:00 PM)"*, *"Offered to refer & shared panel tips"*). Action buttons name the exact outcome (*"Open Job →"*, *"Find People"*, *"Review Offer"*, *"Prep Notes"*). Match scores are framed honestly as **"Match with this job post"** (or **JD Match %**), never as a prediction of getting hired.

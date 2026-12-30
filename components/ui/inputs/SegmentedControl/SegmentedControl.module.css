@@ -13,7 +13,7 @@
 
 .rail {
   --option-height: 36px;
-  --option-radius: var(--radius-md);
+  --option-radius: var(--radius-full);
   --option-selected-background: var(--mui-palette-text-primary);
   --option-selected-text: var(--mui-palette-background-paper);
 
@@ -21,7 +21,8 @@
   gap: var(--space-1);
   padding: var(--space-1);
   border: 1px solid var(--mui-palette-divider);
-  border-radius: var(--radius-lg);
+  /* Fully round on one line, and still a neat box when the options wrap. */
+  border-radius: var(--radius-2xl);
   background: var(--mui-palette-surface-low);
 }
 

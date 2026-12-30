@@ -55,8 +55,6 @@ export type JobDetails = {
   news: NewsItem[] | null;
   /** Answer to "Why do you want to work here?" */
   whyAnswer: string | null;
-  /** People found by the last search. They become contacts once the user reaches out. */
-  leads: Lead[];
 };
 
 /** One line of a job post, as shown on the review screen. */
@@ -78,21 +76,22 @@ export type NewsItem = {
   source?: string;
 };
 
-/** Someone the user could contact about a job. */
-export type Lead = {
+/** Someone the user could talk to about a job. They become a contact once the user reaches out. */
+export type PotentialContact = {
   id: string;
   name: string;
-  role: string;
-  /** Why this person is worth messaging. */
-  reason: string;
-  checks: LeadCheck[];
+  /** Null means "not confirmed". */
+  role: string | null;
+  profileUrl: string | null;
+  /** Found by the search, or typed in by the user. */
+  source: "exa" | "user";
+  matches: ContactMatch[];
+  /** The next search replaces people who are not saved. */
+  isSaved: boolean;
 };
 
-export type LeadCheck = {
-  label: string;
-  /** Missing information is "unconfirmed", never "no". */
-  result: "yes" | "no" | "unconfirmed";
-};
+/** Something a person has in common with the job or the user. */
+export type ContactMatch = "company" | "pastCompany" | "role" | "school" | "city";
 
 /** What the user told us about themselves. Used to suggest people searches. */
 export type Profile = {

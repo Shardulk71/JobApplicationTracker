@@ -1,0 +1,17 @@
+.paper {
+  border-radius: var(--radius-card);
+}
+
+.addContactDialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

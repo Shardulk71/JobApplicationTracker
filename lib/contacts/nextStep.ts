@@ -1,4 +1,4 @@
-import type { Contact } from "./types.ts";
+import type { Contact } from "../types.ts";
 
 /** The most useful next step. The app cannot see LinkedIn replies, so the user marks them. */
 export function getNextStep({ status, channel }: Pick<Contact, "status" | "channel">) {

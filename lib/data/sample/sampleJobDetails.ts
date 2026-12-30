@@ -10,7 +10,6 @@ const NOTHING_YET: JobDetails = {
   companySummary: null,
   news: null,
   whyAnswer: null,
-  leads: [],
 };
 
 export const SAMPLE_JOB_DETAILS = new Map<string, JobDetails>([
@@ -44,30 +43,6 @@ B2B SaaS and GraphQL experience.`,
       ],
       whyAnswer:
         "Stripe is building billing for AI products, and that sits right where my work has been: a B2B payments API and usage metering for 14k developers. I want to help take token-based billing from early adopters to enterprise customers.",
-      leads: [
-        {
-          id: "maya",
-          name: "Maya Kulkarni",
-          role: "Senior PM, Billing",
-          reason: "Shipped usage-based AI pricing; overlaps with your API work.",
-          checks: [
-            { label: "Stripe", result: "yes" },
-            { label: "PM", result: "yes" },
-            { label: "Rotman", result: "unconfirmed" },
-          ],
-        },
-        {
-          id: "devon",
-          name: "Devon Lin",
-          role: "Group PM, AI Platform",
-          reason: "Leads AI Platform org; writes on LLM evals.",
-          checks: [
-            { label: "Stripe", result: "yes" },
-            { label: "PM", result: "yes" },
-            { label: "Rotman", result: "unconfirmed" },
-          ],
-        },
-      ],
     },
   ],
   // The other jobs have only a role summary, which also shows how the empty sections look.
