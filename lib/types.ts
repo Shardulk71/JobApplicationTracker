@@ -91,13 +91,7 @@ export type PotentialContact = {
 };
 
 /** Something a person has in common with the job or the user. */
-export type ContactMatch = "company" | "pastCompany" | "role" | "school" | "city";
-
-/** What the user told us about themselves. Used to suggest people searches. */
-export type Profile = {
-  school: string | null;
-  degree: string | null;
-};
+export type ContactMatch = "company" | "pastCompany" | "role" | "school" | "sharedEmployer" | "city";
 
 /** Someone the user contacted about one specific job. */
 export type Contact = {

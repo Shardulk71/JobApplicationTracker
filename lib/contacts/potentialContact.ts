@@ -2,22 +2,28 @@ import { parseJobLink } from "../job/jobLink.ts";
 import type { PotentialContact, ContactMatch } from "../types.ts";
 
 /** What someone has in common with the job or the user. The higher the number, the better the reason to write to them. */
-const MATCH_WEIGHTS: Record<ContactMatch, number> = { company: 5, school: 4, role: 3, pastCompany: 2, city: 1 };
+const MATCH_WEIGHTS: Record<ContactMatch, number> = { company: 5, school: 4, sharedEmployer: 4, role: 3, pastCompany: 2, city: 1 };
 
 const MAX_NAME_LENGTH = 100;
 const MAX_ROLE_LENGTH = 150;
 
 export type NewContact = Pick<PotentialContact, "name" | "role" | "profileUrl">;
 
-export function getMatchLabel(match: ContactMatch, company: string) {
-  const labels: Record<ContactMatch, string> = {
-    company: `Works at ${company}`,
-    pastCompany: `Used to work at ${company}`,
-    school: "Same school",
-    role: "Similar role",
-    city: "Same city",
-  };
-  return labels[match];
+/** The company and role are what the user searched for, so they affect only the order and are not shown. */
+const COMMON_GROUND: Partial<Record<ContactMatch, string>> = {
+  school: "Same school",
+  sharedEmployer: "Same past company",
+  city: "Same city",
+};
+
+/** What to tick for someone, such as "Same school". */
+export function getCommonGround({ matches }: Pick<PotentialContact, "matches">) {
+  return matches.flatMap((match) => COMMON_GROUND[match] ?? []);
+}
+
+/** The strongest reasons to write to someone, and what the first search looks for. */
+export function hasSharedPast({ matches }: Pick<PotentialContact, "matches">) {
+  return matches.includes("school") || matches.includes("sharedEmployer");
 }
 
 /** Saved people first, then those with the most in common. */

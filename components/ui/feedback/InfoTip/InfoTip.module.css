@@ -1,0 +1,9 @@
+.infoTip {
+  flex: none;
+  padding: var(--space-1);
+  color: var(--mui-palette-text-secondary);
+}
+
+.icon {
+  font-size: 18px;
+}

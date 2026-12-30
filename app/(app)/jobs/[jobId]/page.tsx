@@ -4,9 +4,10 @@ import { PageContent } from "@/components/layout/PageContent/PageContent";
 import { JobHeader } from "@/features/jobDetails/JobHeader/JobHeader";
 import { JobOverview } from "@/features/jobDetails/JobOverview/JobOverview";
 import { OutreachCard } from "@/features/jobDetails/sidebar/OutreachCard/OutreachCard";
-import { ContactFinder } from "@/features/jobDetails/sidebar/ContactFinder/ContactFinder";
+import { PeopleCard } from "@/features/jobDetails/sidebar/PeopleCard/PeopleCard";
+import { getBackground } from "@/lib/contacts/background";
 import { getContactQuery } from "@/lib/contacts/contactSearch";
-import { getJob, getJobContacts, getJobDetails, getPotentialContacts, getProfile, getResumeInsights, hasSampleData } from "@/lib/data/tracker";
+import { getJob, getJobContacts, getJobDetails, getPotentialContacts, getResumeInsights, hasSampleData } from "@/lib/data/tracker";
 import { requireUser } from "@/lib/server/auth";
 import styles from "./page.module.css";
 
@@ -21,12 +22,11 @@ export async function generateMetadata({ params }: JobPageProps): Promise<Metada
 export default async function JobPage({ params }: JobPageProps) {
   await requireUser();
   const { jobId } = await params;
-  const [job, details, contacts, potentialContacts, profile, insights, isSample] = await Promise.all([
+  const [job, details, contacts, potentialContacts, insights, isSample] = await Promise.all([
     getJob(jobId),
     getJobDetails(jobId),
     getJobContacts(jobId),
     getPotentialContacts(jobId),
-    getProfile(),
     getResumeInsights(),
     hasSampleData(jobId),
   ]);
@@ -39,7 +39,12 @@ export default async function JobPage({ params }: JobPageProps) {
         <div className={styles.columns}>
           <JobOverview job={job} details={details} contacts={contacts} hasResume={insights !== null} />
           <div className={styles.sidebar}>
-            <ContactFinder job={job} contacts={potentialContacts} defaultQuery={getContactQuery(job, profile)} />
+            <PeopleCard
+              job={job}
+              contacts={potentialContacts}
+              defaultQuery={getContactQuery(job)}
+              background={getBackground(insights, job)}
+            />
             <OutreachCard company={job.company} contacts={contacts} />
           </div>
         </div>

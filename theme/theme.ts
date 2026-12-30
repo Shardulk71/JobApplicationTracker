@@ -152,6 +152,19 @@ export const theme = createTheme({
       defaultProps: { variant: "outlined" },
       styleOverrides: { root: { borderColor: "var(--card-border)", borderRadius: "var(--radius-card)" } },
     },
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: {
+          padding: "8px 12px",
+          borderRadius: "var(--radius-md)",
+          background: "var(--mui-palette-text-primary)",
+          fontSize: 12,
+          fontWeight: 500,
+          lineHeight: "18px",
+        },
+        arrow: { color: "var(--mui-palette-text-primary)" },
+      },
+    },
     MuiChip: { styleOverrides: { root: { borderRadius: "var(--radius-sm)" } } },
     MuiDivider: { styleOverrides: { root: { borderColor: "var(--hairline)" } } },
   },

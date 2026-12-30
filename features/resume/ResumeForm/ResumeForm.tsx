@@ -85,7 +85,7 @@ export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
   return (
     <SectionCard title={isCleaned ? "What the AI Will Read" : pasteTitle} titleStyle="compact">
       <AiNotice>
-        Google Gemini, an outside AI service, reads this text once to list your skills, jobs and responsibilities.
+        Google Gemini, an outside AI service, reads this text once to list your skills, jobs, schools and responsibilities.
         Google may use it to improve its products, and people may read it, so leave out anything private.
       </AiNotice>
       <form noValidate onSubmit={handleSubmit} className={styles.form}>
@@ -126,7 +126,7 @@ export function ResumeForm({ isReplacing, userName }: ResumeFormProps) {
                       className={styles.checkbox}
                     />
                   }
-                  label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job or draft an answer."
+                  label="I have read the text above, and I consent to sending it to Google Gemini now, and the insights it finds each time I add a job or draft an answer. When I search for people, my schools and past employers go to Exa, a search service."
                   className={styles.consent}
                 />
                 {consentError && (

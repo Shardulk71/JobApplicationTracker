@@ -10,6 +10,8 @@ export type ResumeInsight = {
   kind: (typeof KINDS)[number];
   name: string;
   proof: string;
+  /** The employer for a role, or the school for a degree. Lists saved before we kept it leave it out. */
+  organization?: string;
   /** Only for a role, and only when the resume gives its dates. */
   dates?: RoleDates;
 };
@@ -23,6 +25,7 @@ export function getInsightKind({ kind, name }: Pick<ResumeInsight, "kind" | "nam
 
 const MAX_INSIGHTS = 80;
 const MAX_NAME_LENGTH = 150;
+const MAX_ORGANIZATION_LENGTH = 100;
 /** Enough to show what was done, without keeping most of the resume. */
 const MAX_PROOF_LENGTH = 160;
 
@@ -38,6 +41,7 @@ List up to ${MAX_INSIGHTS} insights, each one once:
 
 proof: for a responsibility, the first 8 to 12 words of its bullet point, copied exactly. For the others, one phrase from the resume, at most 30 words, copied exactly. Keep words that show the level, such as "led" or "one course". From a list of skills, copy only that one skill, such as "Figma (basic)".
 start and end: for a role with dates, "YYYY-MM", or "YYYY" when no month is given. Use "present" for the end of a current job. Otherwise null.
+organization: for a role, the employer. For a degree, the main name of the school, such as "University of Toronto", without the faculty or city. Copied exactly from the resume. Otherwise null.
 Leave out names of people, contact details and anything the resume does not say.`;
 
 export const RESUME_SCHEMA = {
@@ -49,6 +53,7 @@ export const RESUME_SCHEMA = {
       proof: { type: "string" },
       start: NULLABLE_TEXT,
       end: NULLABLE_TEXT,
+      organization: NULLABLE_TEXT,
     }),
   },
   required: ["insights"],
@@ -62,26 +67,41 @@ export function parseResumeInsights(answer: string, resume: string): ResumeInsig
 
   const insights: ResumeInsight[] = [];
   for (const item of data.insights.slice(0, MAX_INSIGHTS)) {
-    const { kind: givenKind, name, proof: quote, start, end } = (item ?? {}) as Record<string, unknown>;
+    const { kind: givenKind, name, proof: quote, start, end, organization: place } = (item ?? {}) as Record<string, unknown>;
     const kind = KINDS.find((known) => known === givenKind);
     if (!kind || typeof name !== "string" || !name.trim() || name.length > MAX_NAME_LENGTH) continue;
     // The AI copies only the opening words of what the person did, because it makes mistakes in long quotes.
-    const found = kind === "responsibility" ? findSentence(resume, quote) : findInText(resume, quote);
+    const found =
+      kind === "responsibility"
+        ? findSentence(resume, quote)
+        : (findInText(resume, quote) ?? (kind === "role" || kind === "degree" ? findLine(resume, name, place) : null));
     if (!found) continue;
     const proof = kind === "responsibility" ? shorten(found, MAX_PROOF_LENGTH) : found;
 
     const insight: ResumeInsight = { kind, name: name.trim(), proof };
+    const organization = kind === "role" || kind === "degree" ? findInText(resume, place) : null;
+    if (organization && organization.length <= MAX_ORGANIZATION_LENGTH) insight.organization = organization;
     const dates = kind === "role" ? checkDates(start, end, resume) : null;
-    // The same title can be held twice, so roles are repeats only when the proof matches too.
+    // The same title can be held twice, so roles are repeats only when the proof and employer match too.
     const isRepeat = insights.some(
       (other) =>
         other.kind === kind &&
         isSameText(other.name, insight.name) &&
-        (kind !== "role" || other.proof === proof),
+        (kind !== "role" || (other.proof === proof && other.organization === insight.organization)),
     );
     if (!isRepeat) insights.push(dates ? { ...insight, dates } : insight);
   }
   return [...insights, ...findMissedWork(resume, insights)].slice(0, MAX_INSIGHTS);
+}
+
+/**
+ * The line with a job title or degree. Used when the AI joins a title to dates that the resume keeps apart,
+ * as in "Analyst, Birch Sample, 2021 - 2024". Prefers the line that also names the employer or school.
+ */
+function findLine(resume: string, name: string, place: unknown): string | null {
+  const lines = resume.split("\n").filter((line) => findInText(line, name) !== null);
+  const line = lines.find((some) => findInText(some, place) !== null) ?? lines[0];
+  return line ? shorten(line.replace(/\s+/g, " ").trim(), MAX_PROOF_LENGTH) : null;
 }
 
 /** Bullet points the AI left out. A few words, or a list such as "Languages: SQL, Python", is not work. */

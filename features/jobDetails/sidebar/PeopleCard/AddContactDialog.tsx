@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { useId, useState, type FormEvent } from "react";
 import { addContact } from "@/app/(app)/jobs/[jobId]/contactActions";
 import { ErrorText } from "@/components/ui/feedback/ErrorText/ErrorText";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
 import { TextInput } from "@/components/ui/inputs/TextInput/TextInput";
 import { useJobRequest } from "../../shared/useJobRequest";
 import styles from "./AddContactDialog.module.css";
@@ -13,12 +14,16 @@ import styles from "./AddContactDialog.module.css";
 /** Render only while open, so it starts empty each time. */
 export function AddContactDialog({ jobId, onClose }: { jobId: string; onClose: () => void }) {
   const titleId = useId();
+  const showNotice = useNotice();
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [profileUrl, setProfileUrl] = useState("");
   const { run, isPending, error } = useJobRequest(async () => {
     const result = await addContact(jobId, { name, role, profileUrl });
-    if (!result) onClose();
+    if (!result) {
+      onClose();
+      showNotice(`${name.trim()} saved. Flip the card to see everyone you saved.`);
+    }
     return result;
   });
 

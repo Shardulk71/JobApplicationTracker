@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { PotentialContact } from "../types.ts";
-import { parseNewContact, sortContacts, tidyProfileUrl } from "./potentialContact.ts";
+import { getCommonGround, parseNewContact, sortContacts, tidyProfileUrl } from "./potentialContact.ts";
 
 test("tidies a person the user typed in", () => {
   assert.deepEqual(parseNewContact({ name: "  Ada   Sample ", role: "", profileUrl: "linkedin.com/in/ada/?x=1" }), {
@@ -29,4 +29,9 @@ test("saved people come first, then those with the most in common", () => {
   });
   const contacts = [contact("left", ["pastCompany"]), contact("works", ["company"]), contact("alum", ["company", "school"]), contact("kept", [], true)];
   assert.deepEqual(sortContacts(contacts).map(({ name }) => name), ["kept", "alum", "works", "left"]);
+});
+
+test("ticks leave out what the user searched for", () => {
+  assert.deepEqual(getCommonGround({ matches: ["company", "role", "school", "sharedEmployer", "city"] }), ["Same school", "Same past company", "Same city"]);
+  assert.deepEqual(getCommonGround({ matches: ["pastCompany", "role"] }), []);
 });

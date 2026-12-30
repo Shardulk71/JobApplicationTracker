@@ -30,6 +30,16 @@ test("a role keeps its dates only when the resume has those years", () => {
   assert.equal(parse([{ ...role, start: "2020", end: null }])?.[0].dates, undefined);
 });
 
+test("a job is kept when the company sits between its title and dates, but not when the title is made up", () => {
+  const resume = "Analyst, Birch Sample, 2021 - 2024\nAnalyst\nCedar Example, 2019 - 2020";
+  const role = (name: string, organization: string, start: string, end: string) => ({ kind: "role", name, proof: `${name}, ${start} - ${end}`, start, end, organization });
+  const answer = { insights: [role("Analyst", "Birch Sample", "2021", "2024"), role("Analyst", "Cedar Example", "2019", "2020"), role("Director", "Birch Sample", "2021", "2024")] };
+  assert.deepEqual(parseResumeInsights(JSON.stringify(answer), resume)?.map(({ organization, dates }) => [organization, dates?.start]), [
+    ["Birch Sample", "2021"],
+    ["Cedar Example", "2019"],
+  ]);
+});
+
 test("an answer in the wrong format is rejected", () => {
   for (const answer of ["Sorry", "null", "{}", '{"insights":"SQL"}']) {
     assert.equal(parseResumeInsights(answer, RESUME), null);
@@ -56,4 +66,17 @@ test("degrees and certifications are recognized in lists saved as skills", () =>
   assert.equal(kindOf("Microsoft Certified Azure Developer"), "certification");
   assert.equal(kindOf("Scrum Master"), "skill");
   assert.equal(getInsightKind({ kind: "role", name: "Certified Trainer" }), "role");
+});
+
+test("employers and schools are kept only when the resume names them", () => {
+  const resume = "Analyst at Birch Sample Inc\nBA, Elm University, Toronto\nSQL";
+  const answer = {
+    insights: [
+      { kind: "role", name: "Analyst", proof: "Analyst at Birch Sample Inc", organization: "birch sample inc" },
+      { kind: "degree", name: "BA", proof: "BA, Elm University", organization: "Oak University" },
+      { kind: "skill", name: "SQL", proof: "SQL", organization: "Elm University" },
+    ],
+  };
+  const organizations = parseResumeInsights(JSON.stringify(answer), resume)?.map((insight) => insight.organization);
+  assert.deepEqual(organizations, ["Birch Sample Inc", undefined, undefined]);
 });

@@ -8,14 +8,22 @@ import { RemoveButton } from "@/components/ui/actions/RemoveButton/RemoveButton"
 import { ErrorText } from "@/components/ui/feedback/ErrorText/ErrorText";
 import { BookmarkIcon, CheckIcon } from "@/components/ui/icons/icons";
 import { ContactAvatar } from "@/components/ui/labels/ContactAvatar/ContactAvatar";
-import { getMatchLabel } from "@/lib/contacts/potentialContact";
+import { getCommonGround } from "@/lib/contacts/potentialContact";
 import type { PotentialContact } from "@/lib/types";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
 import { useJobRequest } from "../../shared/useJobRequest";
 import styles from "./ContactRow.module.css";
 
 export function ContactRow({ contact, company }: { contact: PotentialContact; company: string }) {
   const { id, name, role, profileUrl, source, matches, isSaved } = contact;
-  const save = useJobRequest(() => saveContact(id));
+  const commonGround = getCommonGround(contact);
+  const showNotice = useNotice();
+  const save = useJobRequest(async () => {
+    const result = await saveContact(id);
+    // They leave this list, so say where they went.
+    if (!result) showNotice(`${name} saved. Flip the card to see everyone you saved.`);
+    return result;
+  });
   const remove = useJobRequest(() => removeContact(id));
 
   return (
@@ -27,24 +35,21 @@ export function ContactRow({ contact, company }: { contact: PotentialContact; co
         </Typography>
         <Typography variant="body2" color="textSecondary">
           {role ?? "Role not confirmed"}
+          {/* Everyone else in the list works there now. */}
+          {matches.includes("pastCompany") && ` · Used to work at ${company}`}
         </Typography>
-        {matches.length > 0 && (
+        {commonGround.length > 0 && (
           <ul aria-label="In common" className={styles.matches}>
-            {matches.map((match) => (
-              <li key={match} data-tone={match === "pastCompany" ? "neutral" : "tertiary"} className={styles.match}>
+            {commonGround.map((label) => (
+              <li key={label} data-tone="tertiary" className={styles.match}>
                 <CheckIcon className={styles.matchIcon} />
-                {getMatchLabel(match, company)}
+                {label}
               </li>
             ))}
           </ul>
         )}
         <div className={styles.actions}>
-          {isSaved ? (
-            <span data-tone="primary" className={styles.saved}>
-              <BookmarkIcon className={styles.matchIcon} />
-              {source === "user" ? "Added by you" : "Saved"}
-            </span>
-          ) : (
+          {!isSaved && (
             <Button
               variant="neutral"
               size="small"
@@ -56,6 +61,11 @@ export function ContactRow({ contact, company }: { contact: PotentialContact; co
             >
               Save
             </Button>
+          )}
+          {source === "user" && (
+            <Typography variant="body2" component="span" color="textSecondary">
+              Added by you
+            </Typography>
           )}
           {profileUrl && <ExternalLink href={profileUrl} label="Open Profile" />}
         </div>

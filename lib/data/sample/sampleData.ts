@@ -1,12 +1,10 @@
-import type { Contact, Job, NextUpItem, Profile, Update } from "../../types";
+import type { Contact, Job, NextUpItem, Update } from "../../types";
 
 /** Made-up data that stands in for the database. Delete this file once pages read real data. */
 
 const SQL = "SQL & Funnel Analytics";
 const PRICING = "B2B Usage Pricing";
 const EVALS = "LLM Eval Frameworks";
-
-export const SAMPLE_PROFILE: Profile = { school: "Rotman", degree: "MBA" };
 
 export const SAMPLE_JOBS: Job[] = [
   {

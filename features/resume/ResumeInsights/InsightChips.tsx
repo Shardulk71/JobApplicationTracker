@@ -1,6 +1,7 @@
 import Chip from "@mui/material/Chip";
 import { RemoveButton } from "@/components/ui/actions/RemoveButton/RemoveButton";
 import type { ResumeInsight } from "@/lib/resume/resumeReading";
+import { joinParts } from "@/lib/utils/text";
 import styles from "./InsightChips.module.css";
 
 type InsightChipsProps = {
@@ -14,11 +15,11 @@ export function InsightChips({ insights, onRemove }: InsightChipsProps) {
     <ul className={styles.insightChips}>
       {insights.map((insight) => (
         <Chip
-          key={`${insight.name} ${insight.proof}`}
+          key={`${insight.name} ${insight.proof} ${insight.organization}`}
           component="li"
           label={
             <span className={styles.name}>
-              {insight.name}
+              {joinParts([insight.name, insight.organization])}
               <RemoveButton name={insight.name} onClick={() => onRemove(insight)} />
             </span>
           }

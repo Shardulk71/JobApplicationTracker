@@ -41,17 +41,18 @@ export async function readResume(text: string, hasConsented: boolean): Promise<R
 }
 
 /** Removes one insight. Removing the last one deletes the record, as if the user had deleted everything. */
-export async function removeResumeInsight(insight: Pick<ResumeInsight, "kind" | "name" | "proof">): Promise<boolean> {
+export async function removeResumeInsight(insight: Pick<ResumeInsight, "kind" | "name" | "proof" | "organization">): Promise<boolean> {
   const user = await requireUser();
-  const { kind, name, proof } = insight ?? {};
-  if (![kind, name, proof].every((value) => typeof value === "string")) return false;
+  const { kind, name, proof, organization = "" } = insight ?? {};
+  if (![kind, name, proof, organization].every((value) => typeof value === "string")) return false;
 
   await queryAsUser(user.id, async (sql) => {
     await sql`
       update app.resume_insights set insights = (
         select coalesce(jsonb_agg(item order by position), '[]')
         from jsonb_array_elements(insights) with ordinality as list(item, position)
-        where not (item->>'kind' = ${kind} and item->>'name' = ${name} and item->>'proof' = ${proof})
+        where not (item->>'kind' = ${kind} and item->>'name' = ${name} and item->>'proof' = ${proof}
+          and coalesce(item->>'organization', '') = ${organization})
       )
       where user_id = ${user.id}`;
     await sql`delete from app.resume_insights where user_id = ${user.id} and insights = '[]'`;

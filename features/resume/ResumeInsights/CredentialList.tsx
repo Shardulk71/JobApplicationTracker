@@ -18,14 +18,14 @@ export function CredentialList({ insights, onRemove }: CredentialListProps) {
         const Icon = isDegree ? SchoolIcon : VerifiedIcon;
         return (
           <li
-            key={`${insight.name} ${insight.proof}`}
+            key={`${insight.name} ${insight.proof} ${insight.organization}`}
             data-tone={isDegree ? "primary" : "tertiary"}
             className={styles.credential}
           >
             <Icon className={styles.icon} />
             <Typography className={styles.name}>
               {insight.name}
-              <span className={styles.type}>· {isDegree ? "Degree" : "Certification"}</span>
+              <span className={styles.type}>· {insight.organization ?? (isDegree ? "Degree" : "Certification")}</span>
             </Typography>
             <RemoveButton name={insight.name} onClick={() => onRemove(insight)} />
           </li>

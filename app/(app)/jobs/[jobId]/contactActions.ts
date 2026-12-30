@@ -2,9 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { countAiUse, LIMIT_MESSAGE } from "@/lib/data/aiUses";
-import { getJob, getProfile } from "@/lib/data/tracker";
+import { getJob, getResumeInsights } from "@/lib/data/tracker";
 import { isJobId } from "@/lib/job/jobRow";
-import { getContactSearch, parseContacts } from "@/lib/contacts/contactSearch";
+import { getBackground, hasBackground } from "@/lib/contacts/background";
+import { getContactSearches, parseContacts, type SearchScope } from "@/lib/contacts/contactSearch";
 import { parseNewContact } from "@/lib/contacts/potentialContact";
 import { requireUser } from "@/lib/server/auth";
 import { queryAsUser } from "@/lib/server/db";
@@ -14,33 +15,49 @@ import { searchExa } from "@/lib/server/exa";
 /** Nothing when it worked, because the page refreshes with the result. */
 type RequestResult = Promise<{ error: string } | undefined>;
 
-const SEARCH_ERROR = "People search is not available right now. Try Google or LinkedIn instead";
+const SEARCH_ERROR = "People search is not available right now. Try LinkedIn instead";
 const JOB_ERROR = "This job could not be found";
 const CONTACT_ERROR = "This person is no longer in the list. Refresh the page";
 
-/** Searches public profiles. Only the words in the search box are sent. Replaces people found before but not saved. */
-export async function findContacts(jobId: string, query: string): RequestResult {
+/**
+ * Searches public profiles. Exa gets the words in the search box and, for "shared", the user's schools and past employers.
+ * A new "shared" search replaces people found before but not saved. "everyone" adds to them.
+ */
+export async function findContacts(jobId: string, query: string, scope: SearchScope): RequestResult {
   const user = await requireUser();
-  const search = getContactSearch(query);
-  if (!search) return { error: "Enter up to 200 characters to search for" };
-  const [job, profile] = await Promise.all([getJob(jobId), getProfile()]);
+  const [job, insights] = await Promise.all([getJob(jobId), getResumeInsights()]);
   if (!job) return { error: JOB_ERROR };
+  const background = getBackground(insights, job);
+  const isShared = scope !== "everyone" && hasBackground(background);
+  const searches = getContactSearches(query, job, background, isShared ? "shared" : "everyone");
+  if (!searches) return { error: "Enter up to 200 characters to search for" };
   // Checked first, so a search that cannot run does not use up the daily limit.
   if (!getExaKey()) return { error: SEARCH_ERROR };
   if (!(await countAiUse(user.id))) return { error: LIMIT_MESSAGE };
 
-  const contacts = parseContacts(await searchExa(search), job, profile);
+  const contacts = parseContacts(await Promise.all(searches.map(searchExa)), job, background, isShared ? "shared" : "everyone");
   if (!contacts) return { error: SEARCH_ERROR };
+  if (contacts.length === 0 && isShared) {
+    return { error: `Nobody from ${job.company} with your schools or past employers was found. Include everyone, or change the words above` };
+  }
   if (contacts.length === 0) {
-    return { error: `Nobody from ${job.company} was found. Try fewer words, or use Google or LinkedIn` };
+    return { error: `Nobody from ${job.company} was found. Try fewer words, or search on LinkedIn` };
   }
 
   await queryAsUser(user.id, async (sql) => {
-    await sql`delete from app.contacts where job_id = ${jobId} and user_id = ${user.id} and not saved`;
+    await sql`
+      delete from app.contacts
+      where job_id = ${jobId} and user_id = ${user.id} and not saved
+        and (${isShared}::boolean or not (matches @> '["school"]' or matches @> '["sharedEmployer"]'))`;
+    // Someone may be here already: with the same link, or typed in without one.
     for (const { name, role, profileUrl, matches } of contacts) {
       await sql`
         insert into app.contacts (job_id, user_id, name, role, profile_url, source, matches)
-        values (${jobId}, ${user.id}, ${name}, ${role}, ${profileUrl}, 'exa', ${sql.json(matches)})
+        select ${jobId}::uuid, ${user.id}::uuid, ${name}::text, ${role}::text, ${profileUrl}::text, 'exa', ${sql.json(matches)}::jsonb
+        where not exists (
+          select 1 from app.contacts
+          where job_id = ${jobId} and user_id = ${user.id} and profile_url is null and lower(name) = lower(${name})
+        )
         on conflict (job_id, profile_url) do nothing`;
     }
   });

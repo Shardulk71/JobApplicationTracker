@@ -1,19 +1,22 @@
 import { getShortCompanyName } from "../job/companyName.ts";
 import { parseJobLink } from "../job/jobLink.ts";
-import type { Job, ContactMatch, Profile } from "../types.ts";
+import type { ContactMatch, Job } from "../types.ts";
 import { foldAccents, joinParts } from "../utils/text.ts";
 import { getWordsPattern } from "../utils/textSearch.ts";
-import { cleanText, tidyProfileUrl, type NewContact } from "./potentialContact.ts";
+import { hasBackground, isSameOrganization, type Background } from "./background.ts";
+import { cleanText, hasSharedPast, tidyProfileUrl, type NewContact } from "./potentialContact.ts";
 
 /**
- * Finds people to talk to about a job. One set of words is used for all three searches.
- * Exa answers inside the app. Google and LinkedIn are links the user opens, because neither lets an app read its results.
+ * Finds people to talk to about a job. Exa answers inside the app.
+ * LinkedIn is a link the user opens, because it does not let an app read its results.
  */
 
 const MAX_QUERY_LENGTH = 200;
 const LEVELS = /^(?:senior|sr\.?|junior|jr\.?|lead|staff|principal|associate|intermediate)\s+(?=\S)/i;
 
 type Target = Pick<Job, "title" | "company" | "location">;
+/** "shared" is people who have a school or past employer in common with the user. */
+export type SearchScope = "shared" | "everyone";
 export type FoundContact = NewContact & { matches: ContactMatch[] };
 
 /** "Senior Product Manager, Billing" becomes "Product Manager". */
@@ -30,43 +33,70 @@ function getCity(location: string) {
 }
 
 /** What the search box starts with. The user can change it. */
-export function getContactQuery(job: Target, { school }: Pick<Profile, "school">) {
+export function getContactQuery(job: Target) {
   const role = joinParts([getBaseRole(job.title), getShortCompanyName(job)], " at ");
-  return joinParts([role, getCity(job.location), school], ", ").slice(0, MAX_QUERY_LENGTH);
-}
-
-/** LinkedIn and Google look for every word, so the ones that only make a sentence are left out. */
-export function getSearchLinks(query: string) {
-  const words = cleanText(query.replace(/,/g, " ").replace(/\s+at\s+/gi, " "));
-  return {
-    google: `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ${words}`)}`,
-    linkedIn: `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(words)}`,
-  };
-}
-
-/** Returns null when the words cannot be searched for. */
-export function getContactSearch(query: unknown) {
-  if (typeof query !== "string") return null;
-  const words = cleanText(query);
-  if (!words || words.length > MAX_QUERY_LENGTH) return null;
-  return { query: words, category: "people", numResults: 10 };
+  return joinParts([role, getCity(job.location)], ", ").slice(0, MAX_QUERY_LENGTH);
 }
 
 /**
- * Keeps people whose profile says they work or worked at the company, with what they have in common with the user.
- * Returns null when the answer is not in the format we expect.
+ * Search sites look for every word, so the ones that only make a sentence are left out.
+ * Any one of the user's schools and past employers is enough, because someone rarely shares them all.
  */
-export function parseContacts(answer: unknown, job: Target, { school }: Pick<Profile, "school">): FoundContact[] | null {
-  const results = (answer as { results?: unknown } | null)?.results;
-  if (!Array.isArray(results)) return null;
+function getKeywords(query: string, { schools, employers }: Background, scope: SearchScope) {
+  const words = cleanText(query.replace(/,/g, " ").replace(/\s+at\s+/gi, " "));
+  const places = scope === "shared" ? [...schools, ...employers].map((place) => `"${place.replace(/"/g, "")}"`) : [];
+  if (places.length === 0) return words;
+  return cleanText(`${words} ${places.length === 1 ? places[0] : `(${places.join(" OR ")})`}`);
+}
+
+export function getLinkedInSearchUrl(query: string, background: Background, scope: SearchScope) {
+  return `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(getKeywords(query, background, scope))}`;
+}
+
+/** Only public profiles, because the words alone mostly find job posts. */
+export function getGoogleSearchUrl(query: string, background: Background, scope: SearchScope) {
+  return `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ${getKeywords(query, background, scope)}`)}`;
+}
+
+/**
+ * What to ask Exa. Returns null when the words cannot be searched for.
+ * Schools and employers are separate searches, because someone rarely has both in common.
+ * Schools are also searched with only the company, because a role and city leave out many people from the same school.
+ */
+export function getContactSearches(query: unknown, job: Pick<Job, "company" | "location">, { schools, employers }: Background, scope: SearchScope) {
+  if (typeof query !== "string") return null;
+  const words = cleanText(query);
+  if (!words || words.length > MAX_QUERY_LENGTH) return null;
+
+  const studied = `studied at ${schools.join(" or ")}`;
+  const shared = [
+    schools.length > 0 && `${words}, ${studied}`,
+    schools.length > 0 && `${getShortCompanyName(job)}, ${studied}`,
+    employers.length > 0 && `${words}, previously worked at ${employers.join(" or ")}`,
+  ].filter((search) => search !== false);
+  // Without a resume there is nothing to have in common, so everyone is searched.
+  const searches = scope === "shared" && shared.length > 0 ? shared : [words];
+  return searches.map((search) => ({ query: search, category: "people", numResults: 10 }));
+}
+
+/**
+ * Puts the answers of several searches in one list, each person once. Keeps people whose profile says they work or
+ * worked at the company and, for "shared", who also have a school or past employer in common with the user.
+ * Returns null when no answer is in the format we expect.
+ */
+export function parseContacts(answers: unknown[], job: Target, background: Background, scope: SearchScope): FoundContact[] | null {
+  const lists = answers.map((answer) => (answer as { results?: unknown } | null)?.results).filter(Array.isArray);
+  if (lists.length === 0) return null;
 
   const isCompany = getMatcher(getShortCompanyName(job));
   const isRole = getMatcher(getBaseRole(job.title));
   const isCity = getMatcher(getCity(job.location));
-  const isSchool = getMatcher(school);
+  const isOneOf = (name: unknown, names: string[]) =>
+    typeof name === "string" && names.some((wanted) => isSameOrganization(name, wanted));
+  const needsSharedPast = scope === "shared" && hasBackground(background);
 
   const contacts = new Map<string, FoundContact>();
-  for (const result of results) {
+  for (const result of lists.flat()) {
     const { url, entities } = asRecord(result);
     const contact = asRecord(asRecord(asList(entities)[0]).properties);
     const link = parseJobLink(url);
@@ -85,9 +115,12 @@ export function parseContacts(answer: unknown, job: Target, { school }: Pick<Pro
 
     const matches: ContactMatch[] = [position.isCurrent ? "company" : "pastCompany"];
     if (isRole(position.title)) matches.push("role");
-    if (asList(contact.educationHistory).some((item) => isSchool(asRecord(asRecord(item).institution).name))) matches.push("school");
+    const schools = asList(contact.educationHistory).map((item) => asRecord(asRecord(item).institution).name);
+    if (schools.some((name) => isOneOf(name, background.schools))) matches.push("school");
+    if (positions.some(({ company }) => isOneOf(company, background.employers))) matches.push("sharedEmployer");
     if (isCity(contact.location)) matches.push("city");
 
+    if (needsSharedPast && !hasSharedPast({ matches })) continue;
     const profileUrl = tidyProfileUrl(link.url);
     contacts.set(profileUrl, { name: cleanText(contact.name), role: role || null, profileUrl, matches });
   }

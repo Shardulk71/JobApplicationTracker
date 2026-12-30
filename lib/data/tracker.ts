@@ -6,13 +6,13 @@ import { sortContacts } from "@/lib/contacts/potentialContact";
 import type { ResumeInsight } from "@/lib/resume/resumeReading";
 import { requireUser } from "@/lib/server/auth";
 import { queryAsUser } from "@/lib/server/db";
-import type { Contact, Job, JobDetails, NextUpItem, PotentialContact, PostTextLine, Profile, Update } from "@/lib/types";
+import type { Contact, Job, JobDetails, NextUpItem, PotentialContact, PostTextLine, Update } from "@/lib/types";
 import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sample/sampleData";
 import { SAMPLE_JOB_DETAILS } from "./sample/sampleJobDetails";
 import { getCopiedJobId, getSampleId } from "./sample/sampleLinks";
 
 /**
- * All pages load data through these functions. Jobs, skills, potential contacts and profiles come from the database.
+ * All pages load data through these functions. Jobs, skills, potential contacts and resume insights come from the database.
  * Coffee chats and updates are not stored yet, so they are sample data for copied sample jobs only.
  */
 
@@ -105,15 +105,6 @@ export async function getPostText(jobId: string): Promise<PostTextLine[] | null>
       select review_text from app.jobs where id = ${jobId} and user_id = ${user.id}`,
   );
   return row?.review_text ?? null;
-}
-
-export async function getProfile(): Promise<Profile> {
-  const user = await requireUser();
-  const [profile] = await queryAsUser(
-    user.id,
-    (sql) => sql<Profile[]>`select school, degree from app.profiles where user_id = ${user.id}`,
-  );
-  return profile ?? { school: null, degree: null };
 }
 
 /** What the AI found in the resume. Null when the user has not agreed to have one read. */
