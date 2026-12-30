@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
 import { ScreenshotCard } from "@/features/home/ScreenshotCard/ScreenshotCard";
 import { PasteJobCard } from "@/features/jobs/PasteJobCard/PasteJobCard";
-import { requireUser } from "@/lib/auth";
 import { getResumeInsights } from "@/lib/data/tracker";
+import { requireUser } from "@/lib/server/auth";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Add Job" };

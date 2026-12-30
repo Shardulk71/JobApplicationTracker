@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Brand } from "@/components/layout/Brand/Brand";
 import { TopBar } from "@/components/layout/TopBar/TopBar";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
 import { AddIcon } from "@/components/ui/icons/icons";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import type { User } from "@/lib/auth";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import type { User } from "@/lib/server/auth";
 import { AccountMenu } from "./AccountMenu";
-import styles from "./AppHeader.module.css";
 import { MainNav, type NavItem } from "./MainNav";
+import styles from "./AppHeader.module.css";
 
 type AppHeaderProps = {
   user: User;

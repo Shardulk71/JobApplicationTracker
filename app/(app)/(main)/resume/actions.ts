@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import type postgres from "postgres";
-import { requireUser } from "@/lib/auth";
+import { askGemini } from "@/lib/ai/gemini";
+import { redactContactDetails } from "@/lib/ai/redact";
 import { countAiUse, LIMIT_MESSAGE } from "@/lib/data/aiUses";
-import { queryAsUser } from "@/lib/db";
-import { askGemini } from "@/lib/gemini";
-import { cleanPastedText } from "@/lib/pastedText";
-import { redactContactDetails } from "@/lib/redact";
-import { getResumeError } from "@/lib/resume";
-import { parseResumeInsights, RESUME_INSTRUCTIONS, RESUME_SCHEMA, type ResumeInsight } from "@/lib/resumeReading";
+import { getResumeError } from "@/lib/resume/resume";
+import { parseResumeInsights, RESUME_INSTRUCTIONS, RESUME_SCHEMA, type ResumeInsight } from "@/lib/resume/resumeReading";
+import { requireUser } from "@/lib/server/auth";
+import { queryAsUser } from "@/lib/server/db";
+import { cleanPastedText } from "@/lib/utils/pastedText";
 
 type ReadResumeResult = { insightCount: number } | { error: string };
 

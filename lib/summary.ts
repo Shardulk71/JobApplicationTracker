@@ -1,6 +1,6 @@
-import { calculateMatch, getSkillsOfKind } from "./match.ts";
-import { toPercent } from "./percent.ts";
+import { calculateMatch, getSkillsOfKind } from "./job/match.ts";
 import type { Contact, Job } from "./types";
+import { toPercent } from "./utils/percent.ts";
 
 /** Counts jobs or contacts in each status, including statuses with none. */
 export function countByStatus<Status extends string>(

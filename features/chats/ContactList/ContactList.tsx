@@ -2,14 +2,14 @@
 
 import Button from "@mui/material/Button";
 import { useState } from "react";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
-import { CardGrid } from "@/components/ui/CardGrid/CardGrid";
-import { EmptyState } from "@/components/ui/EmptyState/EmptyState";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
+import { CardGrid } from "@/components/ui/cards/CardGrid/CardGrid";
+import { EmptyState } from "@/components/ui/feedback/EmptyState/EmptyState";
 import { ForumIcon } from "@/components/ui/icons/icons";
-import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedControl";
+import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
 import { ContactCard, type ContactWithJob } from "@/features/chats/ContactCard/ContactCard";
-import { filterByStatus, type StatusFilter } from "@/lib/filter";
-import { CHAT_STATUS_ORDER, CHAT_STATUSES } from "@/lib/status";
+import { filterByStatus, type StatusFilter } from "@/lib/job/filter";
+import { CHAT_STATUS_ORDER, CHAT_STATUSES } from "@/lib/job/status";
 import { countByStatus } from "@/lib/summary";
 import type { ChatStatus } from "@/lib/types";
 

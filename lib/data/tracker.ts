@@ -1,14 +1,14 @@
 import "server-only";
 import { cache } from "react";
-import { requireUser } from "@/lib/auth";
-import { toNewsItem, type SavedNews } from "@/lib/companyNews";
-import { queryAsUser } from "@/lib/db";
-import { isJobId, toJob, type JobRow } from "@/lib/jobRow";
-import type { ResumeInsight } from "@/lib/resumeReading";
+import { toNewsItem, type SavedNews } from "@/lib/companyPrep/companyNews";
+import { isJobId, toJob, type JobRow } from "@/lib/job/jobRow";
+import type { ResumeInsight } from "@/lib/resume/resumeReading";
+import { requireUser } from "@/lib/server/auth";
+import { queryAsUser } from "@/lib/server/db";
 import type { Contact, Job, JobDetails, NextUpItem, PostTextLine, Profile, Update } from "@/lib/types";
-import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sampleData";
-import { SAMPLE_JOB_DETAILS } from "./sampleJobDetails";
-import { getCopiedJobId, getSampleId } from "./sampleLinks";
+import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./sample/sampleData";
+import { SAMPLE_JOB_DETAILS } from "./sample/sampleJobDetails";
+import { getCopiedJobId, getSampleId } from "./sample/sampleLinks";
 
 /**
  * All pages load data through these functions. Jobs, skills and profiles come from the database.

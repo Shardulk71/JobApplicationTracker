@@ -17,6 +17,10 @@
   max-width: 100%;
 }
 
+.panel[hidden] {
+  display: none;
+}
+
 .panel {
   display: flex;
   flex-direction: column;

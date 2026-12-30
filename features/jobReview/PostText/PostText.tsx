@@ -1,6 +1,6 @@
 import Typography from "@mui/material/Typography";
 import clsx from "clsx";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
 import type { PostTextLine } from "@/lib/types";
 import styles from "./PostText.module.css";
 

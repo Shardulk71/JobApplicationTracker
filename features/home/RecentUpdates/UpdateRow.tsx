@@ -1,13 +1,13 @@
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
 import { BookmarkIcon, MailIcon, WorkIcon } from "@/components/ui/icons/icons";
-import { ListRow } from "@/components/ui/ListRow/ListRow";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
+import { ListRow } from "@/components/ui/labels/ListRow/ListRow";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
+import { CHAT_STATUSES, JOB_STATUSES } from "@/lib/job/status";
 import { getJobPath, getReviewPath } from "@/lib/routes";
-import { CHAT_STATUSES, JOB_STATUSES } from "@/lib/status";
-import { getInitials } from "@/lib/text";
 import type { JobStatus } from "@/lib/types";
+import { getInitials } from "@/lib/utils/text";
 import type { UpdateWithDetails } from "./RecentUpdates";
 
 const JOB_ICONS: Record<JobStatus, typeof MailIcon> = {

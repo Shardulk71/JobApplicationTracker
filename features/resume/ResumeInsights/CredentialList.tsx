@@ -1,7 +1,7 @@
 import Typography from "@mui/material/Typography";
+import { RemoveButton } from "@/components/ui/actions/RemoveButton/RemoveButton";
 import { SchoolIcon, VerifiedIcon } from "@/components/ui/icons/icons";
-import { RemoveButton } from "@/components/ui/RemoveButton/RemoveButton";
-import { getInsightKind, type ResumeInsight } from "@/lib/resumeReading";
+import { getInsightKind, type ResumeInsight } from "@/lib/resume/resumeReading";
 import styles from "./CredentialList.module.css";
 
 type CredentialListProps = {

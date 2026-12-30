@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { AppHeader } from "@/components/layout/AppHeader/AppHeader";
 import { PageContent } from "@/components/layout/PageContent/PageContent";
-import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs, hasSampleData } from "@/lib/data/tracker";
+import { requireUser } from "@/lib/server/auth";
 
 /** The frame for pages in the main menu. Pages with their own top bar go outside this folder. */
 export default async function MainLayout({ children }: { children: ReactNode }) {

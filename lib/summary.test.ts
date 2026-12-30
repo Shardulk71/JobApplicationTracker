@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./data/sampleData.ts";
-import { SAMPLE_JOB_DETAILS } from "./data/sampleJobDetails.ts";
-import { calculateMatch } from "./match.ts";
-import { JOB_STATUS_ORDER } from "./status.ts";
+import { SAMPLE_CONTACTS, SAMPLE_JOBS, SAMPLE_NEXT_UP, SAMPLE_UPDATES } from "./data/sample/sampleData.ts";
+import { SAMPLE_JOB_DETAILS } from "./data/sample/sampleJobDetails.ts";
+import { calculateMatch } from "./job/match.ts";
+import { JOB_STATUS_ORDER } from "./job/status.ts";
 import { countActiveJobs, countByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "./summary.ts";
 
 test("job totals match the Home design", () => {

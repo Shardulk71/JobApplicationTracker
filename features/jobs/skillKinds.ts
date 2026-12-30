@@ -1,4 +1,4 @@
-import type { SkillKind } from "@/lib/match";
+import type { SkillKind } from "@/lib/job/match";
 
 type KindDetails = { label: string; noun: string; question: string };
 

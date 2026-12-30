@@ -7,13 +7,13 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Typography from "@mui/material/Typography";
 import { useId, useState, useTransition, type FormEvent } from "react";
 import { readResume } from "@/app/(app)/(main)/resume/actions";
-import { AiNotice } from "@/components/ui/AiNotice/AiNotice";
-import { useNotice } from "@/components/ui/Notice/NoticeProvider";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { TextInput } from "@/components/ui/TextInput/TextInput";
-import { redactContactDetails, redactResume } from "@/lib/redact";
-import { getResumeError } from "@/lib/resume";
-import { pluralize } from "@/lib/text";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { AiNotice } from "@/components/ui/feedback/AiNotice/AiNotice";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
+import { TextInput } from "@/components/ui/inputs/TextInput/TextInput";
+import { redactContactDetails, redactResume } from "@/lib/ai/redact";
+import { getResumeError } from "@/lib/resume/resume";
+import { pluralize } from "@/lib/utils/text";
 import styles from "./ResumeForm.module.css";
 
 type ResumeFormProps = {

@@ -3,16 +3,16 @@
 import Button from "@mui/material/Button";
 import { useOptimistic, useState, useTransition } from "react";
 import { deleteResumeInsights, removeResumeInsight } from "@/app/(app)/(main)/resume/actions";
-import { ConfirmDialog } from "@/components/ui/ConfirmDialog/ConfirmDialog";
-import { useNotice } from "@/components/ui/Notice/NoticeProvider";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { getInsightKind, type ResumeInsight } from "@/lib/resumeReading";
-import { pluralize } from "@/lib/text";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { ConfirmDialog } from "@/components/ui/feedback/ConfirmDialog/ConfirmDialog";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
+import { getInsightKind, type ResumeInsight } from "@/lib/resume/resumeReading";
+import { pluralize } from "@/lib/utils/text";
 import { CredentialList } from "./CredentialList";
 import { InsightChips } from "./InsightChips";
 import { InsightGroup } from "./InsightGroup";
-import styles from "./ResumeInsights.module.css";
 import { WorkCarousel } from "./WorkCarousel";
+import styles from "./ResumeInsights.module.css";
 
 /** Everything kept from the resume, so the user can see it and remove any of it. */
 export function ResumeInsights({ insights: saved }: { insights: ResumeInsight[] }) {

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { JobReview } from "@/features/jobReview/JobReview/JobReview";
-import { requireUser } from "@/lib/auth";
 import { getJob, getPostText, getResumeInsights } from "@/lib/data/tracker";
 import { getJobPath } from "@/lib/routes";
+import { requireUser } from "@/lib/server/auth";
 
 type ReviewPageProps = { params: Promise<{ jobId: string }> };
 

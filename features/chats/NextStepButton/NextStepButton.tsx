@@ -1,4 +1,4 @@
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
 import { getNextStep } from "@/lib/contacts";
 import type { Contact } from "@/lib/types";
 

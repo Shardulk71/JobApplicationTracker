@@ -6,16 +6,16 @@ import Typography from "@mui/material/Typography";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition, type FormEvent } from "react";
 import { flushSync } from "react-dom";
-import { discardJob, saveReview } from "@/app/(app)/jobs/[jobId]/actions";
+import { discardJob, saveReview } from "@/app/(app)/jobs/[jobId]/review/actions";
 import { PageContent } from "@/components/layout/PageContent/PageContent";
-import { ConfirmDialog } from "@/components/ui/ConfirmDialog/ConfirmDialog";
-import { useNotice } from "@/components/ui/Notice/NoticeProvider";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { TextInput } from "@/components/ui/TextInput/TextInput";
-import { DetailSection } from "@/features/jobDetails/DetailSection/DetailSection";
+import { ConfirmDialog } from "@/components/ui/feedback/ConfirmDialog/ConfirmDialog";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
+import { TextInput } from "@/components/ui/inputs/TextInput/TextInput";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
 import { JobTopBar } from "@/features/jobDetails/JobTopBar/JobTopBar";
+import { DetailSection } from "@/features/jobDetails/shared/DetailSection/DetailSection";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
-import { countUnanswered } from "@/lib/match";
+import { countUnanswered } from "@/lib/job/match";
 import {
   getFieldsToCheck,
   getReviewDetails,
@@ -23,10 +23,10 @@ import {
   type ReviewDetails,
   type ReviewField,
   type ReviewSkill,
-} from "@/lib/review";
-import { JOB_STATUSES } from "@/lib/status";
-import { joinParts } from "@/lib/text";
+} from "@/lib/job/review";
+import { JOB_STATUSES } from "@/lib/job/status";
 import type { Job, PostTextLine } from "@/lib/types";
+import { joinParts } from "@/lib/utils/text";
 import { PostText } from "../PostText/PostText";
 import { SkillReview } from "../SkillReview/SkillReview";
 import styles from "./JobReview.module.css";

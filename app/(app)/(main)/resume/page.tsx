@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
 import { ResumeForm } from "@/features/resume/ResumeForm/ResumeForm";
 import { ResumeInsights } from "@/features/resume/ResumeInsights/ResumeInsights";
-import { requireUser } from "@/lib/auth";
 import { getResumeInsights } from "@/lib/data/tracker";
+import { requireUser } from "@/lib/server/auth";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "My Resume" };

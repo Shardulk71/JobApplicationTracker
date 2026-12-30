@@ -1,6 +1,6 @@
 import Typography from "@mui/material/Typography";
 import clsx from "clsx";
-import { CHAT_STATUSES } from "@/lib/status";
+import { CHAT_STATUSES } from "@/lib/job/status";
 import type { Contact } from "@/lib/types";
 import styles from "./ContactMessage.module.css";
 

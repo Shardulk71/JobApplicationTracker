@@ -1,9 +1,9 @@
 import Typography from "@mui/material/Typography";
-import { ProgressBar } from "@/components/ui/ProgressBar/ProgressBar";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { toPercent } from "@/lib/percent";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { ProgressBar } from "@/components/ui/charts/ProgressBar/ProgressBar";
 import type { SkillGap } from "@/lib/summary";
-import { pluralize } from "@/lib/text";
+import { toPercent } from "@/lib/utils/percent";
+import { pluralize } from "@/lib/utils/text";
 import type { Tone } from "@/theme/tone";
 import styles from "./SkillGapsCard.module.css";
 

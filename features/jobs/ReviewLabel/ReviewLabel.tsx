@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { FlagIcon } from "@/components/ui/icons/icons";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
 import styles from "./ReviewLabel.module.css";
 
 /** Marks a job whose details the user has not confirmed. Filled, unlike a status, because the user has to act on it. */

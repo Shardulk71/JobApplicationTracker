@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getSignInErrorPath } from "@/app/sign-in/errors";
-import { getSiteUrl } from "@/lib/env";
-import { createClient } from "@/lib/supabase/server";
+import { getSiteUrl } from "@/lib/server/env";
+import { createClient } from "@/lib/server/supabase";
 
 /** Google sends people back here, through Supabase, after they choose an account. */
 export async function GET(request: NextRequest) {

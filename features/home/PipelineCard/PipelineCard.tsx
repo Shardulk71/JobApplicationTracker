@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { FlipCard } from "@/components/ui/FlipCard/FlipCard";
-import { Metric } from "@/components/ui/Metric/Metric";
-import { formatPercent } from "@/lib/percent";
+import { FlipCard } from "@/components/ui/cards/FlipCard/FlipCard";
+import { Metric } from "@/components/ui/charts/Metric/Metric";
 import type { ChatSummary } from "@/lib/summary";
 import type { JobStatus } from "@/lib/types";
+import { formatPercent } from "@/lib/utils/percent";
 import { ChatFunnel } from "./ChatFunnel";
 import { JobPipeline } from "./JobPipeline";
 import styles from "./PipelineCard.module.css";

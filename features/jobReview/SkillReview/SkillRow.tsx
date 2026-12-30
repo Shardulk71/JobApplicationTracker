@@ -3,10 +3,10 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { EditIcon } from "@/components/ui/icons/icons";
-import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedControl";
+import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
 import { getSkillResult, RESULT_OPTIONS } from "@/features/jobs/skillResults";
-import type { SkillResult } from "@/lib/match";
-import { getResumeProof, type ReviewSkill } from "@/lib/review";
+import type { SkillResult } from "@/lib/job/match";
+import { getResumeProof, type ReviewSkill } from "@/lib/job/review";
 import styles from "./SkillRow.module.css";
 
 type SkillRowProps = {

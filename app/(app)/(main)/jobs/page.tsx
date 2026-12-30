@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JobList } from "@/features/jobs/JobList/JobList";
-import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs } from "@/lib/data/tracker";
+import { requireUser } from "@/lib/server/auth";
 import { getChatSummary } from "@/lib/summary";
 
 export const metadata: Metadata = { title: "My Jobs" };

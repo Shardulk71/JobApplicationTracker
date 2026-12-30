@@ -3,16 +3,16 @@
 import Card from "@mui/material/Card";
 import Divider from "@mui/material/Divider";
 import { useId, useState } from "react";
-import { ExternalLink } from "@/components/ui/ExternalLink/ExternalLink";
+import { ExternalLink } from "@/components/ui/actions/ExternalLink/ExternalLink";
 import { BuildingIcon, DashboardIcon, DocumentIcon } from "@/components/ui/icons/icons";
-import { getPanelProps, getTabId, TabBar } from "@/components/ui/TabBar/TabBar";
+import { getPanelProps, getTabId, TabBar } from "@/components/ui/inputs/TabBar/TabBar";
 import type { Contact, Job, JobDetails } from "@/lib/types";
-import { CompanyNews } from "../CompanyNews/CompanyNews";
-import { CompanySummary } from "../CompanySummary/CompanySummary";
-import { FullJobPost } from "../FullJobPost/FullJobPost";
-import { RoleSummary } from "../RoleSummary/RoleSummary";
-import { SkillMatch } from "../SkillMatch/SkillMatch";
-import { WhyAnswer } from "../WhyAnswer/WhyAnswer";
+import { CompanyNews } from "../companyTab/CompanyNews/CompanyNews";
+import { CompanySummary } from "../companyTab/CompanySummary/CompanySummary";
+import { WhyAnswer } from "../companyTab/WhyAnswer/WhyAnswer";
+import { RoleSummary } from "../overviewTab/RoleSummary/RoleSummary";
+import { SkillMatch } from "../overviewTab/SkillMatch/SkillMatch";
+import { FullJobPost } from "../postTab/FullJobPost/FullJobPost";
 import styles from "./JobOverview.module.css";
 
 type JobTab = "overview" | "post" | "company";
@@ -50,39 +50,30 @@ export function JobOverview({ job, details, contacts, hasResume }: JobOverviewPr
         <TabBar id={id} label="Job details" tabs={TABS} value={tab} onChange={setTab} className={styles.tabs} />
         {details.sourceUrl && <ExternalLink href={details.sourceUrl} label="Original link" />}
       </div>
-      <div {...getPanelProps(id, tab)} className={styles.panel}>
-        {tab === "overview" && (
-          <>
-            <RoleSummary
-              jobId={job.id}
-              summary={details.summary}
-              responsibilities={details.responsibilities}
-              onReadPost={hasPost ? readPost : undefined}
-            />
-            <Divider />
-            <SkillMatch job={job} />
-          </>
-        )}
-        {tab === "post" && <FullJobPost job={job} text={details.fullDescription} />}
-        {tab === "company" && (
-          <>
-            <CompanySummary
-              jobId={job.id}
-              company={job.company}
-              summary={details.companySummary}
-              hasPost={hasPost}
-            />
-            <Divider />
-            <CompanyNews job={job} news={details.news} />
-            <WhyAnswer
-              jobId={job.id}
-              answer={details.whyAnswer}
-              hasPost={hasPost}
-              hasResume={hasResume}
-              upcomingChatNames={contacts.filter((contact) => contact.status === "agreed").map((contact) => contact.name)}
-            />
-          </>
-        )}
+      <div {...getPanelProps(id, "overview", tab)} className={styles.panel}>
+        <RoleSummary
+          jobId={job.id}
+          summary={details.summary}
+          responsibilities={details.responsibilities}
+          onReadPost={hasPost ? readPost : undefined}
+        />
+        <Divider />
+        <SkillMatch job={job} />
+      </div>
+      <div {...getPanelProps(id, "post", tab)} className={styles.panel}>
+        <FullJobPost job={job} text={details.fullDescription} />
+      </div>
+      <div {...getPanelProps(id, "company", tab)} className={styles.panel}>
+        <CompanySummary jobId={job.id} company={job.company} summary={details.companySummary} hasPost={hasPost} />
+        <Divider />
+        <CompanyNews job={job} news={details.news} />
+        <WhyAnswer
+          jobId={job.id}
+          answer={details.whyAnswer}
+          hasPost={hasPost}
+          hasResume={hasResume}
+          upcomingChatNames={contacts.filter((contact) => contact.status === "agreed").map((contact) => contact.name)}
+        />
       </div>
     </Card>
   );

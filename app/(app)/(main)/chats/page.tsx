@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
 import { ContactList } from "@/features/chats/ContactList/ContactList";
 import { ReplyRate } from "@/features/chats/ReplyRate/ReplyRate";
-import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs } from "@/lib/data/tracker";
+import { requireUser } from "@/lib/server/auth";
 import { getChatSummary } from "@/lib/summary";
 
 export const metadata: Metadata = { title: "Coffee Chats" };

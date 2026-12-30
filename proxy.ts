@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getAuthCookieOptions, getSupabaseEnv } from "@/lib/env";
+import { getAuthCookieOptions, getSupabaseEnv } from "@/lib/server/env";
 
 const PUBLIC_PATHS = ["/sign-in", "/auth/callback"];
 

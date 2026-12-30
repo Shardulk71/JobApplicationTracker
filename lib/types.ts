@@ -1,4 +1,4 @@
-import type { Skill } from "./match";
+import type { Skill } from "./job/match";
 
 export type JobStatus = "saved" | "applied" | "screening" | "interviewing" | "offer" | "rejected";
 

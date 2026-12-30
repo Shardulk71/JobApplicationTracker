@@ -1,5 +1,5 @@
 import "server-only";
-import { queryAsUser } from "@/lib/db";
+import { queryAsUser } from "@/lib/server/db";
 
 /** The free AI and search allowance is shared by everyone, so each person gets a part of it. */
 const DAILY_LIMIT = 20;

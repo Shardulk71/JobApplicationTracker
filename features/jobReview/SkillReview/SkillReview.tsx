@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MatchRing } from "@/components/ui/MatchRing/MatchRing";
-import { DetailSection } from "@/features/jobDetails/DetailSection/DetailSection";
+import { MatchRing } from "@/components/ui/charts/MatchRing/MatchRing";
+import { DetailSection } from "@/features/jobDetails/shared/DetailSection/DetailSection";
 import {
   calculateMatchSoFar,
   countUnanswered,
@@ -11,9 +11,9 @@ import {
   SKILL_KINDS,
   type Skill,
   type SkillKind,
-} from "@/lib/match";
-import { markRestYes, type ReviewSkill } from "@/lib/review";
-import { pluralize } from "@/lib/text";
+} from "@/lib/job/match";
+import { markRestYes, type ReviewSkill } from "@/lib/job/review";
+import { pluralize } from "@/lib/utils/text";
 import { SkillDialog } from "./SkillDialog";
 import { SkillGroup } from "./SkillGroup";
 import styles from "./SkillReview.module.css";

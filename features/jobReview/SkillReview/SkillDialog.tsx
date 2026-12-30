@@ -4,12 +4,12 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import Typography from "@mui/material/Typography";
 import { useId, useState, type FormEvent } from "react";
-import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedControl";
-import { TextInput } from "@/components/ui/TextInput/TextInput";
+import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
+import { TextInput } from "@/components/ui/inputs/TextInput/TextInput";
 import { KIND_DETAILS } from "@/features/jobs/skillKinds";
 import { RESULT_OPTIONS } from "@/features/jobs/skillResults";
-import type { Skill, SkillKind, SkillResult } from "@/lib/match";
-import { hasSkillNamed } from "@/lib/review";
+import type { Skill, SkillKind, SkillResult } from "@/lib/job/match";
+import { hasSkillNamed } from "@/lib/job/review";
 import styles from "./SkillDialog.module.css";
 
 const IMPORTANCE_OPTIONS: { value: "must" | "nice"; label: string }[] = [

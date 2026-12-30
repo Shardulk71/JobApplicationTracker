@@ -1,13 +1,13 @@
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { StackedBar } from "@/components/ui/charts/StackedBar/StackedBar";
 import { ForumIcon } from "@/components/ui/icons/icons";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { StackedBar } from "@/components/ui/StackedBar/StackedBar";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/job/status";
 import type { ChatSummary } from "@/lib/summary";
-import { pluralize } from "@/lib/text";
 import type { JobStatus } from "@/lib/types";
+import { pluralize } from "@/lib/utils/text";
 import { FlipFooter } from "./FlipFooter";
 import styles from "./JobPipeline.module.css";
 

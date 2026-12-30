@@ -1,7 +1,7 @@
 "use client";
 
-import { ImageDropzone } from "@/components/ui/ImageDropzone/ImageDropzone";
-import { useNotice } from "@/components/ui/Notice/NoticeProvider";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
+import { ImageDropzone } from "@/components/ui/inputs/ImageDropzone/ImageDropzone";
 
 /** Not working yet; pasting text comes first. Screenshots must never be stored. When parsing is added, send the image to the server and discard it. */
 export function ScreenshotCard() {

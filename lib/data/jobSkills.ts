@@ -1,6 +1,6 @@
 import "server-only";
 import type postgres from "postgres";
-import type { Skill } from "@/lib/match";
+import type { Skill } from "@/lib/job/match";
 
 /** Call it in the same transaction as the change to the job, so a job is never saved without its skills. */
 export async function insertJobSkills(sql: postgres.TransactionSql, userId: string, jobId: string, skills: Skill[]) {

@@ -6,11 +6,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { addJob } from "@/app/(app)/(main)/jobs/new/actions";
-import { AiNotice } from "@/components/ui/AiNotice/AiNotice";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { TextInput } from "@/components/ui/TextInput/TextInput";
-import { parseJobLink } from "@/lib/jobLink";
-import { getPostError } from "@/lib/jobPost";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { AiNotice } from "@/components/ui/feedback/AiNotice/AiNotice";
+import { TextInput } from "@/components/ui/inputs/TextInput/TextInput";
+import { parseJobLink } from "@/lib/job/jobLink";
+import { getPostError } from "@/lib/jobPost/jobPost";
 import { getReviewPath } from "@/lib/routes";
 import styles from "./PasteJobCard.module.css";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getTimeGreeting } from "@/lib/text";
+import { getTimeGreeting } from "@/lib/utils/text";
 
 const subscribe = () => () => {};
 

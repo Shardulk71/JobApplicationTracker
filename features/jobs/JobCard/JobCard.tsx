@@ -1,5 +1,5 @@
 import Typography from "@mui/material/Typography";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
 import {
   AddIcon,
   BookmarkIcon,
@@ -11,16 +11,16 @@ import {
   MailIcon,
   MailReadIcon,
 } from "@/components/ui/icons/icons";
-import { MatchRing } from "@/components/ui/MatchRing/MatchRing";
-import { RecordCard } from "@/components/ui/RecordCard/RecordCard";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
+import { RecordCard } from "@/components/ui/cards/RecordCard/RecordCard";
+import { MatchRing } from "@/components/ui/charts/MatchRing/MatchRing";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
-import { calculateMatch } from "@/lib/match";
+import { calculateMatch } from "@/lib/job/match";
+import { JOB_STATUSES } from "@/lib/job/status";
 import { getJobPath, getReviewPath } from "@/lib/routes";
-import { JOB_STATUSES } from "@/lib/status";
-import { joinParts } from "@/lib/text";
 import type { Job, JobNewsType } from "@/lib/types";
+import { joinParts } from "@/lib/utils/text";
 import styles from "./JobCard.module.css";
 
 const NEWS_ICONS: Record<JobNewsType, typeof MailIcon> = {

@@ -1,5 +1,5 @@
 import { CheckIcon, CloseIcon, HalfIcon, HelpIcon } from "@/components/ui/icons/icons";
-import { SKILL_RESULTS, type SkillResult } from "@/lib/match";
+import { SKILL_RESULTS, type SkillResult } from "@/lib/job/match";
 import type { Tone } from "@/theme/tone";
 
 type SkillResultDetails = {

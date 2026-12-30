@@ -4,7 +4,7 @@
 import Chip from "@mui/material/Chip";
 import clsx from "clsx";
 import { getSkillResult } from "@/features/jobs/skillResults";
-import type { Skill } from "@/lib/match";
+import type { Skill } from "@/lib/job/match";
 import styles from "./SkillTag.module.css";
 
 type SkillTagProps = {

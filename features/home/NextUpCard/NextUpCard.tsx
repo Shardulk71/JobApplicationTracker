@@ -1,9 +1,9 @@
 import Typography from "@mui/material/Typography";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
 import { BoltIcon } from "@/components/ui/icons/icons";
-import { ListRow } from "@/components/ui/ListRow/ListRow";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { StatusDot } from "@/components/ui/StatusDot/StatusDot";
+import { ListRow } from "@/components/ui/labels/ListRow/ListRow";
+import { StatusDot } from "@/components/ui/labels/StatusDot/StatusDot";
 import type { NextUpItem } from "@/lib/types";
 import type { Tone } from "@/theme/tone";
 import styles from "./NextUpCard.module.css";

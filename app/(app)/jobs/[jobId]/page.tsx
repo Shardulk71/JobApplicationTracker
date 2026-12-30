@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import { PageContent } from "@/components/layout/PageContent/PageContent";
 import { JobHeader } from "@/features/jobDetails/JobHeader/JobHeader";
 import { JobOverview } from "@/features/jobDetails/JobOverview/JobOverview";
-import { LeadFinder } from "@/features/jobDetails/LeadFinder/LeadFinder";
-import { OutreachCard } from "@/features/jobDetails/OutreachCard/OutreachCard";
-import { requireUser } from "@/lib/auth";
+import { LeadFinder } from "@/features/jobDetails/sidebar/LeadFinder/LeadFinder";
+import { OutreachCard } from "@/features/jobDetails/sidebar/OutreachCard/OutreachCard";
 import { getJob, getJobContacts, getJobDetails, getProfile, getResumeInsights, hasSampleData } from "@/lib/data/tracker";
-import { getLeadSearch } from "@/lib/leadSearch";
+import { getLeadSearch } from "@/lib/job/leadSearch";
+import { requireUser } from "@/lib/server/auth";
 import styles from "./page.module.css";
 
 type JobPageProps = { params: Promise<{ jobId: string }> };

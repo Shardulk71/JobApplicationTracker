@@ -40,7 +40,7 @@ Create an API key in [Google AI Studio](https://aistudio.google.com) and add it 
 | `components/layout/` | Header, page width and headings |
 | `features/` | Parts that belong to one area, such as Home or sign-in |
 | `theme/` | Colors, fonts, spacing and MUI settings |
-| `lib/` | Logic with no UI, such as the match formula, plus sample data |
+| `lib/` | Logic with no UI, in folders by topic, such as `job` and `ai`, plus sample data |
 | `supabase/migrations/` | SQL files that create the database tables and privacy rules |
 | `supabase/scripts/` | SQL to run by hand: the privacy test and sample jobs |
 | `design/` | Design system and reference screens |

@@ -2,11 +2,11 @@ import Card from "@mui/material/Card";
 import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
 import clsx from "clsx";
-import { MatchRing } from "@/components/ui/MatchRing/MatchRing";
+import { MatchRing } from "@/components/ui/charts/MatchRing/MatchRing";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
 import { CompactSkillTag } from "@/features/jobs/SkillTag/SkillTag";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
-import { getInitials } from "@/lib/text";
+import { getInitials } from "@/lib/utils/text";
 import { EXAMPLE_JOB } from "./exampleJob";
 import styles from "./ExampleJobCard.module.css";
 

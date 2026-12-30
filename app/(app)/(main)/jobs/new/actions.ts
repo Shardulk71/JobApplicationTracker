@@ -2,19 +2,19 @@
 
 import { revalidatePath } from "next/cache";
 import type postgres from "postgres";
-import { requireUser } from "@/lib/auth";
+import { askGemini } from "@/lib/ai/gemini";
 import { countAiUse, LIMIT_MESSAGE } from "@/lib/data/aiUses";
 import { insertJobSkills } from "@/lib/data/jobSkills";
 import { getResumeInsights } from "@/lib/data/tracker";
-import { queryAsUser } from "@/lib/db";
-import { askGemini } from "@/lib/gemini";
-import { parseJobLink } from "@/lib/jobLink";
-import { getPostError } from "@/lib/jobPost";
-import { getReadingInput, parseReading, READING_INSTRUCTIONS, READING_SCHEMA } from "@/lib/jobReading";
-import { cleanPastedText } from "@/lib/pastedText";
-import { applyLayout, getNumberedPost } from "@/lib/postLayout";
-import { getPostLines } from "@/lib/postLines";
-import { joinParts } from "@/lib/text";
+import { parseJobLink } from "@/lib/job/jobLink";
+import { getPostError } from "@/lib/jobPost/jobPost";
+import { getReadingInput, parseReading, READING_INSTRUCTIONS, READING_SCHEMA } from "@/lib/jobPost/jobReading";
+import { applyLayout, getNumberedPost } from "@/lib/jobPost/postLayout";
+import { getPostLines } from "@/lib/jobPost/postLines";
+import { requireUser } from "@/lib/server/auth";
+import { queryAsUser } from "@/lib/server/db";
+import { cleanPastedText } from "@/lib/utils/pastedText";
+import { joinParts } from "@/lib/utils/text";
 
 type AddJobResult = { jobId: string } | { error: string };
 

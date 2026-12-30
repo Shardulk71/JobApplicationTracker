@@ -7,8 +7,8 @@ import Typography from "@mui/material/Typography";
 import Link from "next/link";
 import { useState } from "react";
 import { signOut } from "@/app/auth/actions";
-import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
-import { getInitials } from "@/lib/text";
+import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
+import { getInitials } from "@/lib/utils/text";
 import styles from "./AccountMenu.module.css";
 
 type AccountMenuProps = {

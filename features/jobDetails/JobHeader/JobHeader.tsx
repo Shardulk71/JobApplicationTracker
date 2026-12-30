@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { changeJobStatus } from "@/app/(app)/jobs/[jobId]/actions";
-import { useNotice } from "@/components/ui/Notice/NoticeProvider";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
+import { useNotice } from "@/components/ui/feedback/Notice/NoticeProvider";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
-import { JOB_STATUSES } from "@/lib/status";
-import { joinParts } from "@/lib/text";
+import { JOB_STATUSES } from "@/lib/job/status";
 import type { Job, JobStatus } from "@/lib/types";
+import { joinParts } from "@/lib/utils/text";
 import { JobTopBar } from "../JobTopBar/JobTopBar";
 import { StatusMenu } from "./StatusMenu";
 

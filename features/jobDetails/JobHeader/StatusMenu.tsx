@@ -5,8 +5,8 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { useId, useState } from "react";
 import { ChevronDownIcon } from "@/components/ui/icons/icons";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/job/status";
 import type { JobStatus } from "@/lib/types";
 import styles from "./StatusMenu.module.css";
 

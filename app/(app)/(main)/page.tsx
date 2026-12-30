@@ -6,11 +6,11 @@ import { PipelineCard } from "@/features/home/PipelineCard/PipelineCard";
 import { RecentUpdates } from "@/features/home/RecentUpdates/RecentUpdates";
 import { SkillGapsCard } from "@/features/home/SkillGapsCard/SkillGapsCard";
 import { PasteJobCard } from "@/features/jobs/PasteJobCard/PasteJobCard";
-import { requireUser } from "@/lib/auth";
 import { getContacts, getJobs, getNextUp, getResumeInsights, getUpdates } from "@/lib/data/tracker";
-import { CHAT_STATUSES, JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
+import { CHAT_STATUSES, JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/job/status";
+import { requireUser } from "@/lib/server/auth";
 import { countActiveJobs, countByStatus, getAverageMatch, getChatSummary, getTopSkillGaps } from "@/lib/summary";
-import { getFirstName, pluralize } from "@/lib/text";
+import { getFirstName, pluralize } from "@/lib/utils/text";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Home" };

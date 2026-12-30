@@ -1,13 +1,13 @@
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
-import { ProgressBar } from "@/components/ui/ProgressBar/ProgressBar";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { CHAT_STATUSES } from "@/lib/status";
-import { toPercent } from "@/lib/percent";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { ProgressBar } from "@/components/ui/charts/ProgressBar/ProgressBar";
+import { CHAT_STATUSES } from "@/lib/job/status";
 import type { ChatSummary } from "@/lib/summary";
+import { toPercent } from "@/lib/utils/percent";
 import type { Tone } from "@/theme/tone";
-import styles from "./ChatFunnel.module.css";
 import { FlipFooter } from "./FlipFooter";
+import styles from "./ChatFunnel.module.css";
 
 type ChatFunnelProps = {
   chats: ChatSummary;

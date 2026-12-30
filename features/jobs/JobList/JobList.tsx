@@ -3,15 +3,15 @@
 import Button from "@mui/material/Button";
 import { useState } from "react";
 import { PageHeading } from "@/components/layout/PageHeading/PageHeading";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
-import { CardGrid } from "@/components/ui/CardGrid/CardGrid";
-import { EmptyState } from "@/components/ui/EmptyState/EmptyState";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
+import { CardGrid } from "@/components/ui/cards/CardGrid/CardGrid";
+import { EmptyState } from "@/components/ui/feedback/EmptyState/EmptyState";
 import { AddIcon, SearchIcon } from "@/components/ui/icons/icons";
-import { SearchField } from "@/components/ui/SearchField/SearchField";
-import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedControl";
+import { SearchField } from "@/components/ui/inputs/SearchField/SearchField";
+import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
 import { JobCard, type JobWithOutreach } from "@/features/jobs/JobCard/JobCard";
-import { filterByStatus, searchJobs, type StatusFilter } from "@/lib/filter";
-import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/status";
+import { filterByStatus, searchJobs, type StatusFilter } from "@/lib/job/filter";
+import { JOB_STATUS_ORDER, JOB_STATUSES } from "@/lib/job/status";
 import { countByStatus } from "@/lib/summary";
 import type { JobStatus } from "@/lib/types";
 

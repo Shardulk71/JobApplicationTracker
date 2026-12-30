@@ -1,6 +1,6 @@
 import Chip from "@mui/material/Chip";
-import { RemoveButton } from "@/components/ui/RemoveButton/RemoveButton";
-import type { ResumeInsight } from "@/lib/resumeReading";
+import { RemoveButton } from "@/components/ui/actions/RemoveButton/RemoveButton";
+import type { ResumeInsight } from "@/lib/resume/resumeReading";
 import styles from "./InsightChips.module.css";
 
 type InsightChipsProps = {

@@ -1,8 +1,8 @@
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
-import { Carousel } from "@/components/ui/Carousel/Carousel";
-import { RemoveButton } from "@/components/ui/RemoveButton/RemoveButton";
-import type { ResumeInsight } from "@/lib/resumeReading";
+import { RemoveButton } from "@/components/ui/actions/RemoveButton/RemoveButton";
+import { Carousel } from "@/components/ui/cards/Carousel/Carousel";
+import type { ResumeInsight } from "@/lib/resume/resumeReading";
 import styles from "./WorkCarousel.module.css";
 
 type WorkCarouselProps = {

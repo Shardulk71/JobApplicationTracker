@@ -2,8 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { getSignInErrorPath } from "@/app/sign-in/errors";
-import { getSiteUrl } from "@/lib/env";
-import { createClient } from "@/lib/supabase/server";
+import { getSiteUrl } from "@/lib/server/env";
+import { createClient } from "@/lib/server/supabase";
 
 export async function signInWithGoogle() {
   const supabase = await createClient();

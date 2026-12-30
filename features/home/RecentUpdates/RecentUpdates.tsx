@@ -2,11 +2,11 @@
 
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
-import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedControl";
+import { SectionCard } from "@/components/ui/cards/SectionCard/SectionCard";
+import { SegmentedControl } from "@/components/ui/inputs/SegmentedControl/SegmentedControl";
 import type { Contact, Job, Update } from "@/lib/types";
-import styles from "./RecentUpdates.module.css";
 import { UpdateRow } from "./UpdateRow";
+import styles from "./RecentUpdates.module.css";
 
 /** An update together with the job, and the contact if it is about a coffee chat. */
 export type UpdateWithDetails = Update & { job: Job; contact?: Contact };

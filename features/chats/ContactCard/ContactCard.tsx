@@ -1,15 +1,15 @@
 import Typography from "@mui/material/Typography";
-import { ActionButton } from "@/components/ui/ActionButton/ActionButton";
+import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
+import { RecordCard } from "@/components/ui/cards/RecordCard/RecordCard";
 import { LinkIcon } from "@/components/ui/icons/icons";
-import { RecordCard } from "@/components/ui/RecordCard/RecordCard";
-import { StatusLabel } from "@/components/ui/StatusLabel/StatusLabel";
-import { ToneAvatar } from "@/components/ui/ToneAvatar/ToneAvatar";
+import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
+import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
 import { ContactMessage } from "@/features/chats/ContactMessage/ContactMessage";
 import { NextStepButton } from "@/features/chats/NextStepButton/NextStepButton";
+import { CHAT_STATUSES } from "@/lib/job/status";
 import { getJobPath } from "@/lib/routes";
-import { CHAT_STATUSES } from "@/lib/status";
-import { getInitials } from "@/lib/text";
 import type { Contact, Job } from "@/lib/types";
+import { getInitials } from "@/lib/utils/text";
 import styles from "./ContactCard.module.css";
 
 export type ContactWithJob = Contact & { job: Job };

@@ -1,10 +1,10 @@
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { KIND_DETAILS } from "@/features/jobs/skillKinds";
-import { countUnanswered, type SkillKind, type SkillResult } from "@/lib/match";
-import type { ReviewSkill } from "@/lib/review";
-import styles from "./SkillGroup.module.css";
+import { countUnanswered, type SkillKind, type SkillResult } from "@/lib/job/match";
+import type { ReviewSkill } from "@/lib/job/review";
 import { SkillRow } from "./SkillRow";
+import styles from "./SkillGroup.module.css";
 
 /** Responsibilities are long, so only the first few show until the user asks for the rest. */
 const SHORT_LIST_LENGTH = 3;
