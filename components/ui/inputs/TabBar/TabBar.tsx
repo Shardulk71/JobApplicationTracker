@@ -5,6 +5,7 @@ import Tabs from "@mui/material/Tabs";
 import type { SvgIconProps } from "@mui/material/SvgIcon";
 import clsx from "clsx";
 import type { ComponentType } from "react";
+import chipStyles from "../glossyChip.module.css";
 import styles from "./TabBar.module.css";
 
 type TabBarProps<Value extends string> = {
@@ -18,7 +19,7 @@ type TabBarProps<Value extends string> = {
   className?: string;
 };
 
-export function getTabId(id: string, value: string) {
+function getTabId(id: string, value: string) {
   return `${id}-${value}-tab`;
 }
 
@@ -36,7 +37,9 @@ export function TabBar<Value extends string>({ label, tabs, value, onChange, id,
       onChange={(_, next: Value) => onChange(next)}
       variant="scrollable"
       scrollButtons={false}
-      classes={{ indicator: styles.indicator }}
+      data-tone="primary"
+      // MUI slides the indicator between tabs, so it is drawn as the selected chip.
+      classes={{ list: styles.list, indicator: clsx(styles.indicator, chipStyles.glossyChip) }}
       className={clsx(styles.tabBar, className)}
     >
       {tabs.map(({ value: tabValue, label: tabLabel, Icon }) => (

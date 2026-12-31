@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { toNewsItem, type SavedNews } from "@/lib/companyPrep/companyNews";
 import { isJobId, toJob, type JobRow } from "@/lib/job/jobRow";
+import { toContact, type CoffeeChatRow } from "@/lib/contacts/coffeeChat";
 import { sortContacts } from "@/lib/contacts/potentialContact";
 import type { ResumeInsight } from "@/lib/resume/resumeReading";
 import { requireUser } from "@/lib/server/auth";
@@ -12,8 +13,8 @@ import { SAMPLE_JOB_DETAILS } from "./sample/sampleJobDetails";
 import { getCopiedJobId, getSampleId } from "./sample/sampleLinks";
 
 /**
- * All pages load data through these functions. Jobs, skills, potential contacts and resume insights come from the database.
- * Coffee chats and updates are not stored yet, so they are sample data for copied sample jobs only.
+ * All pages load data through these functions. Jobs, skills, contacts and resume insights come from the database.
+ * Updates are not stored yet. Those, and some made-up coffee chats, are shown for copied sample jobs only.
  */
 
 /** Cached for one request, because the page frame and the page both need the jobs. */
@@ -117,9 +118,24 @@ export const getResumeInsights = cache(async (): Promise<ResumeInsight[] | null>
   return row?.insights ?? null;
 });
 
-export async function getContacts(): Promise<Contact[]> {
-  return linkToCopiedJobs(SAMPLE_CONTACTS, await getJobs());
-}
+/** Everyone the user messaged, the latest first. Cached for one request, because the page frame counts them too. */
+export const getContacts = cache(async (): Promise<Contact[]> => {
+  const user = await requireUser();
+  const [rows, jobs] = await Promise.all([
+    queryAsUser(
+      user.id,
+      (sql) => sql<CoffeeChatRow[]>`
+        select contact.id, contact.name, contact.role, job.company, contact.job_id, contact.status, contact.matches,
+          contact.profile_url, coalesce(contact.reached_out_at, contact.created_at) as reached_out_at
+        from app.contacts contact
+        join app.jobs job on job.id = contact.job_id
+        where contact.user_id = ${user.id} and contact.status is not null
+        order by reached_out_at desc, contact.id`,
+    ),
+    getJobs(),
+  ]);
+  return [...rows.map((row) => toContact(row)), ...linkToCopiedJobs(SAMPLE_CONTACTS, jobs)];
+});
 
 export async function getJobContacts(jobId: string): Promise<Contact[]> {
   return (await getContacts()).filter((contact) => contact.jobId === jobId);

@@ -56,21 +56,20 @@ test("the shared search leaves out people with nothing in common, and joins its 
 });
 
 test("LinkedIn gets the same words, which cannot change the link", () => {
-  const url = getLinkedInSearchUrl("Analyst at A&B #1, Toronto", NONE, "shared");
+  const url = getLinkedInSearchUrl("Analyst at A&B #1, Toronto", NONE);
   assert.equal(new URL(url).searchParams.get("keywords"), "Analyst A&B #1 Toronto");
 });
 
 test("the Google link looks only for profiles", () => {
-  const url = getGoogleSearchUrl("Analyst at A&B #1, Toronto", NONE, "shared");
+  const url = getGoogleSearchUrl("Analyst at A&B #1, Toronto", NONE);
   assert.equal(new URL(url).searchParams.get("q"), "site:linkedin.com/in Analyst A&B #1 Toronto");
 });
 
-test("the links add the user's schools and past employers until the search is widened", () => {
-  const getWords = (background: typeof MINE, scope: "shared" | "everyone") =>
-    new URL(getLinkedInSearchUrl("Analyst at Maple", background, scope)).searchParams.get("keywords");
-  assert.equal(getWords(MINE, "shared"), 'Analyst Maple ("Rotman School of Management" OR "Birch Co")');
-  assert.equal(getWords({ schools: ['The "Elm" School'], employers: [] }, "shared"), 'Analyst Maple "The Elm School"');
-  assert.equal(getWords(MINE, "everyone"), "Analyst Maple");
+test("the links add the user's schools and past employers", () => {
+  const getWords = (background: typeof MINE) =>
+    new URL(getLinkedInSearchUrl("Analyst at Maple", background)).searchParams.get("keywords");
+  assert.equal(getWords(MINE), 'Analyst Maple ("Rotman School of Management" OR "Birch Co")');
+  assert.equal(getWords({ schools: ['The "Elm" School'], employers: [] }), 'Analyst Maple "The Elm School"');
 });
 
 test("empty and very long searches are refused", () => {

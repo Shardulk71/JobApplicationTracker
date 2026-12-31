@@ -5,7 +5,7 @@ import Divider from "@mui/material/Divider";
 import { useId, useState } from "react";
 import { ExternalLink } from "@/components/ui/actions/ExternalLink/ExternalLink";
 import { BuildingIcon, DashboardIcon, DocumentIcon } from "@/components/ui/icons/icons";
-import { getPanelProps, getTabId, TabBar } from "@/components/ui/inputs/TabBar/TabBar";
+import { getPanelProps, TabBar } from "@/components/ui/inputs/TabBar/TabBar";
 import type { Contact, Job, JobDetails } from "@/lib/types";
 import { CompanyNews } from "../companyTab/CompanyNews/CompanyNews";
 import { CompanySummary } from "../companyTab/CompanySummary/CompanySummary";
@@ -38,12 +38,6 @@ export function JobOverview({ job, details, contacts, hasResume }: JobOverviewPr
 
   const hasPost = Boolean(details.fullDescription);
 
-  function readPost() {
-    setTab("post");
-    // The button that was clicked goes away, so keyboard users continue from the open tab.
-    document.getElementById(getTabId(id, "post"))?.focus();
-  }
-
   return (
     <Card className={styles.jobOverview}>
       <div className={styles.header}>
@@ -55,7 +49,7 @@ export function JobOverview({ job, details, contacts, hasResume }: JobOverviewPr
           jobId={job.id}
           summary={details.summary}
           responsibilities={details.responsibilities}
-          onReadPost={hasPost ? readPost : undefined}
+          hasPost={hasPost}
         />
         <Divider />
         <SkillMatch job={job} />

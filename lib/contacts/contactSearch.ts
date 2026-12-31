@@ -42,20 +42,20 @@ export function getContactQuery(job: Target) {
  * Search sites look for every word, so the ones that only make a sentence are left out.
  * Any one of the user's schools and past employers is enough, because someone rarely shares them all.
  */
-function getKeywords(query: string, { schools, employers }: Background, scope: SearchScope) {
+function getKeywords(query: string, { schools, employers }: Background) {
   const words = cleanText(query.replace(/,/g, " ").replace(/\s+at\s+/gi, " "));
-  const places = scope === "shared" ? [...schools, ...employers].map((place) => `"${place.replace(/"/g, "")}"`) : [];
+  const places = [...schools, ...employers].map((place) => `"${place.replace(/"/g, "")}"`);
   if (places.length === 0) return words;
   return cleanText(`${words} ${places.length === 1 ? places[0] : `(${places.join(" OR ")})`}`);
 }
 
-export function getLinkedInSearchUrl(query: string, background: Background, scope: SearchScope) {
-  return `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(getKeywords(query, background, scope))}`;
+export function getLinkedInSearchUrl(query: string, background: Background) {
+  return `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(getKeywords(query, background))}`;
 }
 
 /** Only public profiles, because the words alone mostly find job posts. */
-export function getGoogleSearchUrl(query: string, background: Background, scope: SearchScope) {
-  return `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ${getKeywords(query, background, scope)}`)}`;
+export function getGoogleSearchUrl(query: string, background: Background) {
+  return `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ${getKeywords(query, background)}`)}`;
 }
 
 /**

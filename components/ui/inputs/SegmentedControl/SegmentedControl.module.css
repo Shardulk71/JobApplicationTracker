@@ -1,8 +1,9 @@
 .segmentedControl {
   --option-height: 28px;
   --option-radius: var(--radius-sm);
-  --option-selected-background: var(--mui-palette-background-paper);
-  --option-selected-text: var(--mui-palette-text-primary);
+
+  /* Keeps the chip, which has a negative z-index, above this background. */
+  isolation: isolate;
 }
 
 .compact {
@@ -11,19 +12,26 @@
   background: var(--mui-palette-surface-low);
 }
 
+.pill,
 .rail {
-  --option-height: 36px;
   --option-radius: var(--radius-full);
-  --option-selected-background: var(--mui-palette-text-primary);
-  --option-selected-text: var(--mui-palette-background-paper);
 
-  flex-wrap: wrap;
   gap: var(--space-1);
   padding: var(--space-1);
   border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-surface-low);
+}
+
+.pill {
+  border-radius: var(--radius-full);
+}
+
+.rail {
+  --option-height: 36px;
+
+  flex-wrap: wrap;
   /* Fully round on one line, and still a neat box when the options wrap. */
   border-radius: var(--radius-2xl);
-  background: var(--mui-palette-surface-low);
 }
 
 .option {
@@ -34,16 +42,22 @@
   border-radius: var(--option-radius);
   color: var(--mui-palette-text-secondary);
   font: 600 12px/18px var(--font-family-body);
-  transition: background-color var(--duration-state) ease-out;
+  transition:
+    background-color var(--duration-state) ease-out,
+    color var(--duration-state) ease-out;
+}
+
+.pill .option,
+.rail .option {
+  color: var(--mui-palette-text-primary);
 }
 
 .rail .option {
   /* Equal widths. Below this size, options wrap onto another line. */
   flex: 1 1 96px;
-  border: 1px solid transparent;
-  color: var(--mui-palette-text-primary);
 }
 
+.pill .option.empty,
 .rail .option.empty {
   color: var(--mui-palette-text-secondary);
 }
@@ -63,17 +77,40 @@
   font: var(--type-label-small);
 }
 
-/* The status colors are too dark to read on the selected background. */
-.rail .selected .dot {
-  background: var(--tone-container);
-}
-
-.rail .selected .count {
+.empty .count {
   color: inherit;
 }
 
+/* The chip draws the selected background. */
 .segmentedControl .option.selected,
 .segmentedControl .option.selected:hover {
-  background: var(--option-selected-background);
-  color: var(--option-selected-text);
+  background: transparent;
+  color: var(--mui-palette-text-primary);
+}
+
+.pill .option.selected,
+.rail .option.selected {
+  color: var(--tone-on-container, var(--mui-palette-text-primary));
+}
+
+/* Slides over from the option chosen before. SegmentedControl.tsx sets where it starts. */
+.chip {
+  position: absolute;
+  inset: 0;
+  /* Behind the text of every option it passes. */
+  z-index: -1;
+  border-radius: var(--option-radius);
+  transform-origin: left;
+  animation: slide var(--duration-slide) var(--ease-reveal);
+}
+
+@keyframes slide {
+  from {
+    transform: translate(var(--from-x, 0), var(--from-y, 0)) scaleX(var(--from-scale, 1));
+  }
+}
+
+/* White whatever color the row around it has. */
+.compact .chip {
+  background-color: var(--mui-palette-background-paper);
 }

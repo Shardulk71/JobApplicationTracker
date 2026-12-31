@@ -47,9 +47,6 @@ export function ContactFinder({ job, found, savedCount, defaultQuery, background
   const sharedFailed = lastSearch === "shared" && shared.error !== undefined;
   const canWiden = isPersonal && (sharedFailed || (found.length > 0 && !includesEveryone));
 
-  // The links look for the same people as the list.
-  const linkScope: SearchScope = includesEveryone ? "everyone" : "shared";
-
   const places = [...background.schools, ...background.employers].join(", ");
   const tip = includesEveryone
     ? `People you have something in common with come first. They went to or worked at ${places}.`
@@ -89,13 +86,13 @@ export function ContactFinder({ job, found, savedCount, defaultQuery, background
       </form>
       <div className={styles.elsewhere}>
         <ExternalLink
-          href={getLinkedInSearchUrl(query, background, linkScope)}
+          href={getLinkedInSearchUrl(query, background)}
           label="LinkedIn"
           description="Search on LinkedIn"
           icon={<LinkedInIcon />}
         />
         <ExternalLink
-          href={getGoogleSearchUrl(query, background, linkScope)}
+          href={getGoogleSearchUrl(query, background)}
           label="Google"
           description="Search on Google"
           icon={<GoogleIcon />}

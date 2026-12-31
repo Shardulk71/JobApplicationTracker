@@ -97,12 +97,16 @@ export type ContactMatch = "company" | "pastCompany" | "role" | "school" | "shar
 export type Contact = {
   id: string;
   name: string;
-  role: string;
+  /** Null means "not confirmed". */
+  role: string | null;
   company: string;
+  /** True when their role is somewhere else now. */
+  leftCompany?: boolean;
   jobId: string;
   status: ChatStatus;
-  /** Where the conversation is happening. The app cannot read or send LinkedIn messages. */
-  channel: "email" | "linkedin";
+  /** Where the conversation is happening, for sample people. Null for real ones: the user records each step. */
+  channel: "email" | "linkedin" | null;
+  profileUrl?: string | null;
   latestMessage: string;
   /** Display text, such as "2h ago". */
   lastActivity: string;

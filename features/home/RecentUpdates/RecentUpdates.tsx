@@ -29,6 +29,7 @@ export function RecentUpdates({ updates }: { updates: UpdateWithDetails[] }) {
       subtitle="From Gmail and your activity"
       aside={
         <SegmentedControl
+          variant="pill"
           label="Filter updates"
           value={filter}
           onChange={setFilter}

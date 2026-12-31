@@ -50,6 +50,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  margin: 0;
+  /* Keeps the note below apart from a row that is cut off by scrolling. */
+  margin: 0 0 var(--space-2);
   list-style: none;
 }

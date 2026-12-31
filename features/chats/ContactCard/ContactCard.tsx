@@ -5,7 +5,8 @@ import { LinkIcon } from "@/components/ui/icons/icons";
 import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
 import { ContactMessage } from "@/features/chats/ContactMessage/ContactMessage";
-import { NextStepButton } from "@/features/chats/NextStepButton/NextStepButton";
+import { ContactSteps } from "@/features/chats/ContactSteps/ContactSteps";
+import { getRoleText } from "@/lib/contacts/coffeeChat";
 import { CHAT_STATUSES } from "@/lib/job/status";
 import { getJobPath } from "@/lib/routes";
 import type { Contact, Job } from "@/lib/types";
@@ -20,7 +21,7 @@ type ContactCardProps = {
 };
 
 export function ContactCard({ contact, className }: ContactCardProps) {
-  const { name, role, company, job, status, lastActivity } = contact;
+  const { name, company, leftCompany, job, status, lastActivity } = contact;
   const { label, tone, emphasis } = CHAT_STATUSES[status];
 
   return (
@@ -39,10 +40,10 @@ export function ContactCard({ contact, className }: ContactCardProps) {
         </ToneAvatar>
       }
       title={name}
-      subtitle={`${role} @ ${company}`}
+      subtitle={leftCompany ? getRoleText(contact, company) : `${getRoleText(contact, company)} @ ${company}`}
       footer={
         <>
-          <NextStepButton contact={contact} />
+          <ContactSteps contact={contact} />
           <ActionButton
             label="Open Job"
             href={getJobPath(job.id)}

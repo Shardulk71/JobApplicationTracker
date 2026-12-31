@@ -35,6 +35,8 @@
   --duration-state: 120ms;
   --duration-enter: 250ms;
   --duration-flip: 550ms;
+  /* The selected chip moving to another option */
+  --duration-slide: 500ms;
   /* Numbers counting up and charts filling, once, when they appear */
   --duration-reveal: 1600ms;
   --ease-reveal: cubic-bezier(0.4, 0, 0.2, 1);

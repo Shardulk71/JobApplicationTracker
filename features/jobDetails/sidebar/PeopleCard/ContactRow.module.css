@@ -45,3 +45,32 @@
   gap: var(--space-2) var(--space-4);
   margin-top: var(--space-1);
 }
+
+.save {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--radius-lg);
+  color: var(--mui-palette-text-primary);
+}
+
+.save.saved {
+  border-color: var(--mui-palette-primary-container);
+  background: var(--mui-palette-primary-container);
+  color: var(--mui-palette-primary-onContainer);
+}
+
+.saveIcon {
+  font-size: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}

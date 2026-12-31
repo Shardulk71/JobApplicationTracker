@@ -5,6 +5,7 @@ import { countAiUse, LIMIT_MESSAGE } from "@/lib/data/aiUses";
 import { getJob, getResumeInsights } from "@/lib/data/tracker";
 import { isJobId } from "@/lib/job/jobRow";
 import { getBackground, hasBackground } from "@/lib/contacts/background";
+import { isTrackedStatus } from "@/lib/contacts/coffeeChat";
 import { getContactSearches, parseContacts, type SearchScope } from "@/lib/contacts/contactSearch";
 import { parseNewContact } from "@/lib/contacts/potentialContact";
 import { requireUser } from "@/lib/server/auth";
@@ -83,15 +84,36 @@ export async function addContact(jobId: string, input: { name: string; role: str
   revalidatePath("/", "layout");
 }
 
-/** Keeps a person when the next search replaces the list. */
-export async function saveContact(contactId: string): RequestResult {
+/** Saved people are kept when the next search replaces the list. */
+export async function setContactSaved(contactId: string, isSaved: boolean): RequestResult {
   const user = await requireUser();
-  if (!isJobId(contactId)) return { error: CONTACT_ERROR };
+  if (!isJobId(contactId) || typeof isSaved !== "boolean") return { error: CONTACT_ERROR };
   const saved = await queryAsUser(
     user.id,
-    (sql) => sql`update app.contacts set saved = true where id = ${contactId} and user_id = ${user.id} returning id`,
+    (sql) => sql`
+      update app.contacts set saved = ${isSaved}
+      where id = ${contactId} and user_id = ${user.id} and status is null
+      returning id`,
   );
   if (saved.length === 0) return { error: CONTACT_ERROR };
+  revalidatePath("/", "layout");
+}
+
+/** Records that the user messaged someone or got a reply. Null means they did not after all. */
+export async function setContactStatus(contactId: string, status: "reachedOut" | "inTalks" | null): RequestResult {
+  const user = await requireUser();
+  if (!isJobId(contactId) || !isTrackedStatus(status)) return { error: CONTACT_ERROR };
+  const updated = await queryAsUser(
+    user.id,
+    (sql) => sql`
+      update app.contacts set
+        status = ${status}::text,
+        saved = true,
+        reached_out_at = case when ${status}::text is null then null else coalesce(reached_out_at, now()) end
+      where id = ${contactId} and user_id = ${user.id}
+      returning id`,
+  );
+  if (updated.length === 0) return { error: CONTACT_ERROR };
   revalidatePath("/", "layout");
 }
 
