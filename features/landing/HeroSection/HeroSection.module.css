@@ -58,7 +58,7 @@
 
 .headline {
   margin: 0;
-  font: 800 clamp(44px, min(8vw, 13vh), 104px) / 1.04 var(--font-family-display);
+  font: 800 clamp(30px, min(4vw, 7vh), 52px) / 1.04 var(--font-family-display);
   letter-spacing: -0.035em;
 }
 
