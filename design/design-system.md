@@ -186,7 +186,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. The people card on a job page uses the same flip. Always respect `prefers-reduced-motion` and animate only `transform`, `opacity` and hover shadows, plus the one-time chart reveals below. Nothing loops except loading states and the avatar characters.
+Motion is crisp, purposeful, and understated. Hover and filter transitions complete in `100ms`–`150ms`. The Home screen's Pipeline Velocity card supports a smooth 3D Y-axis flip (`550ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) to reveal the Coffee Chat Funnel graph in place. The people card on a job page uses the same flip. Always respect `prefers-reduced-motion` and animate only `transform`, `opacity` and hover shadows, plus the one-time chart reveals below. Nothing loops except loading states and the avatar characters. The landing page is the one exception, described below.
 
 - **Cards in a grid** lift 2px and grow 1% on hover, and appear one after another (at most 120ms apart in total). Large panels never move or grow, because they hold forms and lists.
 - **Numbers and charts** count up or fill once when they appear (`1600ms`, `cubic-bezier(0.4, 0, 0.2, 1)`). Small match rings fill but do not count, because a page can have many.
@@ -194,6 +194,7 @@ Motion is crisp, purposeful, and understated. Hover and filter transitions compl
 - **Buttons** press in slightly, and an arrow moves 3px on hover.
 - **Avatar characters** blink and bob by 1.5px every 5 seconds, each starting at a different moment.
 - **Loading:** a spinner in the button that was pressed, with words that say what is happening, and grey lines where AI text, news or people will appear. Page placeholders wait `200ms` so fast pages do not flicker.
+- **Landing page** (`features/landing`, seen only when signed out) is animated like an advert. Its stories play by themselves while on screen, so visitors do not have to scroll far, and its headings are larger and its colors brighter than in the app. A pause button is always visible. With reduced motion, or without JavaScript, every section shows its finished state.
 
 ```yaml
 motion:

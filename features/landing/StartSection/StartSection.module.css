@@ -1,0 +1,152 @@
+.section {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding-inline: var(--space-5);
+  padding-bottom: clamp(56px, 7vw, 96px);
+  background: radial-gradient(60vw 40vw at 50% 110%, var(--mui-palette-primary-container), transparent 70%);
+  text-align: center;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: 40px;
+}
+
+.cup {
+  width: clamp(110px, 12vw, 150px);
+}
+
+/* Each status falls into the cup and disappears. */
+.drop {
+  position: absolute;
+  z-index: 2;
+  top: 86px;
+  left: 50%;
+  opacity: 0;
+}
+
+[data-seen="yes"] .drop {
+  animation: drop 1.3s cubic-bezier(0.5, 0, 0.7, 0.4) var(--delay) both;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), var(--y)) scale(0.6);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--x)), calc(var(--y) - 14px)) scale(1.1);
+  }
+
+  90% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 26px) scale(0.3);
+  }
+}
+
+.mug {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+[data-seen="yes"] .mug {
+  animation: gulp 320ms ease-in-out 1.7s 4 alternate;
+}
+
+@keyframes gulp {
+  to {
+    transform: scale(1.06, 0.94);
+  }
+}
+
+.side {
+  fill: var(--mui-palette-primary-main);
+}
+
+.handle {
+  fill: none;
+  stroke: var(--mui-palette-primary-main);
+  stroke-width: 13;
+}
+
+.light {
+  fill: var(--mui-palette-background-paper);
+  opacity: 0.14;
+}
+
+.inside {
+  fill: var(--mui-palette-primary-dark);
+}
+
+/* The cup fills up as the statuses fall in. */
+.coffee {
+  fill: var(--mui-palette-secondary-dark);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 1.5s var(--ease-flip) 1.6s;
+}
+
+[data-seen="no"] .coffee {
+  transform: scale(0);
+}
+
+.saucer {
+  stroke: var(--mui-palette-primary-container);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.steam {
+  transition: opacity 1s 2.8s;
+}
+
+[data-seen="no"] .steam {
+  opacity: 0;
+}
+
+.wisp {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mui-palette-primary-main) 32%, var(--mui-palette-background-paper));
+  stroke-width: 7;
+  stroke-linecap: round;
+  animation: steam 4s ease-in-out var(--delay) infinite;
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-6);
+  /* Room for the pause button. */
+  padding-right: 52px;
+  border-top: 1px solid var(--hairline);
+  color: var(--mui-palette-text-secondary);
+  font: 400 14px/20px var(--font-family-body);
+}

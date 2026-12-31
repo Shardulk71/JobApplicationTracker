@@ -2,9 +2,13 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getAuthCookieOptions, getSupabaseEnv } from "@/lib/server/env";
 
-const PUBLIC_PATHS = ["/sign-in", "/auth/callback"];
+const LANDING_PATH = "/welcome";
+const PUBLIC_PATHS = [LANDING_PATH, "/sign-in", "/auth/callback"];
 
-/** Keeps the session fresh and sends signed-out visitors to the sign-in page. */
+/**
+ * Keeps the session fresh. Signed-out visitors see the landing page at "/", and are sent to the sign-in page
+ * from every other private page.
+ */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   let signedIn = false;
@@ -32,11 +36,15 @@ export async function proxy(request: NextRequest) {
   }
 
   if (!signedIn && !PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
-    const redirectResponse = NextResponse.redirect(new URL("/sign-in", request.url));
+    const signedOutResponse =
+      request.nextUrl.pathname === "/"
+        ? NextResponse.rewrite(new URL(LANDING_PATH, request.url), { request })
+        : NextResponse.redirect(new URL("/sign-in", request.url));
     // Keep any cookie changes, such as clearing an expired session.
-    for (const cookie of response.cookies.getAll()) redirectResponse.cookies.set(cookie);
-    redirectResponse.headers.set("Cache-Control", "private, no-store");
-    return redirectResponse;
+    for (const cookie of response.cookies.getAll()) signedOutResponse.cookies.set(cookie);
+    // "/" is a different page once they sign in, so it must not be saved.
+    signedOutResponse.headers.set("Cache-Control", "private, no-store");
+    return signedOutResponse;
   }
   return response;
 }

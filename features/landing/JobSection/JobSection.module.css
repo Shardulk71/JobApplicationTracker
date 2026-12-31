@@ -1,0 +1,175 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 88px);
+}
+
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.desk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 430px;
+}
+
+.desk > * {
+  grid-area: 1 / 1;
+}
+
+/* The pasted post drops in, is read, and slides away behind the card. */
+.post {
+  --drop: clamp(0, var(--p, 1) / 0.05, 1);
+  --gone: clamp(0, (var(--p, 1) - 0.36) / 0.14, 1);
+
+  position: relative;
+  overflow: clip;
+  padding: clamp(20px, 2.6vw, 32px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-2xl);
+  background: var(--mui-palette-background-default);
+  box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--mui-palette-primary-dark) 50%, transparent);
+  color: var(--mui-palette-text-secondary);
+  font: 400 clamp(14px, 1.25vw, 16px) / 1.7 var(--font-family-body);
+  opacity: calc(var(--drop) - var(--gone));
+  transform: translate(calc(var(--gone) * -14%), calc((1 - var(--drop)) * -90px))
+    rotate(calc(-1.5deg - var(--gone) * 9deg + (1 - var(--drop)) * 8deg)) scale(calc(1 - var(--gone) * 0.25));
+}
+
+.scanLine {
+  position: absolute;
+  inset: -40% 0 auto;
+  height: 40%;
+  border-bottom: 2px solid var(--mui-palette-violet-main);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--mui-palette-violet-main) 20%, transparent));
+  transform: translateY(calc(clamp(0, (var(--p, 1) - 0.05) / 0.22, 1) * 360%));
+}
+
+.word {
+  --found: clamp(0, (var(--p, 1) - var(--start)) / 0.05, 1);
+
+  padding: 2px 3px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(var(--tone-container), var(--tone-container)) 0 0 / calc(var(--found) * 100%) 100% no-repeat;
+  color: color-mix(in srgb, var(--tone-on-container) calc(var(--found) * 100%), var(--mui-palette-text-secondary));
+}
+
+.flyingWord {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  padding: var(--space-1) 10px;
+  border-radius: var(--radius-md);
+  background: var(--tone-container);
+  box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--mui-palette-primary-dark) 60%, transparent);
+  color: var(--tone-on-container);
+  font: 600 14px/20px var(--font-family-body);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.card {
+  --step-move: translateY(calc((1 - var(--in)) * 90px));
+
+  display: grid;
+  gap: 18px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  padding: var(--space-6);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--mui-palette-primary-dark) 35%, transparent);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.jobTitle {
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.3;
+}
+
+/* Appears as its word lands. */
+.landed {
+  opacity: clamp(0, (var(--p, 1) - var(--start)) / 0.02, 1);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.skill {
+  --step-move: scale(calc(1 + (var(--in) - clamp(0, (var(--p, 1) - var(--start) - 0.05) / 0.05, 1)) * 0.16));
+  --length: 0.02;
+}
+
+.question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  font: 500 15px/22px var(--font-family-body);
+}
+
+.questionText {
+  flex: 1 1 170px;
+}
+
+.answer {
+  padding: 6px 13px;
+  border-radius: var(--radius-md);
+  background: var(--mui-palette-surface-low);
+  font-size: 14px;
+}
+
+.picked {
+  --pressed: clamp(0, (var(--p, 1) - 0.83) / 0.02, 1);
+
+  background: color-mix(in srgb, var(--mui-palette-tertiary-container) calc(var(--pressed) * 100%), var(--mui-palette-surface-low));
+  color: color-mix(in srgb, var(--mui-palette-tertiary-onContainer) calc(var(--pressed) * 100%), var(--mui-palette-text-primary));
+  font-weight: 600;
+  transform: scale(calc(1 + sin(var(--pressed) * 180deg) * 0.2));
+}
+
+/* A mouse pointer that comes in and presses "Yes". */
+.hand {
+  --come: clamp(0, (var(--p, 1) - 0.7) / 0.1, 1);
+  --press: sin(clamp(0, (var(--p, 1) - 0.81) / 0.04, 1) * 180deg);
+
+  position: absolute;
+  z-index: 5;
+  top: var(--hand-y, 80%);
+  left: var(--hand-x, 60%);
+  width: 30px;
+  fill: var(--mui-palette-text-primary);
+  stroke: var(--mui-palette-background-paper);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: calc(clamp(0, (var(--p, 1) - 0.68) / 0.03, 1) - clamp(0, (var(--p, 1) - 0.92) / 0.05, 1));
+  transform: translate(calc((1 - var(--come)) * 170px), calc((1 - var(--come)) * 120px))
+    scale(calc(1 - var(--press) * 0.25));
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk {
+    min-height: 400px;
+  }
+}

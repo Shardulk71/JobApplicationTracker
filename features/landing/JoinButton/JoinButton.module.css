@@ -1,0 +1,42 @@
+.joinButton {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius-full);
+}
+
+.medium {
+  min-height: 44px;
+  padding-inline: var(--space-5);
+}
+
+.large {
+  min-height: 56px;
+  padding-inline: 40px;
+  font: 700 17px/24px var(--font-family-display);
+}
+
+/* A shine that passes over the button now and then. */
+.large::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--mui-palette-background-paper) 42%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  animation: shine 4.5s ease-in-out 2s infinite;
+  content: "";
+}
+
+@keyframes shine {
+  0%,
+  65% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(110%);
+  }
+}

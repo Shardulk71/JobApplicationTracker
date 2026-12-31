@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" data-scroll-behavior="smooth" className={fontVariables}>
       <body>
         {/* enableCssLayer lets our CSS files override MUI without !important. */}
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>

@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signInWithGoogle } from "@/app/auth/actions";
-import { Brand } from "@/components/layout/Brand/Brand";
+import { BrandLink } from "@/components/layout/BrandLink/BrandLink";
 import { IconText } from "@/components/ui/labels/IconText/IconText";
 import { ExampleJobCard } from "@/features/auth/ExampleJobCard/ExampleJobCard";
 import { GoogleSignInButton } from "@/features/auth/GoogleSignInButton/GoogleSignInButton";
@@ -28,7 +28,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
   return (
     <div className={styles.page}>
       <header className={styles.bar}>
-        <Brand />
+        <BrandLink />
         <Typography variant="overline" color="textSecondary">
           Job Search &amp; Outreach CRM
         </Typography>

@@ -1,0 +1,42 @@
+/*
+ * Parts of a story played by useStory, which sets --p from 0 to 1.
+ *
+ *   .step  comes in at --start, over --length, and leaves at --leave
+ *   .bump  jumps up for a moment at --start
+ *   .swap  puts its children in the same place, so one can replace another
+ *   .fade  fades out before the story starts again
+ */
+.step {
+  --in: clamp(0, (var(--p, 1) - var(--start, 0)) / var(--length, 0.05), 1);
+  --out: clamp(0, (var(--p, 1) - var(--leave, 9)) / 0.04, 1);
+
+  opacity: calc(var(--in) - var(--out));
+  /* A variable, so a part can move its own way in any style sheet order. */
+  transform: var(--step-move, translateY(calc((1 - var(--in)) * 12px - var(--out) * 12px)));
+}
+
+.bump {
+  --bump: calc(
+    clamp(0, (var(--p, 1) - var(--start)) / 0.03, 1) - clamp(0, (var(--p, 1) - var(--start) - 0.05) / 0.09, 1)
+  );
+
+  position: relative;
+  box-shadow:
+    0 0 0 calc(var(--bump) * 4px) color-mix(in srgb, var(--tone-main) 60%, transparent),
+    0 calc(12px + var(--bump) * 20px) calc(24px + var(--bump) * 20px) -16px
+      color-mix(in srgb, var(--mui-palette-primary-dark) 40%, transparent);
+  transform: translateY(calc(var(--bump) * -10px)) scale(calc(1 + var(--bump) * 0.045));
+}
+
+.swap {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+.fade {
+  opacity: var(--fade, 1);
+}

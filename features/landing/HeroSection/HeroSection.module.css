@@ -1,0 +1,258 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(92px, 13vh, 136px) clamp(48px, 6vw, 80px);
+}
+
+/* Soft lights that drift behind the page. */
+.glow {
+  position: absolute;
+  z-index: -1;
+  width: 56vw;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, var(--glow-color), transparent);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.glowLeft {
+  --glow-color: color-mix(in srgb, var(--bright-primary) 52%, transparent);
+  --glow-move: 16vw, 8vw;
+
+  top: -20vw;
+  left: -18vw;
+}
+
+.glowRight {
+  --glow-color: color-mix(in srgb, var(--bright-secondary) 62%, transparent);
+  --glow-move: -14vw, 10vw;
+
+  top: -10vw;
+  right: -20vw;
+  animation-duration: 17s;
+}
+
+.glowBottom {
+  --glow-color: color-mix(in srgb, var(--bright-tertiary) 52%, transparent);
+  --glow-move: -12vw, -9vw;
+
+  top: 22vw;
+  left: 26vw;
+  animation-duration: 19s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(var(--glow-move)) scale(1.25);
+  }
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding-inline: var(--space-5);
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font: 800 clamp(44px, min(8vw, 13vh), 104px) / 1.04 var(--font-family-display);
+  letter-spacing: -0.035em;
+}
+
+/* Hides each line until it slides up. The padding leaves room for letters that reach below the line. */
+.line {
+  display: inline-block;
+  overflow: clip;
+  margin: 0 -0.06em -0.16em;
+  padding: 0 0.14em 0.16em 0.06em;
+}
+
+.lineText {
+  display: inline-block;
+  animation: slide-up 1s var(--ease-flip) var(--delay) backwards;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(110%) rotate(5deg);
+  }
+}
+
+.lead,
+.join {
+  animation: rise 900ms var(--ease-flip) 450ms backwards;
+}
+
+.join {
+  animation-delay: 600ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* The app window */
+.stage {
+  width: min(1080px, 100% - 32px);
+  margin: clamp(26px, 5vh, 52px) auto 0;
+  perspective: 1600px;
+  animation: fly-in 1.5s var(--ease-flip) 350ms backwards;
+}
+
+@keyframes fly-in {
+  from {
+    opacity: 0;
+    transform: translateY(240px) scale(0.8);
+  }
+}
+
+.app {
+  --tilt: calc(1 - var(--scroll, 1));
+  /* 0 to 1 as each job changes status, to move the bar at the top. */
+  --moved-one: clamp(0, (var(--p, 1) - 0.14) / 0.06, 1);
+  --moved-two: clamp(0, (var(--p, 1) - 0.46) / 0.06, 1);
+
+  position: relative;
+  padding: 18px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--mui-palette-background-paper) 62%, transparent);
+  box-shadow: 0 60px 120px -50px color-mix(in srgb, var(--mui-palette-primary-dark) 50%, transparent);
+  transform: rotateX(calc(var(--tilt) * 20deg - var(--pointer-y, 0) * 5deg)) rotateY(calc(var(--pointer-x, 0) * 8deg))
+    scale(calc(1 - var(--tilt) * 0.06));
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+
+.note {
+  --step-move: translateY(calc((1 - var(--in)) * -50px - var(--out) * 30px)) translateZ(60px)
+    scale(calc(0.8 + var(--in) * 0.2 + sin(var(--in) * 180deg) * 0.08));
+
+  position: absolute;
+  z-index: 2;
+  top: -22px;
+  right: clamp(8px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  box-shadow: 0 20px 44px -20px color-mix(in srgb, var(--mui-palette-primary-dark) 45%, transparent);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: var(--space-1) var(--space-2) var(--space-4);
+}
+
+.menuItem {
+  font: 400 14px/20px var(--font-family-body);
+}
+
+.selected {
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+}
+
+.pipeline {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  margin-bottom: 18px;
+}
+
+.pipeline > * {
+  border-radius: var(--radius-full);
+  background: var(--tone-fill);
+}
+
+.saved {
+  flex: 4;
+}
+
+.applied {
+  flex: calc(6 - var(--moved-one) * 1.5);
+}
+
+.screening {
+  flex: 2;
+}
+
+.interviewing {
+  flex: calc(1.5 + var(--moved-one) * 1.5 - var(--moved-two) * 1.5);
+}
+
+.offers {
+  flex: calc(0.5 + var(--moved-two) * 1.5);
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.job {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.jobRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.confetti {
+  --burst: clamp(0, (var(--p, 1) - 0.47) / 0.12, 1);
+
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 24%;
+}
+
+.confettiPiece {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--tone-main);
+  opacity: calc(sin(var(--burst) * 180deg) * 1.6);
+  transform: rotate(var(--angle)) translateX(calc(var(--burst) * var(--distance))) rotate(calc(var(--burst) * 400deg));
+}
+
+@media (max-width: 700px) {
+  .stage {
+    margin-top: 112px;
+  }
+
+  .note {
+    top: -66px;
+  }
+
+  /* This one is about the job that is hidden here. */
+  .note:nth-child(3),
+  .menuItem,
+  .wideOnly {
+    display: none;
+  }
+
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .job {
+    gap: 10px;
+    padding: var(--space-4);
+  }
+}

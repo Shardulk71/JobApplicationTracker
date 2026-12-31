@@ -38,7 +38,7 @@ Create an API key in [Google AI Studio](https://aistudio.google.com) and add it 
 | `app/` | Pages and sign-in routes |
 | `components/ui/` | General reusable components, each with its own CSS file |
 | `components/layout/` | Header, page width and headings |
-| `features/` | Parts that belong to one area, such as Home or sign-in |
+| `features/` | Parts that belong to one area, such as Home, sign-in or the landing page |
 | `theme/` | Colors, fonts, spacing and MUI settings |
 | `lib/` | Logic with no UI, in folders by topic, such as `job` and `ai`, plus sample data |
 | `supabase/migrations/` | SQL files that create the database tables and privacy rules |
