@@ -13,8 +13,8 @@ import {
 } from "@/components/ui/icons/icons";
 import { RecordCard } from "@/components/ui/cards/RecordCard/RecordCard";
 import { MatchRing } from "@/components/ui/charts/MatchRing/MatchRing";
-import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
 import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
+import { JobStatusChip } from "@/features/jobs/JobStatusChip/JobStatusChip";
 import { ReviewLabel } from "@/features/jobs/ReviewLabel/ReviewLabel";
 import { calculateMatch } from "@/lib/job/match";
 import { JOB_STATUSES } from "@/lib/job/status";
@@ -44,10 +44,10 @@ type JobCardProps = {
 };
 
 export function JobCard({ job, className }: JobCardProps) {
-  const { label, tone, emphasis } = JOB_STATUSES[job.status];
+  const { tone, emphasis } = JOB_STATUSES[job.status];
   const match = calculateMatch(job.skills);
   const NewsIcon = NEWS_ICONS[job.latestNews.type];
-  // Saved and applied jobs stay quiet; their status color is only for the dot and the match ring.
+  // Saved and applied jobs stay quiet; their status color is only for the status and the match ring.
   const accentTone = emphasis === "normal" ? "neutral" : tone;
   const actionLabel = job.needsReview ? "Review" : "Open";
 
@@ -57,12 +57,11 @@ export function JobCard({ job, className }: JobCardProps) {
       emphasis={emphasis}
       status={
         <>
-          <StatusLabel tone={tone} size="small">
-            {label}
-          </StatusLabel>
+          <JobStatusChip job={job} />
           {job.needsReview && <ReviewLabel />}
         </>
       }
+      statusPlacement="belowTitle"
       timestamp={job.lastActivity}
       avatar={
         <ToneAvatar tone={accentTone} shape="square" size="medium">

@@ -1,8 +1,0 @@
-.option {
-  min-height: 36px;
-}
-
-/* Inside the edge, because the menu would cut off an outer outline. */
-.option:focus-visible {
-  outline-offset: -3px;
-}
