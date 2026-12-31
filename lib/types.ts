@@ -107,7 +107,12 @@ export type Contact = {
   /** Where the conversation is happening, for sample people. Null for real ones: the user records each step. */
   channel: "email" | "linkedin" | null;
   profileUrl?: string | null;
-  latestMessage: string;
+  /** What they share with the user, such as "Same school". */
+  commonGround?: string[];
+  /** The user's own notes, such as what to ask. */
+  notes?: string | null;
+  /** Null for real people, because the app cannot see their messages. */
+  latestMessage: string | null;
   /** Display text, such as "2h ago". */
   lastActivity: string;
 };

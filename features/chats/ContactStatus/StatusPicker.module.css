@@ -1,0 +1,129 @@
+.paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-hover);
+}
+
+/* The box takes focus for a moment while it closes. Only the steps need an outline. */
+.paper:focus-visible {
+  outline: none;
+}
+
+.steps {
+  position: relative;
+  gap: 2px;
+}
+
+/* The line that joins the icons. It draws itself from the first step to the last. */
+.steps::before {
+  position: absolute;
+  top: 16px;
+  right: 28px;
+  left: 28px;
+  height: 2px;
+  background: var(--mui-palette-divider);
+  content: "";
+  transform-origin: left;
+  animation: draw var(--duration-slide) var(--ease-reveal) backwards;
+}
+
+.paper .step {
+  position: relative;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  min-width: 54px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--mui-palette-text-primary);
+  font: 600 10px/14px var(--font-family-body);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  animation: pop var(--duration-slide) var(--ease-flip) backwards;
+}
+
+/* One after another, along with the line. */
+.step:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.step:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.step:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.step:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+/* The white ring makes a gap in the line. */
+.circle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--tone-container);
+  box-shadow: 0 0 0 3px var(--mui-palette-background-paper);
+  color: var(--tone-main);
+  transition:
+    transform var(--duration-enter) var(--ease-flip),
+    background-color var(--duration-enter) ease-out,
+    color var(--duration-enter) ease-out;
+}
+
+.icon {
+  font-size: 18px;
+}
+
+.selected .circle {
+  background: var(--tone-main);
+  color: var(--mui-palette-background-paper);
+  transform: scale(1.06);
+}
+
+@media (hover: hover) {
+  .step:hover .circle {
+    transform: scale(1.14);
+  }
+}
+
+.step:active .circle {
+  transform: scale(0.94);
+}
+
+.paper .back {
+  min-height: 28px;
+  margin-top: var(--space-1);
+  font-size: 11px;
+  animation: appear var(--duration-enter) ease-out 200ms backwards;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.5);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

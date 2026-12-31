@@ -1,0 +1,60 @@
+/* Grey glass: light from above, a bright edge and a soft shadow instead of a border. */
+.outreachContact {
+  --rim:
+    inset 0 1px 0 var(--mui-palette-background-paper),
+    inset 0 0 0 1px color-mix(in srgb, var(--mui-palette-background-paper) 55%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(160deg, var(--mui-palette-surface-low), var(--mui-palette-surface-medium));
+  box-shadow: var(--rim), var(--shadow-glass);
+  transition:
+    transform var(--duration-enter) var(--ease-enter),
+    box-shadow var(--duration-enter) ease-out;
+}
+
+@media (hover: hover) {
+  .outreachContact:hover {
+    box-shadow: var(--rim), var(--shadow-hover);
+    /* No growing: it would make the row scroll a little to line up again. */
+    transform: translateY(-3px);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.person {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Lines up the bottom of cards that hold different amounts of text. */
+.nextStep,
+.footer {
+  margin-top: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--card-border);
+}
+
+/* Starts at the same edge as the text above. */
+.notes {
+  margin-left: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+}

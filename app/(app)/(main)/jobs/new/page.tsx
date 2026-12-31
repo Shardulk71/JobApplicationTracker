@@ -16,7 +16,7 @@ export default async function AddJobPage() {
     <>
       <PageHeading title="Add Job" description="Paste a job post to see its skills and your match" />
       <div className={styles.columns}>
-        <PasteJobCard rows={16} hasResume={resumeInsights !== null} />
+        <PasteJobCard hasResume={resumeInsights !== null} />
         <ScreenshotCard />
       </div>
     </>

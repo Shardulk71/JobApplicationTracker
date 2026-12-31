@@ -1,0 +1,33 @@
+/*
+ * A second sheet of glass that catches the light, and slides across on hover.
+ * For small cards in a row or grid. Large panels stay plain.
+ */
+.glassSheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glassSheen::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--mui-palette-background-paper) 48%, transparent) 38%,
+    transparent 38.3%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-18%);
+  transition: transform var(--duration-slide) var(--ease-flip);
+}
+
+/* Keeps the text above the light. */
+.glassSheen > * {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .glassSheen:hover::before {
+    transform: none;
+  }
+}

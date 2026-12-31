@@ -1,0 +1,9 @@
+.outreachCard {
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.count {
+  color: var(--mui-palette-text-secondary);
+  font: var(--type-label);
+}

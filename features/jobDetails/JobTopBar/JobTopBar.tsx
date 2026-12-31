@@ -1,3 +1,5 @@
+"use client";
+
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
@@ -8,20 +10,27 @@ import styles from "./JobTopBar.module.css";
 
 type JobTopBarProps = {
   title: string;
+  /** Shown before the title, such as an avatar. */
+  avatar?: ReactNode;
   /** Status labels shown beside the title. */
-  labels: ReactNode;
+  labels?: ReactNode;
   subtitle: string;
+  /** Where the back arrow goes. */
+  back?: { href: string; label: string };
   /** Shown at the right, usually buttons. */
-  children: ReactNode;
+  children?: ReactNode;
 };
 
-/** The top bar for one job. Replaces the main menu so the job stays in focus. */
-export function JobTopBar({ title, labels, subtitle, children }: JobTopBarProps) {
+const MY_JOBS = { href: "/jobs", label: "Back to My Jobs" };
+
+/** The top bar for one job or person. Replaces the main menu so they stay in focus. */
+export function JobTopBar({ title, avatar, labels, subtitle, back = MY_JOBS, children }: JobTopBarProps) {
   return (
     <TopBar className={styles.jobTopBar}>
-      <IconButton component={Link} href="/jobs" aria-label="Back to My Jobs" className={styles.back}>
+      <IconButton component={Link} href={back.href} aria-label={back.label} className={styles.back}>
         <ArrowBackIcon className={styles.backIcon} />
       </IconButton>
+      {avatar}
       <div className={styles.heading}>
         <div className={styles.titleRow}>
           <Typography variant="h4" component="h1">

@@ -16,3 +16,9 @@ export function getVisibleRange({ scrolled, width, itemWidth, gap, itemCount }: 
   const first = Math.min(Math.round(scrolled / itemWidth) + 1, Math.max(1, itemCount - perPage + 1));
   return { first, last: Math.min(first + perPage - 1, itemCount) };
 }
+
+/** The same place in the list as a page number. Used for text such as "1 / 2". */
+export function getPage({ first, last }: { first: number; last: number }, itemCount: number) {
+  const perPage = Math.max(1, last - first + 1);
+  return { page: Math.ceil(last / perPage), pageCount: Math.ceil(itemCount / perPage) };
+}

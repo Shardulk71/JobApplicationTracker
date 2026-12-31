@@ -15,8 +15,8 @@ import { hasBackground, type Background } from "@/lib/contacts/background";
 import { getGoogleSearchUrl, getLinkedInSearchUrl, type SearchScope } from "@/lib/contacts/contactSearch";
 import { hasSharedPast } from "@/lib/contacts/potentialContact";
 import type { Job, PotentialContact } from "@/lib/types";
+import { AddContactDialog } from "../../shared/AddContactDialog/AddContactDialog";
 import { useJobRequest } from "../../shared/useJobRequest";
-import { AddContactDialog } from "./AddContactDialog";
 import { ContactRow } from "./ContactRow";
 import styles from "./ContactFinder.module.css";
 

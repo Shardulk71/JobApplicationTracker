@@ -150,7 +150,17 @@ export const theme = createTheme({
     },
     MuiCard: {
       defaultProps: { variant: "outlined" },
-      styleOverrides: { root: { borderColor: "var(--card-border)", borderRadius: "var(--radius-card)" } },
+      styleOverrides: {
+        root: {
+          borderColor: "var(--glass-edge)",
+          borderRadius: "var(--radius-card)",
+          background: "var(--glass-card)",
+          boxShadow: "var(--shadow-glass)",
+        },
+      },
+    },
+    MuiSnackbarContent: {
+      styleOverrides: { root: { background: "var(--glass-notice)", backdropFilter: "var(--glass-blur)" } },
     },
     MuiTooltip: {
       styleOverrides: {

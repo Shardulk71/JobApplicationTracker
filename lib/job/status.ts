@@ -35,3 +35,5 @@ export const CHAT_STATUSES: Record<ChatStatus, StatusDetails> = {
 
 export const JOB_STATUS_ORDER = Object.keys(JOB_STATUSES) as JobStatus[];
 export const CHAT_STATUS_ORDER = Object.keys(CHAT_STATUSES) as ChatStatus[];
+/** From the first message to the outcome, for picking a status. */
+export const CHAT_STATUS_STEPS: ChatStatus[] = ["reachedOut", "inTalks", "agreed", "offeredToRefer", "declined"];

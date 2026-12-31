@@ -44,7 +44,7 @@
 }
 
 .muted {
-  background: color-mix(in srgb, var(--mui-palette-background-paper) 50%, var(--mui-palette-background-default));
+  background: color-mix(in srgb, var(--mui-palette-background-paper) 45%, transparent);
 }
 
 .header {
@@ -67,7 +67,36 @@
 }
 
 .names {
+  flex: 1;
   min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.withStatus {
+  align-items: flex-start;
+}
+
+/* One line each, so the status is at the same height on every card. */
+.withStatus .title,
+.withStatus .subtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.withStatus .status {
+  margin-top: var(--space-2);
+}
+
+.time {
+  flex: none;
+  margin-left: auto;
 }
 
 .muted .title {

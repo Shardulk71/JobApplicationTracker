@@ -1,0 +1,5 @@
+/* Keeps the lines as the user typed them. */
+.notes {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

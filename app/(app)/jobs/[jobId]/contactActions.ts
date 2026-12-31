@@ -5,13 +5,14 @@ import { countAiUse, LIMIT_MESSAGE } from "@/lib/data/aiUses";
 import { getJob, getResumeInsights } from "@/lib/data/tracker";
 import { isJobId } from "@/lib/job/jobRow";
 import { getBackground, hasBackground } from "@/lib/contacts/background";
-import { isTrackedStatus } from "@/lib/contacts/coffeeChat";
+import { isStatusChange, parseNotes } from "@/lib/contacts/coffeeChat";
 import { getContactSearches, parseContacts, type SearchScope } from "@/lib/contacts/contactSearch";
 import { parseNewContact } from "@/lib/contacts/potentialContact";
 import { requireUser } from "@/lib/server/auth";
 import { queryAsUser } from "@/lib/server/db";
 import { getExaKey } from "@/lib/server/env";
 import { searchExa } from "@/lib/server/exa";
+import type { ChatStatus } from "@/lib/types";
 
 /** Nothing when it worked, because the page refreshes with the result. */
 type RequestResult = Promise<{ error: string } | undefined>;
@@ -65,22 +66,33 @@ export async function findContacts(jobId: string, query: string, scope: SearchSc
   revalidatePath("/", "layout");
 }
 
-/** Adds someone the user found elsewhere, such as on LinkedIn. */
-export async function addContact(jobId: string, input: { name: string; role: string; profileUrl: string }): RequestResult {
+/** Adds someone the user found elsewhere, such as on LinkedIn, or already messaged. */
+export async function addContact(
+  jobId: string,
+  input: { name: string; role: string; profileUrl: string },
+  hasReachedOut: boolean,
+): RequestResult {
   const user = await requireUser();
   const contact = parseNewContact(input);
   if ("error" in contact) return contact;
   if (!(await getJob(jobId))) return { error: JOB_ERROR };
+  const status = hasReachedOut === true ? "reachedOut" : null;
 
+  // Someone the user found earlier and then messaged is moved to Reached Out instead of listed twice.
   const added = await queryAsUser(
     user.id,
     (sql) => sql`
-      insert into app.contacts (job_id, user_id, name, role, profile_url, source, saved)
-      values (${jobId}, ${user.id}, ${contact.name}, ${contact.role}, ${contact.profileUrl}, 'user', true)
-      on conflict (job_id, profile_url) do nothing
+      insert into app.contacts (job_id, user_id, name, role, profile_url, source, saved, status, reached_out_at)
+      values (
+        ${jobId}, ${user.id}, ${contact.name}, ${contact.role}, ${contact.profileUrl}, 'user', true,
+        ${status}::text, case when ${status}::text is not null then now() end
+      )
+      on conflict (job_id, profile_url) do update
+        set status = excluded.status, reached_out_at = excluded.reached_out_at, saved = true
+        where contacts.status is null and excluded.status is not null
       returning id`,
   );
-  if (added.length === 0) return { error: "Someone with this link is already in the list" };
+  if (added.length === 0) return { error: `Someone with this link is already in ${status ? "Reached Out" : "the list"}` };
   revalidatePath("/", "layout");
 }
 
@@ -99,10 +111,10 @@ export async function setContactSaved(contactId: string, isSaved: boolean): Requ
   revalidatePath("/", "layout");
 }
 
-/** Records that the user messaged someone or got a reply. Null means they did not after all. */
-export async function setContactStatus(contactId: string, status: "reachedOut" | "inTalks" | null): RequestResult {
+/** Records how far the user got with someone. Null means they did not message them after all. */
+export async function setContactStatus(contactId: string, status: ChatStatus | null): RequestResult {
   const user = await requireUser();
-  if (!isJobId(contactId) || !isTrackedStatus(status)) return { error: CONTACT_ERROR };
+  if (!isJobId(contactId) || !isStatusChange(status)) return { error: CONTACT_ERROR };
   const updated = await queryAsUser(
     user.id,
     (sql) => sql`
@@ -111,6 +123,23 @@ export async function setContactStatus(contactId: string, status: "reachedOut" |
         saved = true,
         reached_out_at = case when ${status}::text is null then null else coalesce(reached_out_at, now()) end
       where id = ${contactId} and user_id = ${user.id}
+      returning id`,
+  );
+  if (updated.length === 0) return { error: CONTACT_ERROR };
+  revalidatePath("/", "layout");
+}
+
+/** Private notes about someone the user messaged. Empty notes are removed. */
+export async function setContactNotes(contactId: string, input: string): RequestResult {
+  const user = await requireUser();
+  const parsed = parseNotes(input);
+  if ("error" in parsed) return parsed;
+  if (!isJobId(contactId)) return { error: CONTACT_ERROR };
+  const updated = await queryAsUser(
+    user.id,
+    (sql) => sql`
+      update app.contacts set notes = ${parsed.notes}
+      where id = ${contactId} and user_id = ${user.id} and status is not null
       returning id`,
   );
   if (updated.length === 0) return { error: CONTACT_ERROR };

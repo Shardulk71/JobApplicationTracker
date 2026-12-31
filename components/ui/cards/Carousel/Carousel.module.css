@@ -39,6 +39,25 @@
   font-size: 18px;
 }
 
+.aside {
+  margin-left: auto;
+}
+
+/* Beside the heading, with the page number between round arrows. */
+.cards .header {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2) var(--space-4);
+}
+
+.cards .arrow {
+  border-radius: var(--radius-full);
+}
+
+.cards .arrow:first-of-type {
+  order: -1;
+}
+
 /* Three items fit on a wide screen, fewer on a narrow one. */
 .items {
   display: grid;
@@ -48,6 +67,8 @@
   margin: 0;
   padding: 0;
   overflow-x: auto;
+  /* Otherwise the browser can stop between two items when one is added. */
+  overflow-anchor: none;
   list-style: none;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
@@ -59,8 +80,17 @@
   scroll-snap-align: start;
 }
 
+/* Two fit. The space around them, taken back by the margin, keeps their shadows from being cut off. */
+.cards .items {
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3)) calc(-1 * var(--space-6));
+  padding: var(--space-2) var(--space-3) var(--space-6);
+  scroll-padding-inline: var(--space-3);
+  grid-auto-columns: max(min(100%, 240px), calc((100% - var(--space-4)) / 2));
+  gap: var(--space-4);
+}
+
 /* A line in the middle of the gap. The first item in view hides its own, because it falls outside the list. */
-.items > * + *::before {
+.list .items > * + *::before {
   position: absolute;
   inset: 0 auto 0 calc(-0.5 * var(--space-6));
   border-left: 1px solid var(--hairline);

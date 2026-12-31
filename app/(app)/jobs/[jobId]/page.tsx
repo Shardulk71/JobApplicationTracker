@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageContent } from "@/components/layout/PageContent/PageContent";
 import { JobHeader } from "@/features/jobDetails/JobHeader/JobHeader";
 import { JobOverview } from "@/features/jobDetails/JobOverview/JobOverview";
-import { OutreachCard } from "@/features/jobDetails/sidebar/OutreachCard/OutreachCard";
+import { OutreachCard } from "@/features/jobDetails/OutreachCard/OutreachCard";
 import { PeopleCard } from "@/features/jobDetails/sidebar/PeopleCard/PeopleCard";
 import { getBackground } from "@/lib/contacts/background";
 import { getContactQuery } from "@/lib/contacts/contactSearch";
@@ -37,16 +37,16 @@ export default async function JobPage({ params }: JobPageProps) {
       <JobHeader job={job} isSample={isSample} />
       <PageContent>
         <div className={styles.columns}>
-          <JobOverview job={job} details={details} contacts={contacts} hasResume={insights !== null} />
-          <div className={styles.sidebar}>
-            <PeopleCard
-              job={job}
-              contacts={potentialContacts}
-              defaultQuery={getContactQuery(job)}
-              background={getBackground(insights, job)}
-            />
-            <OutreachCard company={job.company} contacts={contacts} />
+          <div className={styles.main}>
+            <JobOverview job={job} details={details} contacts={contacts} hasResume={insights !== null} />
+            <OutreachCard job={job} contacts={contacts} />
           </div>
+          <PeopleCard
+            job={job}
+            contacts={potentialContacts}
+            defaultQuery={getContactQuery(job)}
+            background={getBackground(insights, job)}
+          />
         </div>
       </PageContent>
     </>

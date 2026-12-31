@@ -13,7 +13,7 @@
 /* Large panels hold forms and lists, so they never move or grow. */
 @media (hover: hover) {
   .sectionCard:hover {
-    box-shadow: var(--shadow-hover-soft);
+    box-shadow: var(--shadow-glass), var(--shadow-hover-soft);
   }
 }
 

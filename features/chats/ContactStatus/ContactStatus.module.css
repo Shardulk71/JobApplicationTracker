@@ -1,0 +1,41 @@
+.chip {
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--tone-main) 35%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--tone-container);
+  color: var(--tone-on-container);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  transition:
+    background-color var(--duration-enter) ease-out,
+    border-color var(--duration-enter) ease-out,
+    color var(--duration-enter) ease-out;
+}
+
+/* MUI turns a pressable chip grey. */
+.chip:hover,
+.chip:focus-visible {
+  background: color-mix(in srgb, var(--tone-main) 12%, var(--tone-container));
+}
+
+.chip .icon {
+  margin: 0 -4px 0 6px;
+  color: var(--tone-main);
+  font-size: 15px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -4px;
+}
+
+.arrow {
+  font-size: 16px;
+  transition: transform var(--duration-enter) var(--ease-enter);
+}
+
+.chip[data-open] .arrow {
+  transform: rotate(180deg);
+}

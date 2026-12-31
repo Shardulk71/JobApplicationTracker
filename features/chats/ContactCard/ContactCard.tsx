@@ -2,15 +2,15 @@ import Typography from "@mui/material/Typography";
 import { ActionButton } from "@/components/ui/actions/ActionButton/ActionButton";
 import { RecordCard } from "@/components/ui/cards/RecordCard/RecordCard";
 import { LinkIcon } from "@/components/ui/icons/icons";
-import { StatusLabel } from "@/components/ui/labels/StatusLabel/StatusLabel";
-import { ToneAvatar } from "@/components/ui/labels/ToneAvatar/ToneAvatar";
+import { ContactAvatar } from "@/components/ui/labels/ContactAvatar/ContactAvatar";
 import { ContactMessage } from "@/features/chats/ContactMessage/ContactMessage";
-import { ContactSteps } from "@/features/chats/ContactSteps/ContactSteps";
-import { getRoleText } from "@/lib/contacts/coffeeChat";
+import { ContactStatus } from "@/features/chats/ContactStatus/ContactStatus";
+import { NextStepButton } from "@/features/chats/NextStepButton/NextStepButton";
+import { NotesButton } from "@/features/chats/NotesButton/NotesButton";
+import { getRoleAtCompany } from "@/lib/contacts/coffeeChat";
 import { CHAT_STATUSES } from "@/lib/job/status";
-import { getJobPath } from "@/lib/routes";
+import { getContactPath } from "@/lib/routes";
 import type { Contact, Job } from "@/lib/types";
-import { getInitials } from "@/lib/utils/text";
 import styles from "./ContactCard.module.css";
 
 export type ContactWithJob = Contact & { job: Job };
@@ -21,33 +21,27 @@ type ContactCardProps = {
 };
 
 export function ContactCard({ contact, className }: ContactCardProps) {
-  const { name, company, leftCompany, job, status, lastActivity } = contact;
-  const { label, tone, emphasis } = CHAT_STATUSES[status];
+  const { id, name, job, status, channel, lastActivity } = contact;
+  const { tone, emphasis } = CHAT_STATUSES[status];
 
   return (
     <RecordCard
       tone={tone}
       emphasis={emphasis}
-      status={
-        <StatusLabel tone={tone} size="small">
-          {label}
-        </StatusLabel>
-      }
+      status={<ContactStatus contact={contact} showIcon />}
+      statusPlacement="belowTitle"
       timestamp={lastActivity}
-      avatar={
-        <ToneAvatar tone={emphasis === "strong" ? tone : "neutral"} size="medium">
-          {getInitials(name)}
-        </ToneAvatar>
-      }
+      avatar={<ContactAvatar name={name} />}
       title={name}
-      subtitle={leftCompany ? getRoleText(contact, company) : `${getRoleText(contact, company)} @ ${company}`}
+      subtitle={getRoleAtCompany(contact)}
       footer={
         <>
-          <ContactSteps contact={contact} />
+          {/* Sample people are not in the database, so they have no notes. */}
+          {channel === null ? <NotesButton contact={contact} className={styles.notes} /> : <NextStepButton contact={contact} />}
           <ActionButton
-            label="Open Job"
-            href={getJobPath(job.id)}
-            aria-label={`Open Job: ${job.title} at ${job.company}`}
+            label="Open Details"
+            href={getContactPath(id)}
+            aria-label={`Open Details: ${name}`}
             variant="text"
             showArrow
           />
@@ -64,7 +58,7 @@ export function ContactCard({ contact, className }: ContactCardProps) {
           </strong>
         </span>
       </Typography>
-      <ContactMessage contact={contact} />
+      {contact.latestMessage && <ContactMessage contact={contact} />}
     </RecordCard>
   );
 }

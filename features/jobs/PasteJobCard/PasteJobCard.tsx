@@ -15,14 +15,12 @@ import { getReviewPath } from "@/lib/routes";
 import styles from "./PasteJobCard.module.css";
 
 type PasteJobCardProps = {
-  /** Height of the text box, in lines. */
-  rows: number;
   /** True when the user's saved resume insights are sent with each post, which they agreed to. */
   hasResume: boolean;
 };
 
 /** The main way to add a job: paste the text of the post. */
-export function PasteJobCard({ rows, hasResume }: PasteJobCardProps) {
+export function PasteJobCard({ hasResume }: PasteJobCardProps) {
   const router = useRouter();
   const [text, setText] = useState("");
   const [link, setLink] = useState("");
@@ -63,7 +61,7 @@ export function PasteJobCard({ rows, hasResume }: PasteJobCardProps) {
             setError(undefined);
           }}
           placeholder="Paste the job title, company and full description"
-          rows={rows}
+          rows={16}
           required
           error={error}
         />

@@ -6,8 +6,9 @@
   gap: var(--space-6);
 }
 
-.sidebar {
+.main {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: var(--space-6);
 }

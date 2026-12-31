@@ -13,3 +13,9 @@
   color: var(--mui-palette-text-primary);
   font-weight: 600;
 }
+
+/* Starts at the same edge as the text above. */
+.notes {
+  margin-left: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+}

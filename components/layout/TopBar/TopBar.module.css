@@ -1,7 +1,7 @@
 .topBar {
-  border-bottom: 1px solid var(--mui-palette-divider);
-  background: color-mix(in srgb, var(--mui-palette-background-paper) 90%, transparent);
-  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--card-border);
+  background: var(--glass-bar);
+  backdrop-filter: var(--glass-blur);
 }
 
 .content {

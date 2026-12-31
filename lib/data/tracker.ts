@@ -126,7 +126,7 @@ export const getContacts = cache(async (): Promise<Contact[]> => {
       user.id,
       (sql) => sql<CoffeeChatRow[]>`
         select contact.id, contact.name, contact.role, job.company, contact.job_id, contact.status, contact.matches,
-          contact.profile_url, coalesce(contact.reached_out_at, contact.created_at) as reached_out_at
+          contact.profile_url, contact.notes, coalesce(contact.reached_out_at, contact.created_at) as reached_out_at
         from app.contacts contact
         join app.jobs job on job.id = contact.job_id
         where contact.user_id = ${user.id} and contact.status is not null
@@ -136,6 +136,11 @@ export const getContacts = cache(async (): Promise<Contact[]> => {
   ]);
   return [...rows.map((row) => toContact(row)), ...linkToCopiedJobs(SAMPLE_CONTACTS, jobs)];
 });
+
+/** Returns null when the user has not messaged this person, or they belong to someone else. */
+export async function getContact(contactId: string): Promise<Contact | null> {
+  return (await getContacts()).find((contact) => contact.id === contactId) ?? null;
+}
 
 export async function getJobContacts(jobId: string): Promise<Contact[]> {
   return (await getContacts()).filter((contact) => contact.jobId === jobId);
